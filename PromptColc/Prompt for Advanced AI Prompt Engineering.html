@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Advanced AI Prompt Engineering</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #4f46e5; /* Indigo */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #4f46e5;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #4f46e5;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #c7d2fe;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #4f46e5;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #c7d2fe;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #c7d2fe;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #4f46e5;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #4f46e5;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #4f46e5;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #4f46e5;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c7d2fe;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #4f46e5;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 10px rgba(79, 70, 229, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #4f46e5;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #4f46e5;
+            border: 1px solid #4f46e5;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #4f46e5;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>⚡ Prompt for Advanced AI Prompt Engineering</h1>
+        <p class="subtitle">Prompt Engineering Skill မြှင့်တင်ဖို့ Advanced AI Prompt (10) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🚨 AI Prompt Engineer တွေဟာ တစ်နှစ်ကို $375k အထိ ဝင်ငွေရနိုင်တယ်</h2>
+        <p>ဒါပေမဲ့ လူအများစုကတော့ AI ကို ရိုးရိုးမေးခွန်းတွေဖြေတဲ့ Chatbot တစ်ခုလိုပဲ အသုံးပြုနေကြဆဲပါ။ AI ကို အမှန်တကယ်ကျွမ်းကျင်စွာ အသုံးချနိုင်ဖို့ဆိုရင် Prompt ရေးနည်းကို နားလည်ဖို့ လိုအပ်ပါတယ်။</p>
+        <h2>💡 Pro Tip</h2>
+        <p>Prompt ကောင်းတစ်ခုဆိုတာ AI ကို မေးခွန်းတစ်ခုမေးရုံသာ မဟုတ်ပါဘူး။ AI ကို ဘယ်လိုအခန်းကဏ္ဍကနေ လုပ်ဆောင်စေမလဲ၊ ဘာလုပ်ရမလဲ၊ ဘယ်လိုအချက်အလက်တွေ ပေးရမလဲ၊ ဘယ်လိုရလဒ်မျိုး လိုချင်လဲဆိုတာ တိတိကျကျ သတ်မှတ်ပေးခြင်း ဖြစ်ပါတယ်။</p>
+        <h2>🚀 နောက်တစ်ဆင့် မြှင့်တင်လိုက်ပါ</h2>
+        <p>ဒီ Prompt 10 ခုကို လေ့လာပြီး သင့်ရဲ့ AI အသုံးပြုမှုကို နောက်တစ်ဆင့် မြှင့်တင်လိုက်ပါ။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+                {
+                                "id": 1,
+                                "title": "၁။ The Master Prompt Architect",
+                                "desc": "အဆင့်မြင့် Prompt တည်ဆောက်သူ",
+                                "en": "Act as an expert prompt engineer. Take my basic idea [basic idea] and transform it into a high-performance prompt. Include role, context, objective, constraints, input requirements, output format, and success criteria. Make it clear, specific, and reusable.",
+                                "mm": "သင်သည် ကျွမ်းကျင်သော Prompt Engineer တစ်ဦးအဖြစ် ဆောင်ရွက်ပါ။ ကျွန်ုပ်ပေးသော အခြေခံအကြံဉာဏ် [basic idea] ကို စွမ်းဆောင်ရည်မြင့်မားသော Prompt တစ်ခုအဖြစ် ပြောင်းလဲပေးပါ။\nPrompt ထဲတွင် Role (AI ၏အခန်းကဏ္ဍ)၊ Context (နောက်ခံအကြောင်းအရာ)၊ Objective (ရည်ရွယ်ချက်)၊ Constraints (ကန့်သတ်ချက်များ)၊ Input Requirements (လိုအပ်သောအချက်အလက်များ)၊ Output Format (အဖြေထုတ်ပေးရမည့်ပုံစံ) နှင့် Success Criteria (အောင်မြင်မှုတိုင်းတာချက်များ) ပါဝင်စေရပါမည်။\nရှင်းလင်းတိကျပြီး နောက်တစ်ကြိမ်တွင်လည်း ပြန်လည်အသုံးပြုနိုင်သော Prompt ဖြစ်အောင် ဖန်တီးပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "basic idea",
+                                                                "label": "အခြေခံအကြံဉာဏ်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - a social media content plan"
+                                                }
+                                ]
+                },
+                {
+                                "id": 2,
+                                "title": "၂။ The Reverse Prompt Engineer",
+                                "desc": "ရလဒ်မှ Prompt ကို ပြန်လည်ဖော်ထုတ်သူ",
+                                "en": "Analyze the following output: [output]. Reverse-engineer the prompt that could have generated it. Identify the likely role, instructions, context, constraints, reasoning approach, and output structure. Then create an optimized reusable version.",
+                                "mm": "အောက်ပါ Output (ရလဒ်) [output] ကို သေချာလေ့လာပြီး ဒီရလဒ်ကို ထုတ်ပေးနိုင်ခဲ့မည့် မူရင်း Prompt ကို ပြန်လည်ဖော်ထုတ်ပေးပါ။\nဖြစ်နိုင်ခြေရှိသော Role၊ Instructions (ညွှန်ကြားချက်များ)၊ Context၊ Constraints၊ Reasoning Approach (ပြဿနာကို ချဉ်းကပ်ဖြေရှင်းပုံ) နှင့် Output Structure (ရလဒ်ဖွဲ့စည်းပုံ) တို့ကို ခွဲခြားဖော်ပြပါ။\nထို့နောက် ပိုမိုကောင်းမွန်ပြီး ပြန်လည်အသုံးပြုနိုင်သော Prompt Version တစ်ခုကို ဖန်တီးပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "output",
+                                                                "label": "Output (ရလဒ်)",
+                                                                "type": "textarea",
+                                                                "hint": "Output ကို ဒီနေရာမှာ ကူးထည့်ပါ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 3,
+                                "title": "၃။ The Context Engineering Expert",
+                                "desc": "Context ကို စနစ်တကျ တည်ဆောက်သူ",
+                                "en": "Help me build a context-rich prompt for this task: [task]. Identify what background information, examples, user preferences, constraints, and reference materials the AI needs before responding. Organize everything into a structured context block.",
+                                "mm": "ဤလုပ်ငန်း [task] အတွက် Context အချက်အလက်များ ပြည့်စုံစွာပါဝင်သော Prompt တစ်ခုကို တည်ဆောက်ပေးပါ။\nAI က အဖြေမပေးမီ လိုအပ်မည့် Background Information (နောက်ခံအချက်အလက်များ)၊ Examples (ဥပမာများ)၊ User Preferences (အသုံးပြုသူ၏နှစ်သက်မှုများ)၊ Constraints (ကန့်သတ်ချက်များ) နှင့် Reference Materials (ကိုးကားရန်အရင်းအမြစ်များ) ကို ခွဲခြားသတ်မှတ်ပေးပါ။\nထိုအချက်အလက်အားလုံးကို စနစ်တကျဖွဲ့စည်းထားသော Context Block တစ်ခုအဖြစ် စီစဉ်ပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "task",
+                                                                "label": "လုပ်ငန်း",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - writing a product launch email"
+                                                }
+                                ]
+                },
+                {
+                                "id": 4,
+                                "title": "၄။ The Chain-of-Tasks Designer",
+                                "desc": "လုပ်ငန်းအဆင့်ဆင့် ခွဲခြားစီစဉ်သူ",
+                                "en": "Break my complex objective [objective] into smaller sequential tasks. Design a prompt workflow where each stage produces a structured output that becomes the input for the next stage. Include validation checkpoints and clear completion criteria.",
+                                "mm": "ကျွန်ုပ်၏ ရှုပ်ထွေးသော ရည်မှန်းချက် [objective] ကို အဆင့်လိုက်လုပ်ဆောင်နိုင်သည့် လုပ်ငန်းငယ်များအဖြစ် ခွဲခြားပေးပါ။\nအဆင့်တစ်ခုစီမှ ရရှိလာသော Structured Output ကို နောက်အဆင့်၏ Input အဖြစ် အသုံးပြုနိုင်မည့် Prompt Workflow တစ်ခုကို ဒီဇိုင်းဆွဲပေးပါ။\nအဆင့်တိုင်းတွင် ရလဒ်မှန်ကန်မှုကို စစ်ဆေးနိုင်မည့် Validation Checkpoints များနှင့် လုပ်ငန်းပြီးမြောက်ကြောင်း သတ်မှတ်နိုင်မည့် Completion Criteria များကို ထည့်သွင်းပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "objective",
+                                                                "label": "ရည်မှန်းချက်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - launching a new product"
+                                                }
+                                ]
+                },
+                {
+                                "id": 5,
+                                "title": "၅။ The Few-Shot Prompt Specialist",
+                                "desc": "ဥပမာများဖြင့် AI ကို သင်ကြားပေးသူ",
+                                "en": "Create a few-shot prompt using the following examples: [examples]. Identify the patterns, formatting rules, tone, and expected output. Include 3 high-quality examples and explain how the model should generalize them to new inputs.",
+                                "mm": "ကျွန်ုပ်ပေးထားသော ဥပမာများ [examples] ကို အသုံးပြုပြီး Few-Shot Prompt တစ်ခုကို ဖန်တီးပေးပါ။\nဥပမာများအတွင်းရှိ Pattern (ပုံစံတူညီချက်များ)၊ Formatting Rules (စာသားဖွဲ့စည်းပုံစည်းမျဉ်းများ)၊ Tone (ရေးသားဟန်) နှင့် Expected Output (မျှော်မှန်းထားသောရလဒ်) တို့ကို ခွဲခြားသတ်မှတ်ပေးပါ။\nအရည်အသွေးမြင့် ဥပမာ ၃ ခုကို ထည့်သွင်းပေးပြီး AI က ထိုဥပမာများမှ သင်ယူထားသည့်ပုံစံကို Input အသစ်များတွင် မည်သို့အသုံးချရမည်ကို ရှင်းပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "examples",
+                                                                "label": "ဥပမာများ",
+                                                                "type": "textarea",
+                                                                "hint": "ဥပမာ ၃ ခုကို ဒီနေရာမှာ ကူးထည့်ပါ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 6,
+                                "title": "၆။ The Prompt Debugger",
+                                "desc": "Prompt အမှားရှာဖွေပြင်ဆင်သူ",
+                                "en": "Evaluate this prompt: [prompt] for ambiguity, missing context, conflicting instructions, unnecessary complexity, and weak output requirements. Identify its weaknesses and rewrite it into a more reliable version. Explain the improvements.",
+                                "mm": "ဤ Prompt [prompt] ကို Ambiguity (အဓိပ္ပာယ်မရှင်းလင်းမှု)၊ လိုအပ်နေသော Context၊ အချင်းချင်းဆန့်ကျင်နေသော Instructions၊ မလိုအပ်သော ရှုပ်ထွေးမှုများနှင့် အားနည်းသော Output Requirements များအတွက် စစ်ဆေးအကဲဖြတ်ပေးပါ။\nPrompt ၏ အားနည်းချက်များကို ဖော်ထုတ်ပြီး ပိုမိုတိကျယုံကြည်စိတ်ချရသော Version တစ်ခုအဖြစ် ပြန်လည်ရေးသားပေးပါ။\nပြင်ဆင်လိုက်သော အချက်တစ်ခုချင်းစီက ရလဒ်ကို မည်သို့တိုးတက်စေကြောင်းလည်း ရှင်းပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "prompt",
+                                                                "label": "စစ်ဆေးလိုတဲ့ Prompt",
+                                                                "type": "textarea",
+                                                                "hint": "စစ်ဆေးလိုတဲ့ Prompt ကို ဒီနေရာမှာ ကူးထည့်ပါ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 7,
+                                "title": "၇။ The Structured Output Engineer",
+                                "desc": "စနစ်တကျဖွဲ့စည်းထားသော Output ဖန်တီးသူ",
+                                "en": "Convert my request: [request] into a prompt that generates consistent structured output. Define the exact fields, data types, formatting rules, validation requirements, and error-handling behavior. Return the result in valid JSON.",
+                                "mm": "ကျွန်ုပ်၏ တောင်းဆိုချက် [request] ကို တစ်ကြိမ်နှင့်တစ်ကြိမ် ရလဒ်ပုံစံတူညီစွာ ထုတ်ပေးနိုင်မည့် Structured Output Prompt အဖြစ် ပြောင်းလဲပေးပါ။\nလိုအပ်သော Fields (အချက်အလက်ကွက်များ)၊ Data Types (အချက်အလက်အမျိုးအစားများ)၊ Formatting Rules၊ Validation Requirements (မှန်ကန်မှုစစ်ဆေးခြင်းဆိုင်ရာ သတ်မှတ်ချက်များ) နှင့် Error Handling (အမှားဖြစ်ပေါ်သည့်အခါ ကိုင်တွယ်ဖြေရှင်းပုံ) တို့ကို တိတိကျကျ သတ်မှတ်ပေးပါ။\nနောက်ဆုံးရလဒ်ကို မှန်ကန်သော JSON Format ဖြင့် ပြန်ပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "request",
+                                                                "label": "တောင်းဆိုချက်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - summarize customer feedback into a table"
+                                                }
+                                ]
+                },
+                {
+                                "id": 8,
+                                "title": "၈။ The AI Workflow Architect",
+                                "desc": "AI လုပ်ငန်းစဉ် ဒီဇိုင်းရေးဆွဲသူ",
+                                "en": "Act as an AI automation architect. Analyze my objective: [objective] and design a complete AI-powered workflow. Identify the best tasks for AI, required inputs, prompt templates, expected outputs, decision points, and quality-control steps.",
+                                "mm": "သင်သည် AI Automation Architect တစ်ဦးအဖြစ် ဆောင်ရွက်ပါ။\nကျွန်ုပ်၏ ရည်မှန်းချက် [objective] ကို လေ့လာသုံးသပ်ပြီး AI ကို အသုံးပြုထားသော ပြည့်စုံသည့် Workflow တစ်ခုကို ဒီဇိုင်းဆွဲပေးပါ။\nAI ဖြင့် အကောင်းဆုံးလုပ်ဆောင်နိုင်မည့် Tasks များ၊ လိုအပ်သော Inputs များ၊ Prompt Templates များ၊ မျှော်မှန်းထားသော Outputs များ၊ Decision Points (ဆုံးဖြတ်ချက်ချရမည့် အဆင့်များ) နှင့် Quality-Control Steps (အရည်အသွေးစစ်ဆေးမှုအဆင့်များ) ကို ခွဲခြားဖော်ပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "objective",
+                                                                "label": "ရည်မှန်းချက်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - automating customer support replies"
+                                                }
+                                ]
+                },
+                {
+                                "id": 9,
+                                "title": "၉။ The Multi-Perspective Prompt Designer",
+                                "desc": "ရှုထောင့်မျိုးစုံမှ သုံးသပ်စေသူ",
+                                "en": "Create a prompt that evaluates my problem: [problem] from five different expert perspectives. Each perspective should analyze the problem independently, identify potential blind spots, challenge assumptions, and contribute recommendations before producing a combined report.",
+                                "mm": "ကျွန်ုပ်၏ ပြဿနာ [problem] ကို ကျွမ်းကျင်သူ ၅ ဦး၏ မတူညီသော ရှုထောင့်များမှ သုံးသပ်နိုင်မည့် Prompt တစ်ခုကို ဖန်တီးပေးပါ။\nရှုထောင့်တစ်ခုစီသည် ပြဿနာကို သီးခြားစီ လေ့လာသုံးသပ်ရမည်ဖြစ်ပြီး ဖြစ်နိုင်သော Blind Spots (သတိမပြုမိသည့် အားနည်းချက်များ) ကို ဖော်ထုတ်ရပါမည်။\nထို့အပြင် ယူဆချက်များကို ပြန်လည်စိစစ်ခြင်း၊ မေးခွန်းထုတ်ခြင်းနှင့် အကြံပြုချက်များ ပေးခြင်းတို့ကို လုပ်ဆောင်ပြီးနောက် အားလုံး၏ သုံးသပ်ချက်များကို ပေါင်းစည်းထားသော Report တစ်ခုအဖြစ် ထုတ်ပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "problem",
+                                                                "label": "ပြဿနာ",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - declining sales in my online shop"
+                                                }
+                                ]
+                },
+                {
+                                "id": 10,
+                                "title": "၁၀။ The Ultimate Prompt Optimizer",
+                                "desc": "Prompt အကောင်းဆုံးဖြစ်အောင် ပြုပြင်ပေးသူ",
+                                "en": "Act as a world-class prompt engineering consultant. Take my objective: [objective] and create three prompt versions: beginner, advanced, and expert. Optimize each for clarity, accuracy, consistency, and usefulness. Include reusable variables and explain when to use each version.",
+                                "mm": "သင်သည် ကမ္ဘာ့အဆင့်မီ Prompt Engineering Consultant တစ်ဦးအဖြစ် ဆောင်ရွက်ပါ။\nကျွန်ုပ်၏ ရည်မှန်းချက် [objective] ကို အခြေခံပြီး Prompt Version ၃ မျိုးကို ဖန်တီးပေးပါ။\nBeginner Version (အခြေခံအဆင့်)\nAdvanced Version (အဆင့်မြင့်)\nExpert Version (ကျွမ်းကျင်သူအဆင့်)\nVersion တစ်ခုချင်းစီကို ရှင်းလင်းမှု၊ တိကျမှု၊ ရလဒ်တစ်သမတ်တည်းရှိမှုနှင့် အသုံးဝင်မှုတို့အတွက် အကောင်းဆုံးဖြစ်အောင် ပြုပြင်ပေးပါ။\nထပ်မံအသုံးပြုနိုင်မည့် Variables များကို ထည့်သွင်းပေးပြီး Version တစ်ခုချင်းစီကို မည်သည့်အခြေအနေတွင် အသုံးပြုသင့်ကြောင်း ရှင်းပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "objective",
+                                                                "label": "ရည်မှန်းချက်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - writing product descriptions"
+                                                }
+                                ]
+                }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
