@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Multi-AI Excel Prompts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #0d9488; /* Teal */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #0d9488;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(13, 148, 136, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #0d9488;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #99f6e4;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(13, 148, 136, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #0d9488;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #99f6e4;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #99f6e4;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #0d9488;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #0d9488;
+            box-shadow: 0 0 15px rgba(13, 148, 136, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #0d9488;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #0d9488;
+            box-shadow: 0 0 20px rgba(13, 148, 136, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #99f6e4;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #0d9488;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #0d9488;
+            box-shadow: 0 0 10px rgba(13, 148, 136, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #0d9488;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #0d9488;
+            border: 1px solid #0d9488;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #0d9488;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(13, 148, 136, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>📊 Prompt for Multi-AI Excel</h1>
+        <p class="subtitle">ChatGPT, Gemini, Claude — AI တစ်ခုခုနဲ့ Excel အလုပ်တွေ အလွယ်တကူ လုပ်နိုင်ဖို့ Prompt (10) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🔥 ဘယ်လိုအသုံးပြုရမလဲ?</h2>
+        <p>1. AI တစ်ခုခုကို ဖွင့်ပါ — Claude, ChatGPT, Gemini စတဲ့ AI တွေမှာ သုံးလို့ရပါတယ်။ 2. ကိုယ်လုပ်ဆောင်ချင်တဲ့ Excel File ကို Upload လုပ်ပါ။ 3. အပေါ်က Prompts 10 ခုထဲက ကိုယ်လိုအပ်တဲ့ Prompt ကို Copy ကူးပြီး ထည့်သွင်းပေးပါ။ 4. AI ရဲ့ ရလဒ်ကို စစ်ဆေးပြီး လိုအပ်သလို ပြန်လည်ပြင်ဆင်ခိုင်းနိုင်ပါတယ်။ ဒီလိုအသုံးပြုခြင်းအားဖြင့် Excel Formula တွေကို ကိုယ်တိုင်အလွတ်ကျက်နေစရာမလိုဘဲ Data Analysis၊ Dashboard Creation နဲ့ Report Generation စတဲ့ အလုပ်တွေကို အချိန်ကုန်သက်သာစွာ လုပ်ဆောင်နိုင်ပါတယ်။</p>
+        <h2>⚠️ သတိပြုရန်</h2>
+        <p>AI က Excel အလုပ်အားလုံးကို ၁၀၀% အမှားအယွင်းမရှိ လုပ်ပေးနိုင်တာတော့ မဟုတ်ပါဘူး။ ရလဒ်တွေကို မူရင်း Data နဲ့ ပြန်လည်တိုက်ဆိုင်စစ်ဆေးဖို့ လိုအပ်ပါတယ်။ ပြင်ထားတဲ့ Excel File ပြန်ပေးနိုင်မှုကလည်း AI တစ်ခုချင်းစီရဲ့ File ပြင်နိုင်စွမ်းပေါ် မူတည်ပါတယ်။</p>
+        <h2>📌 Save ထားပြီး ပြန်သုံးပါ</h2>
+        <p>ဒီ Prompts တွေကို Save ထားပြီး လိုအပ်တဲ့အချိန်တိုင်း ပြန်လည်အသုံးပြုနိုင်ပါတယ်။ Excel အသုံးပြုသူတွေ၊ ရုံးလုပ်ငန်းလုပ်ကိုင်သူတွေနဲ့ စီးပွားရေးလုပ်ငန်းရှင်တွေအတွက် အထူးအသုံးဝင်စေမှာပါ။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+                {
+                                "id": 1,
+                                "title": "၁။ Clean Messy Excel Data",
+                                "desc": "Excel Data တွေကို သန့်ရှင်းရေးလုပ်ခြင်း",
+                                "en": "Analyze this Excel file and clean messy data, remove duplicates, fix inconsistent formatting, and identify missing values. Keep the original information intact and provide a cleaned, downloadable Excel file.",
+                                "mm": "ဒီ Excel File ကို စစ်ဆေးလေ့လာပြီး ရှုပ်ထွေးနေတဲ့ Data တွေကို သန့်ရှင်းရေးလုပ်ပေးပါ။ ထပ်နေတဲ့ အချက်အလက်တွေကို ဖယ်ရှားပါ။ Format မညီမညာဖြစ်နေတဲ့ အချက်အလက်တွေကို ပြင်ဆင်ပြီး မရှိသေးတဲ့ Data တွေကိုလည်း ဖော်ထုတ်ပေးပါ။ မူရင်းအချက်အလက်တွေ မပျောက်ပျက်စေဘဲ သန့်ရှင်းပြီး စနစ်တကျဖြစ်နေတဲ့ Excel File ကို Download လုပ်နိုင်အောင် ပြန်လည်ပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 2,
+                                "title": "၂။ Automate Excel Formulas",
+                                "desc": "Excel Formula တွေကို အလိုအလျောက်ဖန်တီးခြင်း",
+                                "en": "Review my Excel spreadsheet and identify calculations that can be automated. Create the appropriate formulas for totals, averages, percentages, and other calculations, and explain where each formula belongs.",
+                                "mm": "ကျွန်တော့်ရဲ့ Excel Spreadsheet ကို စစ်ဆေးပြီး အလိုအလျောက်တွက်ချက်နိုင်တဲ့ အပိုင်းတွေကို ရှာဖွေပေးပါ။ စုစုပေါင်းတန်ဖိုး (Totals)၊ ပျမ်းမျှတန်ဖိုး (Averages)၊ ရာခိုင်နှုန်း (Percentages) နဲ့ အခြားတွက်ချက်မှုတွေအတွက် သင့်လျော်တဲ့ Formula တွေကို ဖန်တီးပေးပါ။ Formula တစ်ခုချင်းစီကို ဘယ်နေရာမှာ ထည့်သွင်းအသုံးပြုရမလဲဆိုတာကိုလည်း ရှင်းပြပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 3,
+                                "title": "၃။ Analyze Sales Data",
+                                "desc": "အရောင်းစာရင်းများကို ခွဲခြမ်းစိတ်ဖြာခြင်း",
+                                "en": "Act as a senior data analyst. Analyze this Excel sales report to identify top-selling products, revenue trends, underperforming categories, and growth opportunities. Summarize the findings with actionable recommendations.",
+                                "mm": "အတွေ့အကြုံရှိတဲ့ Senior Data Analyst တစ်ယောက်အနေနဲ့ လုပ်ဆောင်ပေးပါ။ ဒီ Excel အရောင်းအစီရင်ခံစာကို အသေးစိတ်ခွဲခြမ်းစိတ်ဖြာပြီး အရောင်းရဆုံး Product တွေ၊ ဝင်ငွေတိုးတက်မှုပုံစံ (Revenue Trends)၊ ရောင်းအားကျဆင်းနေတဲ့ Category တွေနဲ့ လုပ်ငန်းတိုးတက်လာနိုင်မယ့် အခွင့်အလမ်းတွေကို ဖော်ထုတ်ပေးပါ။ တွေ့ရှိချက်တွေကို လက်တွေ့အသုံးချနိုင်မယ့် အကြံပြုချက်တွေနဲ့အတူ အကျဉ်းချုပ်တင်ပြပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 4,
+                                "title": "၄။ Create Professional Dashboards",
+                                "desc": "Professional Dashboard များ ဖန်တီးခြင်း",
+                                "en": "Turn my Excel data into a professional dashboard with charts, KPIs, and summary tables. Highlight important trends, performance metrics, and comparisons. Make the dashboard easy to understand and update.",
+                                "mm": "ကျွန်တော့်ရဲ့ Excel Data တွေကို Charts၊ KPIs နဲ့ Summary Tables တွေပါဝင်တဲ့ Professional Dashboard တစ်ခုအဖြစ် ပြောင်းလဲဖန်တီးပေးပါ။ အရေးကြီးတဲ့ အချက်အလက်လမ်းကြောင်းတွေ၊ လုပ်ငန်းစွမ်းဆောင်ရည်တိုင်းတာချက်တွေနဲ့ နှိုင်းယှဉ်ချက်တွေကို ထင်ရှားစွာ ဖော်ပြပေးပါ။ လူတိုင်းနားလည်လွယ်ပြီး Data အသစ်တွေ ထပ်ထည့်တဲ့အခါ အလွယ်တကူ Update လုပ်နိုင်အောင် စီစဉ်ပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 5,
+                                "title": "၅။ Compare Two Excel Files",
+                                "desc": "Excel File နှစ်ခုကို နှိုင်းယှဉ်စစ်ဆေးခြင်း",
+                                "en": "Compare these two Excel spreadsheets and identify added, deleted, modified, and duplicate records. Match rows using unique identifiers, highlight differences, and create a separate comparison report.",
+                                "mm": "ဒီ Excel Spreadsheet နှစ်ခုကို နှိုင်းယှဉ်စစ်ဆေးပြီး အသစ်ထည့်ထားတဲ့ Data တွေ၊ ဖျက်ထားတဲ့ Data တွေ၊ ပြင်ဆင်ထားတဲ့ Data တွေနဲ့ ထပ်နေတဲ့ Records တွေကို ဖော်ထုတ်ပေးပါ။ Unique Identifiers တွေကို အသုံးပြုပြီး Row တစ်ခုချင်းစီကို တိုက်ဆိုင်စစ်ဆေးပါ။ ကွာခြားချက်တွေကို ထင်ရှားစွာ Highlight လုပ်ပေးပြီး သီးခြား Comparison Report တစ်ခုကိုလည်း ဖန်တီးပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 6,
+                                "title": "၆။ Generate Pivot Tables",
+                                "desc": "PivotTable များ ဖန်တီးခြင်း",
+                                "en": "Analyze this dataset and recommend useful PivotTables for understanding performance. Organize the data by category, date, region, and other relevant fields. Provide the PivotTable layouts and key insights.",
+                                "mm": "ဒီ Dataset ကို လေ့လာဆန်းစစ်ပြီး လုပ်ငန်းစွမ်းဆောင်ရည်ကို ပိုမိုနားလည်နိုင်ဖို့ အသုံးဝင်မယ့် PivotTable တွေကို အကြံပြုပေးပါ။ Data တွေကို Category၊ Date၊ Region နဲ့ သက်ဆိုင်ရာ အခြားအချက်အလက်တွေအလိုက် စနစ်တကျခွဲခြားပေးပါ။ PivotTable တစ်ခုချင်းစီရဲ့ ဖွဲ့စည်းပုံနဲ့ အရေးကြီးတဲ့ တွေ့ရှိချက်တွေကိုပါ ဖော်ပြပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 7,
+                                "title": "၇။ Manage Monthly Expenses",
+                                "desc": "လစဉ်အသုံးစရိတ်များကို စီမံခန့်ခွဲခြင်း",
+                                "en": "Analyze my monthly expenses from this Excel file. Categorize transactions, calculate total spending, identify unnecessary expenses, and create a monthly budget summary with practical cost-saving recommendations.",
+                                "mm": "ဒီ Excel File ထဲက ကျွန်တော့်ရဲ့ လစဉ်အသုံးစရိတ်တွေကို စစ်ဆေးခွဲခြမ်းစိတ်ဖြာပေးပါ။ အသုံးစရိတ်တစ်ခုချင်းစီကို အမျိုးအစားခွဲခြားပေးပြီး စုစုပေါင်းသုံးစွဲငွေကို တွက်ချက်ပေးပါ။ မလိုအပ်ဘဲ ကုန်ကျနေတဲ့ အသုံးစရိတ်တွေကို ဖော်ထုတ်ပေးပြီး လစဉ် Budget အကျဉ်းချုပ်တစ်ခုနဲ့အတူ ငွေကုန်သက်သာစေမယ့် လက်တွေ့ကျတဲ့ အကြံပြုချက်တွေကိုလည်း ပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 8,
+                                "title": "၈။ Build Automated Reports",
+                                "desc": "အလိုအလျောက် Update လုပ်နိုင်သော Report များ ဖန်တီးခြင်း",
+                                "en": "Transform this raw Excel dataset into a structured monthly performance report. Calculate key metrics, compare results with previous periods, and create charts and summary tables that can be updated with new data.",
+                                "mm": "ဒီ Raw Excel Dataset ကို စနစ်တကျဖွဲ့စည်းထားတဲ့ လစဉ်လုပ်ငန်းစွမ်းဆောင်ရည်အစီရင်ခံစာ (Monthly Performance Report) တစ်ခုအဖြစ် ပြောင်းလဲပေးပါ။ အရေးကြီးတဲ့ Metrics တွေကို တွက်ချက်ပေးပြီး ယခင်ကာလတွေရဲ့ ရလဒ်တွေနဲ့လည်း နှိုင်းယှဉ်ပေးပါ။ Data အသစ်တွေ ထပ်ထည့်လိုက်တာနဲ့ Update လုပ်နိုင်မယ့် Charts နဲ့ Summary Tables တွေကိုပါ ဖန်တီးပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 9,
+                                "title": "၉။ Fix Excel Errors",
+                                "desc": "Excel အတွင်းရှိ အမှားများကို ရှာဖွေပြင်ဆင်ခြင်း",
+                                "en": "Review this Excel workbook and identify broken formulas, incorrect calculations, inconsistent references, and data errors. Explain each problem, suggest the correct fix, and return a corrected version without changing valid data.",
+                                "mm": "ဒီ Excel Workbook ကို အသေးစိတ်စစ်ဆေးပြီး အလုပ်မလုပ်တော့တဲ့ Formula တွေ၊ တွက်ချက်မှုမှားယွင်းနေတဲ့ အပိုင်းတွေ၊ Reference မညီညွတ်မှုတွေနဲ့ Data အမှားတွေကို ရှာဖွေပေးပါ။ ပြဿနာတစ်ခုချင်းစီကို ဘာကြောင့်ဖြစ်တယ်ဆိုတာ ရှင်းပြပြီး မှန်ကန်အောင် ဘယ်လိုပြင်ဆင်ရမလဲဆိုတာ အကြံပြုပေးပါ။ မှန်ကန်နေပြီးသား Data တွေကို မပြောင်းလဲဘဲ အမှားတွေကို ပြင်ဆင်ထားတဲ့ Excel File ကို ပြန်လည်ပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 10,
+                                "title": "၁၀။ Forecast Future Performance",
+                                "desc": "အနာဂတ်လုပ်ငန်းစွမ်းဆောင်ရည်ကို ကြိုတင်ခန့်မှန်းခြင်း",
+                                "en": "Analyze the historical data in this Excel spreadsheet and forecast the next three months of performance. Identify trends, seasonal patterns, and potential risks. Create a forecast table with assumptions and visual charts.",
+                                "mm": "ဒီ Excel Spreadsheet ထဲက ယခင်ကာလတွေရဲ့ Data တွေကို လေ့လာဆန်းစစ်ပြီး လာမယ့် ၃ လအတွက် လုပ်ငန်းစွမ်းဆောင်ရည်ကို ကြိုတင်ခန့်မှန်းပေးပါ။ Data တွေအတွင်းရှိ တိုးတက်မှုပုံစံတွေ၊ ရာသီအလိုက် ပြောင်းလဲမှုတွေ (Seasonal Patterns) နဲ့ ဖြစ်လာနိုင်တဲ့ အန္တရာယ်တွေကို ဖော်ထုတ်ပေးပါ။ ခန့်မှန်းချက်တွေအတွက် အသုံးပြုထားတဲ့ ယူဆချက်တွေ (Assumptions) နဲ့ Visual Charts တွေပါဝင်တဲ့ Forecast Table တစ်ခုကို ဖန်တီးပေးပါ။",
+                                "inputs": []
+                }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
