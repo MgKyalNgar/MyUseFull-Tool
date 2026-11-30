@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Muse AI Video Editing Prompts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #0866ff; /* Blue */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #0866ff;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(8, 102, 255, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #0866ff;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #bfdbfe;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(8, 102, 255, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #0866ff;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #bfdbfe;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #bfdbfe;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #0866ff;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #0866ff;
+            box-shadow: 0 0 15px rgba(8, 102, 255, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #0866ff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #0866ff;
+            box-shadow: 0 0 20px rgba(8, 102, 255, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #bfdbfe;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #0866ff;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #0866ff;
+            box-shadow: 0 0 10px rgba(8, 102, 255, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #0866ff;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #0866ff;
+            border: 1px solid #0866ff;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #0866ff;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(8, 102, 255, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>🎬 Prompt for Muse AI Video Editing</h1>
+        <p class="subtitle">Meta Muse AI နဲ့ Video Edit လုပ်ဖို့ အသုံးဝင်တဲ့ Prompt (10) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>💡 သတိပြုရန်</h2>
+        <p>ဒီ Prompt တွေဟာ AI ကို Video Editing လုပ်ငန်းစဉ်အတွက် ညွှန်ကြားနိုင်တဲ့ နည်းလမ်းတွေ ဖြစ်ပါတယ်။ Prompt ပေးရုံနဲ့ Tool အားလုံးမှာ အလိုအလျောက် Video Edit လုပ်နိုင်မယ်လို့တော့ မဆိုလိုပါဘူး။ ChatGPT၊ Meta Muse AI၊ Syllaby၊ FFmpeg နဲ့ Remotion တို့ရဲ့ လုပ်ဆောင်နိုင်စွမ်းဟာ အသုံးပြုနေတဲ့ Version၊ ချိတ်ဆက်ထားတဲ့ Tools နဲ့ Account Access ပေါ် မူတည်နိုင်ပါတယ်။ တကယ်တမ်း MP4 Render လုပ်ခြင်း၊ Export လုပ်ခြင်းနဲ့ Social Media မှာ Schedule တင်ခြင်းတို့အတွက် သက်ဆိုင်ရာ Tool တွေကို Access လုပ်နိုင်ဖို့ လိုအပ်ပါတယ်။</p>
+        <h2>🚀 Workflow ကို ပိုမြန်အောင်</h2>
+        <p>ဒီ Prompt 10 ခုကို အသုံးပြုပြီး သင့်ရဲ့ Video Editing Workflow ကို ပိုမိုမြန်ဆန်ပြီး စနစ်တကျဖြစ်အောင် ပြင်ဆင်နိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+                {
+                                "id": 1,
+                                "title": "၁။ Video Editor ကို စတင်ပြင်ဆင်ခြင်း",
+                                "desc": "Video ကို Edit မလုပ်ခင် ဘယ်သူတွေအတွက်၊ ဘယ် Platform မှာတင်မလဲ၊ ဘယ်လိုရလဒ်မျိုးလိုချင်လဲဆိုတာ AI ကို အရင်ပြောပြပါ။",
+                                "en": "Act as my video editor. Edit this recording for [platform] and [audience]. Target [length] in [vertical/horizontal] format. Check that you can access the footage, transcribe its audio, and render an edited MP4. Use FFmpeg for video processing and Remotion for custom graphics where available. Identify missing tools before starting. Preserve the original file.",
+                                "mm": "သင်သည် ကျွန်ုပ်၏ Video Editor အဖြစ် လုပ်ဆောင်ပါ။ ဒီ Recording ကို [platform] အတွက်၊ [audience] ကို ရည်ရွယ်ပြီး Edit လုပ်ပေးပါ။ Video အရှည်ကို [length] သတ်မှတ်ပြီး [vertical/horizontal] Format ဖြင့် ပြင်ဆင်ပါ။\nVideo Footage ကို Access လုပ်နိုင်ခြင်း၊ Audio ကို Transcribe လုပ်နိုင်ခြင်း၊ Edit ပြီးသား MP4 ကို Render လုပ်နိုင်ခြင်း ရှိ၊ မရှိ အရင်စစ်ဆေးပါ။ Video Processing အတွက် FFmpeg နဲ့ Custom Graphics အတွက် Remotion ကို အသုံးပြုနိုင်ပါက အသုံးပြုပါ။ မစတင်မီ လိုအပ်နေတဲ့ Tools တွေကို ဖော်ပြပါ။ Original File ကို မပြောင်းလဲဘဲ သိမ်းဆည်းထားပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "platform",
+                                                                "label": "Platform",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - Facebook"
+                                                },
+                                                {
+                                                                "id": "audience",
+                                                                "label": "ရည်ရွယ်ထားတဲ့ ပရိသတ်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - beginner creators"
+                                                },
+                                                {
+                                                                "id": "length",
+                                                                "label": "Video အရှည်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - 2 minutes"
+                                                },
+                                                {
+                                                                "id": "vertical/horizontal",
+                                                                "label": "Video Format",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - vertical"
+                                                }
+                                ]
+                },
+                {
+                                "id": 2,
+                                "title": "၂။ အမှားတွေ၊ မလိုအပ်တဲ့ တိတ်ဆိတ်ချိန်တွေ ဖယ်ရှားခြင်း",
+                                "desc": "Recording ထဲက အမှားတွေ၊ စကားထပ်ပြောထားတာတွေ၊ မလိုအပ်ဘဲ တိတ်နေတဲ့အချိန်တွေကို ဖယ်ရှားပြီး သန့်ရှင်းတဲ့ Video တစ်ခု ရရှိစေဖို့ပါ။",
+                                "en": "Transcribe my recording with timestamps. Remove filler words, false starts, duplicate takes, and unnecessary silence. Keep the strongest complete take of each point. Preserve my meaning, important context, and natural speaking pace. Make the cuts without clipping words. Save a timeline showing what you removed and where.",
+                                "mm": "ကျွန်ုပ်၏ Recording ကို Timestamp များပါဝင်အောင် Transcribe လုပ်ပါ။ Filler Words၊ စကားစပြောပြီး ပြန်ရပ်သွားတဲ့ အပိုင်းများ၊ ထပ်ခါထပ်ခါ ရိုက်ကူးထားတဲ့ Takes များနဲ့ မလိုအပ်တဲ့ တိတ်ဆိတ်ချိန်များကို ဖယ်ရှားပါ။\nအကြောင်းအရာတစ်ခုချင်းစီအတွက် အကောင်းဆုံးနဲ့ ပြည့်စုံဆုံး Take ကို ရွေးချယ်ထားပါ။ မူရင်းအဓိပ္ပာယ်၊ အရေးကြီးတဲ့ Context နဲ့ သဘာဝကျတဲ့ စကားပြောနှုန်းကို မပျက်စီးစေပါနဲ့။ စကားလုံးတွေ မပြတ်တောက်သွားအောင် သေချာ Cut လုပ်ပါ။ ဖယ်ရှားခဲ့တဲ့ အပိုင်းတွေကို ဘယ်နေရာမှာ ဖယ်ရှားခဲ့တယ်ဆိုတာ ပြသတဲ့ Timeline ကိုလည်း သိမ်းဆည်းပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 3,
+                                "title": "၃။ Video အစပိုင်းကို ပိုမိုဆွဲဆောင်မှုရှိအောင် ပြင်ဆင်ခြင်း",
+                                "desc": "Video ရဲ့ အကောင်းဆုံး Hook က အလယ်ပိုင်းမှာ ရှိနေနိုင်ပါတယ်။ အဲဒီအပိုင်းကို Video အစမှာ ထည့်သွင်းခြင်းဖြင့် ကြည့်ရှုသူတွေ ဆက်ကြည့်ချင်လာအောင် ပြုလုပ်နိုင်ပါတယ်။",
+                                "en": "Find the three strongest opening statements I actually say in this video. Choose the one that creates the clearest reason to keep watching. Move it to the beginning and restructure the surrounding footage so the explanation still makes sense. Remove any repetitive introduction. Preserve a complete ending and my call to action.",
+                                "mm": "ဒီ Video ထဲမှာ ကျွန်ုပ်ကိုယ်တိုင် ပြောထားတဲ့ အစပိုင်းမှာ အသုံးပြုနိုင်မယ့် အကောင်းဆုံး Opening Statements ၃ ခုကို ရှာဖွေပါ။\nကြည့်ရှုသူတွေ ဆက်လက်ကြည့်ရှုချင်စေမယ့် အကြောင်းပြချက်ကို အရှင်းလင်းဆုံး ဖော်ပြနိုင်တဲ့ Statement တစ်ခုကို ရွေးချယ်ပါ။ အဲဒီအပိုင်းကို Video အစမှာ ထည့်ပြီး ပတ်ဝန်းကျင်က Footage တွေကိုလည်း အကြောင်းအရာ နားလည်ရလွယ်ကူအောင် ပြန်လည်စီစဉ်ပါ။\nထပ်ခါထပ်ခါ ပြောထားတဲ့ Introduction ကို ဖယ်ရှားပါ။ Video အဆုံးသတ်နဲ့ Call to Action ကိုတော့ ပြည့်စုံအောင် ထိန်းသိမ်းထားပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 4,
+                                "title": "၄။ ဖတ်ရလွယ်ကူတဲ့ Captions ထည့်ခြင်း",
+                                "desc": "Video ကြည့်နေသူတွေ စာတန်းကို အလွယ်တကူ ဖတ်နိုင်ဖို့ Caption Design ကို သေချာသတ်မှတ်ပေးပါ။",
+                                "en": "Add captions synchronized to the edited audio. Use bold white text with a dark outline and highlight important words in [brand color]. Show no more than two lines at once. Keep captions away from my face, software controls, and platform interface areas. Check names, numbers, and product spellings against the recording. Export a separate SRT file too.",
+                                "mm": "Edit ပြီးသား Audio နဲ့ အချိန်ကိုက်ညီတဲ့ Captions များ ထည့်ပေးပါ။ Bold White Text ကို Dark Outline နဲ့ အသုံးပြုပြီး အရေးကြီးတဲ့ စကားလုံးတွေကို [brand color] ဖြင့် Highlight လုပ်ပါ။\nတစ်ချိန်တည်းမှာ စာကြောင်း ၂ ကြောင်းထက် ပိုမပြပါနဲ့။ Captions တွေကို ကျွန်ုပ်၏ မျက်နှာ၊ Software Controls နဲ့ Platform Interface နေရာတွေကို မဖုံးမိစေပါနဲ့။\nလူအမည်၊ နံပါတ်နဲ့ Product အမည် စာလုံးပေါင်းတွေကို မူရင်း Recording နဲ့ ပြန်လည်စစ်ဆေးပါ။ SRT Subtitle File ကိုလည်း သီးခြား Export လုပ်ပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "brand color",
+                                                                "label": "Brand အရောင်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - yellow"
+                                                }
+                                ]
+                },
+                {
+                                "id": 5,
+                                "title": "၅။ လိုအပ်တဲ့နေရာတွေမှာ Zoom ထည့်ခြင်း",
+                                "desc": "Zoom Effect တွေကို အလှဆင်ဖို့ သက်သက်မဟုတ်ဘဲ ကြည့်ရှုသူရဲ့ အာရုံစိုက်မှုကို လိုအပ်တဲ့နေရာဆီ ဦးတည်စေဖို့ အသုံးပြုပါ။",
+                                "en": "Add subtle punch-ins when I emphasize an important point. During screen demonstrations, zoom into the exact button, setting, or result I mention. Keep the interface readable and allow enough time to follow the action. Return to the wider view when context matters. Avoid constant movement or crops that cut off my face.",
+                                "mm": "အရေးကြီးတဲ့ အချက်တစ်ခုကို အလေးပေးပြောတဲ့အချိန်မှာ Subtle Punch-in Zoom များ ထည့်ပေးပါ။\nScreen Demonstration လုပ်တဲ့အချိန်မှာ ကျွန်ုပ်ပြောနေတဲ့ Button၊ Setting ဒါမှမဟုတ် Result ကို တိတိကျကျ Zoom ချဲ့ပြပါ။ Interface ကို ဖတ်ရလွယ်ကူအောင် ထိန်းသိမ်းပြီး လုပ်ဆောင်ချက်ကို နားလည်ဖို့ လုံလောက်တဲ့အချိန် ပေးပါ။\nContext အပြည့်အစုံ လိုအပ်တဲ့အခါ Wide View ကို ပြန်ပြောင်းပါ။ အမြဲတမ်း လှုပ်ရှားနေတဲ့ Zoom Effect တွေကို ရှောင်ကြဉ်ပြီး မျက်နှာကို ဖြတ်တောက်သွားစေတဲ့ Crop များ မလုပ်ပါနဲ့။",
+                                "inputs": []
+                },
+                {
+                                "id": 6,
+                                "title": "၆။ သက်ဆိုင်ရာ B-roll များ ထည့်သွင်းခြင်း",
+                                "desc": "Video ထဲက အကြောင်းအရာကို ပိုမိုနားလည်လွယ်စေဖို့ Supporting Footage တွေ ထည့်သွင်းနိုင်ပါတယ်။",
+                                "en": "Identify moments where supporting footage would make my explanation clearer. Use my supplied footage first. If Syllaby is connected, generate three relevant AI B-roll clips using a supported model and matching aspect ratio. Check the credit cost before generation. Insert the finished clips at the matching spoken moments, mute their audio, and keep my narration continuous. Use real screen recordings for software demonstrations.",
+                                "mm": "ကျွန်ုပ်၏ ရှင်းပြချက်ကို ပိုမိုနားလည်လွယ်စေမယ့် Supporting Footage ထည့်သွင်းသင့်တဲ့ အချိန်တွေကို ရှာဖွေပါ။ ပထမဦးစွာ ကျွန်ုပ်ပေးထားတဲ့ Footage တွေကို အသုံးပြုပါ။\nSyllaby ကို ချိတ်ဆက်ထားပါက Supported Model နဲ့ သင့်လျော်တဲ့ Aspect Ratio ကို အသုံးပြုပြီး AI B-roll Clip ၃ ခု ဖန်တီးပါ။ မဖန်တီးမီ Credit Cost ကို စစ်ဆေးပါ။\nဖန်တီးပြီးသား Clip တွေကို သက်ဆိုင်ရာ စကားပြောအပိုင်းတွေနဲ့ ကိုက်ညီအောင် ထည့်သွင်းပါ။ B-roll Audio ကို Mute လုပ်ပြီး ကျွန်ုပ်၏ Narration ကို ဆက်တိုက်ကြားရအောင် ထိန်းသိမ်းပါ။ Software Demonstration တွေအတွက်တော့ တကယ့် Screen Recording တွေကို အသုံးပြုပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 7,
+                                "title": "၇။ Remotion ဖြင့် Custom Animations ဖန်တီးခြင်း",
+                                "desc": "Video ထဲမှာ Step Number၊ Keyword Reveal နဲ့ Diagram တွေကို Animation အဖြစ် ထည့်သွင်းနိုင်ပါတယ်။",
+                                "en": "Use these Remotion docs to build original animations for this video. Add animated step numbers, keyword reveals, and simple diagrams where they explain what I am saying. Match my colors: [colors]. Time each reveal to the relevant spoken words. Add brief fades or slides at section changes. Keep narration continuous and account for transition overlaps so audio, captions, and visuals stay synchronized.",
+                                "mm": "ဒီ Video အတွက် Original Animations တွေ ဖန်တီးဖို့ Remotion Documentation ကို အသုံးပြုပါ။\nကျွန်ုပ်ပြောနေတဲ့ အကြောင်းအရာကို ရှင်းလင်းစေမယ့် နေရာတွေမှာ Animated Step Numbers၊ Keyword Reveals နဲ့ ရိုးရှင်းတဲ့ Diagrams တွေ ထည့်သွင်းပါ။ ကျွန်ုပ်၏ Brand Colors ဖြစ်တဲ့ [colors] နဲ့ ကိုက်ညီအောင် ပြုလုပ်ပါ။\nAnimation တစ်ခုချင်းစီ ပေါ်လာမယ့်အချိန်ကို သက်ဆိုင်ရာ စကားလုံးတွေနဲ့ ကိုက်ညီအောင် ချိန်ညှိပါ။ Section တစ်ခုကနေ တစ်ခု ပြောင်းတဲ့အချိန်မှာ Fade ဒါမှမဟုတ် Slide Transition အတိုလေးတွေ ထည့်ပါ။\nNarration ကို ဆက်တိုက်ကြားရအောင် ထိန်းသိမ်းပြီး Transition Overlap ကြောင့် Audio၊ Captions နဲ့ Visuals တွေ အချိန်မလွဲစေဖို့ သေချာစစ်ဆေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "colors",
+                                                                "label": "Brand အရောင်များ",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - blue and white"
+                                                }
+                                ]
+                },
+                {
+                                "id": 8,
+                                "title": "၈။ Audio ကို သန့်ရှင်းအောင် ပြင်ဆင်ခြင်း",
+                                "desc": "Video တစ်ခုမှာ အသံကြည်လင်မှုက Effect အများကြီးထည့်တာထက် ပိုအရေးကြီးပါတယ်။",
+                                "en": "Reduce steady background noise and balance the volume across my recording. Keep my voice natural. Add tiny fades at speech cuts to prevent clicks. If I provide licensed music, place it quietly underneath and lower it further during speech. Add subtle sound effects only when they support an animation or transition. Check for distortion and abrupt volume changes.",
+                                "mm": "Recording ထဲက တစ်သမတ်တည်း ကြားနေရတဲ့ Background Noise ကို လျှော့ချပြီး အသံအတိုးအကျယ်ကို တစ်ပြေးညီဖြစ်အောင် ချိန်ညှိပါ။ ကျွန်ုပ်၏ အသံကို သဘာဝကျတဲ့အတိုင်း ထိန်းသိမ်းပါ။\nSpeech Cut လုပ်ထားတဲ့ နေရာတွေမှာ Click Sound မဖြစ်စေဖို့ Fade အတိုလေးတွေ ထည့်ပါ။ ကျွန်ုပ်ပေးထားတဲ့ Licensed Music ရှိပါက နောက်ခံမှာ အသံတိုးတိုးနဲ့ ထည့်သွင်းပြီး စကားပြောနေချိန်မှာ အသံကို ထပ်မံလျှော့ချပါ။\nAnimation ဒါမှမဟုတ် Transition ကို အထောက်အကူပြုတဲ့နေရာတွေမှာသာ Subtle Sound Effects တွေ ထည့်ပါ။ Audio Distortion နဲ့ ရုတ်တရက် အသံအတိုးအကျယ် ပြောင်းလဲမှုတွေ ရှိ၊ မရှိ စစ်ဆေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 9,
+                                "title": "၉။ Video ကို Export လုပ်ပြီး အရည်အသွေးစစ်ဆေးခြင်း",
+                                "desc": "Edit ပြီးတာနဲ့ မပြီးသေးပါဘူး။ Export လုပ်ပြီး Video Quality ကိုပါ စစ်ဆေးဖို့ လိုအပ်ပါတယ်။",
+                                "en": "Export the finished edit as an MP4 using H.264 video and AAC audio. Create a 1080×1920 vertical version and a 1920×1080 horizontal version, adapting crops and text placement separately. Preserve the source frame rate. Check the opening, ending, speech cuts, caption timing, screen readability, and audio synchronization. Fix material problems and give me download links to the finished videos and subtitle files.",
+                                "mm": "ပြီးစီးသွားတဲ့ Video ကို H.264 Video Codec နဲ့ AAC Audio ကို အသုံးပြုပြီး MP4 Format ဖြင့် Export လုပ်ပါ။\n1080×1920 Vertical Version နဲ့ 1920×1080 Horizontal Version နှစ်မျိုး ဖန်တီးပါ။ Version တစ်ခုချင်းစီအတွက် Crop နဲ့ Text Placement ကို သီးခြားချိန်ညှိပါ။ မူရင်း Frame Rate ကို ထိန်းသိမ်းပါ။\nVideo အစ၊ အဆုံး၊ Speech Cut များ၊ Caption Timing၊ Screen Readability နဲ့ Audio Synchronization ကို စစ်ဆေးပါ။ အရေးကြီးတဲ့ ပြဿနာတွေရှိပါက ပြင်ဆင်ပြီး ပြီးစီးသွားတဲ့ Video နဲ့ Subtitle Files တွေရဲ့ Download Links ကို ပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 10,
+                                "title": "၁၀။ Facebook Account နဲ့ ချိတ်ဆက်ပြီး Schedule & Publish လုပ်ခြင်း",
+                                "desc": "Video ကို Edit ပြီးသွားတဲ့အခါ ကိုယ့်ရဲ့ Facebook Account သို့မဟုတ် Facebook Page နဲ့ ချိတ်ဆက်ပြီး Post ကို ကြိုတင် Schedule လုပ်ထားနိုင်ပါတယ်။",
+                                "en": "Use the available Facebook integration or connected publishing tools to connect to my Facebook account or Facebook Page. Import my finished MP4 video and prepare it for publication.\n\nWrite an engaging Facebook caption with relevant hashtags. Prepare the post for [date] at [time] in [timezone]. Choose the appropriate video format and make sure the caption, video, and thumbnail are ready.\n\nShow me the connected Facebook account or Page, the video preview, caption, and scheduled publication time for approval.\n\nAfter I approve, schedule the post using the available Facebook publishing tools. Confirm whether the post was successfully scheduled and provide its publication status.\n\nDo not publish anything without my approval. If direct Facebook scheduling is unavailable, explain the limitation and guide me to schedule the post through Facebook's official publishing interface.",
+                                "mm": "ရရှိနိုင်တဲ့ Facebook Integration ဒါမှမဟုတ် ချိတ်ဆက်ထားတဲ့ Publishing Tools တွေကို အသုံးပြုပြီး ကျွန်ုပ်၏ Facebook Account သို့မဟုတ် Facebook Page ကို ချိတ်ဆက်ပါ။ ပြီးစီးသွားတဲ့ MP4 Video ကို Import လုပ်ပြီး Publish တင်ဖို့ ပြင်ဆင်ပါ။\n\nFacebook မှာ လူစိတ်ဝင်စားစေမယ့် Caption တစ်ခုကို သက်ဆိုင်ရာ Hashtags တွေနဲ့အတူ ရေးပေးပါ။ [date] ရက်နေ့၊ [time] အချိန်၊ [timezone] အတိုင်း Post တင်ဖို့ ပြင်ဆင်ပါ။ သင့်လျော်တဲ့ Video Format ကို ရွေးချယ်ပြီး Caption၊ Video နဲ့ Thumbnail အားလုံး အဆင်သင့်ဖြစ်အောင် ပြုလုပ်ပါ။\n\nအတည်ပြုချက်မတောင်းမီ ချိတ်ဆက်ထားတဲ့ Facebook Account သို့မဟုတ် Page၊ Video Preview၊ Caption နဲ့ Schedule လုပ်ထားမယ့် အချိန်တို့ကို ကျွန်ုပ်အား ပြသပါ။\n\nကျွန်ုပ်အတည်ပြုပြီးနောက် ရရှိနိုင်တဲ့ Facebook Publishing Tools တွေကို အသုံးပြုပြီး Post ကို Schedule လုပ်ပါ။ Post ကို အောင်မြင်စွာ Schedule လုပ်ပြီး၊ မလုပ်ပြီး ပြန်လည်အတည်ပြုပေးပါ။ Publication Status ကိုလည်း ဖော်ပြပါ။\n\nကျွန်ုပ်၏ အတည်ပြုချက်မရမီ မည်သည့် Post ကိုမျှ Publish မလုပ်ပါနဲ့။ Facebook မှာ တိုက်ရိုက် Schedule လုပ်လို့မရပါက အဲဒီကန့်သတ်ချက်ကို ရှင်းပြပြီး Facebook ရဲ့ Official Publishing Interface မှတစ်ဆင့် Schedule လုပ်နိုင်မယ့် နည်းလမ်းကို လမ်းညွှန်ပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "date",
+                                                                "label": "တင်မယ့် ရက်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - 1 Dec 2026"
+                                                },
+                                                {
+                                                                "id": "time",
+                                                                "label": "တင်မယ့် အချိန်",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - 6:00 PM"
+                                                },
+                                                {
+                                                                "id": "timezone",
+                                                                "label": "Timezone",
+                                                                "type": "text",
+                                                                "hint": "ဥပမာ - Asia/Yangon"
+                                                }
+                                ]
+                }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
