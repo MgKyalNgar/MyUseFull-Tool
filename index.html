@@ -230,6 +230,41 @@
             font-size: 1.5rem;
         }
 
+        .sort-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 auto 20px auto;
+            width: 100%;
+            max-width: 900px;
+            padding: 0 15px;
+        }
+
+        .sort-bar .sort-btn {
+            background: rgba(10, 15, 25, 0.85);
+            border: 1px solid #1e293b;
+            color: #8b9bb4;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .sort-bar .sort-btn:hover {
+            border-color: #00f3ff;
+            color: #e2e8f0;
+        }
+
+        .sort-bar .sort-btn.active {
+            background: #00f3ff;
+            border-color: #00f3ff;
+            color: #040812;
+        }
+
     </style>
 </head>
 <body>
@@ -237,6 +272,12 @@
     <div class="header">
         <h1>Kyal_Ngar's_Prompt_Hub</h1>
         <p class="subtitle">// System.SelectModule()</p>
+    </div>
+
+    <div class="sort-bar" id="sort-bar">
+        <button class="sort-btn active" data-sort="group">အုပ်စုလိုက်</button>
+        <button class="sort-btn" data-sort="newest">အသစ် → အဟောင်း</button>
+        <button class="sort-btn" data-sort="oldest">အဟောင်း → အသစ်</button>
     </div>
 
     <div class="main-container" id="main-container"></div>
@@ -251,6 +292,7 @@
 		    {
                 category: "🎨 Creative Design",
                 title: "Photoshop Prompts",
+                ord: 1,
                 desc: "Image Editing & Generative AI",
                 icon: "🎨",
                 url: "PromptColc/Prompt for Use as Photoshop.html",
@@ -261,6 +303,7 @@
             {
                 category: "🎨 Creative Design",
                 title: "Nano Banana Prompts",
+                ord: 2,
                 desc: "Creative Image Generation",
                 icon: "🍌",
                 url: "PromptColc/Prompt for Nano Banana.html",
@@ -271,6 +314,7 @@
             {
                 category: "🌐 Facebook Strategy",
                 title: "FB Page Growth",
+                ord: 3,
                 desc: "Viral Hooks & Content Strategy",
                 icon: "🚀",
                 url: "PromptColc/Prompt for Facebook Page.html",
@@ -281,6 +325,7 @@
             {
                 category: "🌐 Facebook Strategy",
                 title: "FB Engage Master",
+                ord: 4,
                 desc: "Engagement & Community Building",
                 icon: "💬",
                 url: "PromptColc/Prompt for Facebook Engage.html",
@@ -291,6 +336,7 @@
             {
                 category: "▶️ YouTube Mastery",
                 title: "YT 30-Day Prompts",
+                ord: 5,
                 desc: "Monetization in 30-90 Days",
                 icon: "▶️",
                 url: "PromptColc/Prompt for Youtube 30 Day.html",
@@ -301,6 +347,7 @@
             {
                 category: "▶️ YouTube Mastery",
                 title: "YT Channel Mastery",
+                ord: 6,
                 desc: "Growth & Monetization Strategy",
                 icon: "💰",
                 url: "PromptColc/Prompt for Youtube Monetization.html",
@@ -311,6 +358,7 @@
 			{
                 category: "💡 Life & E-Commerce",
                 title: "Boost Your Life",
+                ord: 7,
                 desc: "Productivity & Life Hacking Prompts",
                 icon: "🌱",
                 url: "PromptColc/Prompt for Boost Your Life.html",
@@ -321,6 +369,7 @@
             {
                 category: "💡 Life & E-Commerce",
                 title: "Dress Shop Prompts",
+                ord: 8,
                 desc: "Fashion & Product Photography",
                 icon: "👗",
                 url: "PromptColc/Prompt for Dress Shop.html",
@@ -331,6 +380,7 @@
 			{
                 category: "🎨 Creative Design",
                 title: "Pro Product Photography",
+                ord: 9,
                 desc: "Studio, Outdoor & Food Photography",
                 icon: "📸",
                 url: "PromptColc/Prompt for Professional Product Photography.html",
@@ -341,6 +391,7 @@
 			{
                 category: "⚙️ Productivity & Automation", 
                 title: "Claude Workflow",
+                ord: 10,
                 desc: "Agentic Automation Prompts",
                 icon: "⚙️",
                 url: "PromptColc/Prompt for Claude Workflow.html",
@@ -351,6 +402,7 @@
 			{
                 category: "💡 Life & E-Commerce",
                 title: "Product Idea Prompts",
+                ord: 11,
                 desc: "30 Content Ideas for Biz",
                 icon: "🛒",
                 url: "PromptColc/Prompt for Product Idea 30.html",
@@ -361,6 +413,7 @@
 			{
                 category: "▶️ YouTube Mastery",
                 title: "NotebookLM Prompts",
+                ord: 12,
                 desc: "Analyze YT Channel Transcripts",
                 icon: "📓",
                 url: "PromptColc/Prompt for NotebookLM Youtube.html",
@@ -371,6 +424,7 @@
 			{
                 category: "⚙️ Productivity & Automation",
                 title: "Power Productivity",
+                ord: 13,
                 desc: "5 Prompts to 10x your output",
                 icon: "⚡",
                 url: "PromptColc/Prompt for 5 Powerful Productivity.html",
@@ -381,6 +435,7 @@
 			{
                 category: "▶️ YouTube Mastery",
                 title: "Viral Short-Form Prompts",
+                ord: 14,
                 desc: "10 Prompts for Viral AI Videos",
                 icon: "📱",
                 url: "PromptColc/Prompt for Short-form Video.html",
@@ -391,6 +446,7 @@
 			{
                 category: "🌐 Facebook Strategy",
                 title: "30-Day Content in 60 Min",
+                ord: 15,
                 desc: "High-quality Content Strategy",
                 icon: "⏱️",
                 url: "PromptColc/Prompt for 30 Day Content.html",
@@ -401,6 +457,7 @@
 			{
                 category: "🌐 Facebook Strategy",
                 title: "FB Page Growth Hacks",
+                ord: 16,
                 desc: "5 Prompts for Real Reach",
                 icon: "🚀",
                 url: "PromptColc/Prompt for Facebook Page Growth.html",
@@ -411,6 +468,7 @@
 			{
                 category: "🎨 Creative Design",
                 title: "Graphic Design AI",
+                ord: 17,
                 desc: "8 AI Image Editing Prompts",
                 icon: "🖌️",
                 url: "PromptColc/Prompt for Graphic Design.html",
@@ -421,6 +479,7 @@
 			{
                 category: "🌐 Facebook Strategy",
                 title: "Personal Branding Prompts",
+                ord: 18,
                 desc: "8 ChatGPT Prompts for Brand",
                 icon: "🌟",
                 url: "PromptColc/Prompt for Personal Branding.html",
@@ -431,6 +490,7 @@
 			{
                 category: "🎨 Creative Design",
                 title: "Nano Banana 2 Guide",
+                ord: 19,
                 desc: "Ultimate Guide for Banana 2",
                 icon: "🍌",
                 url: "PromptColc/Prompt for Nano Banana 2 Guide.html",
@@ -441,6 +501,7 @@
 			{
                 category: "🎨 Creative Design",
                 title: "Nano Banana 2 Guide 02",
+                ord: 20,
                 desc: "Ultimate Guide for Banana 2 Other Style",
                 icon: "🍌",
                 url: "PromptColc/Prompt for Nano Banana 2 Guide 02.html",
@@ -451,6 +512,7 @@
 			{
                 category: "💡 Life & E-Commerce",
                 title: "Claude Income Prompts",
+                ord: 21,
                 desc: "12 Prompts for Passive Income",
                 icon: "💸",
                 url: "PromptColc/Prompt for Claude Income.html",
@@ -461,6 +523,7 @@
 			{
                 category: "📝 Content Writing",
                 title: "Book Writing Prompts",
+                ord: 22,
                 desc: "12 Prompts to Write a Book",
                 icon: "📖",
                 url: "PromptColc/Prompt for Book Writing.html",
@@ -471,6 +534,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "Grok 4.3 Prompts",
+                ord: 23,
                 desc: "11 Powerful Prompts for Grok",
                 icon: "🌌",
                 url: "PromptColc/Prompt for Grok 4.3.html",
@@ -481,6 +545,7 @@
 			{
                 category: "⚙️ Productivity & Automation",
                 title: "Web Builder Prompts",
+                ord: 24,
                 desc: "10 Prompts for Gemini Web Dev",
                 icon: "🌐",
                 url: "PromptColc/Prompt for Web Builder.html",
@@ -491,6 +556,7 @@
 			{
                 category: "⚙️ Productivity & Automation",
                 title: "Web Strategy Prompts",
+                ord: 25,
                 desc: "8 Prompts for Website Creation",
                 icon: "🕸️",
                 url: "PromptColc/Prompt for Web Strategy.html",
@@ -501,6 +567,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "AI Operator Prompts",
+                ord: 26,
                 desc: "10 Prompts to Build Your AI Operator",
                 icon: "🤖",
                 url: "PromptColc/Prompt for AI Operator.html",
@@ -511,6 +578,7 @@
 			{
                 category: "🎨 Creative Design",
                 title: "Lyria Audio Prompts",
+                ord: 27,
                 desc: "Interactive Prompts for Google Lyria",
                 icon: "🎵",
                 url: "PromptColc/Prompt for Lyria Audio.html",
@@ -521,6 +589,7 @@
 			{
                 category: "🎨 Creative Design",
                 title: "ChatGPT Graphic Design Prompts",
+                ord: 34,
                 desc: "10 Prompts to Design Posters, Logos & Ads with ChatGPT",
                 icon: "🎨",
                 url: "PromptColc/Prompt for ChatGPT Graphic Design.html",
@@ -531,6 +600,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "Claude Coding Prompts",
+                ord: 28,
                 desc: "9 Prompts to Use Claude as a Senior Developer",
                 icon: "💻",
                 url: "PromptColc/Prompt for Claude Coding.html",
@@ -541,6 +611,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "Google AI Studio Prompts",
+                ord: 29,
                 desc: "7 Prompts to Build AI Apps Without Coding",
                 icon: "✨",
                 url: "PromptColc/Prompt for Google AI Studio.html",
@@ -551,6 +622,7 @@
 			{
                 category: "💡 Life & E-Commerce",
                 title: "ChatGPT Freelance Prompts",
+                ord: 30,
                 desc: "7 Prompts to Start Freelancing with ChatGPT",
                 icon: "💼",
                 url: "PromptColc/Prompt for ChatGPT Freelance.html",
@@ -561,6 +633,7 @@
 			{
                 category: "💡 Life & E-Commerce",
                 title: "Gemini Money Prompts",
+                ord: 33,
                 desc: "7 Prompts to Earn Money Online with Gemini",
                 icon: "💰",
                 url: "PromptColc/Prompt for Gemini Money.html",
@@ -571,6 +644,7 @@
 			{
                 category: "💡 Life & E-Commerce",
                 title: "Business Management Prompts",
+                ord: 36,
                 desc: "10 Prompts to Run Your Business with AI",
                 icon: "💼",
                 url: "PromptColc/Prompt for Business Management.html",
@@ -581,6 +655,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "ChatGPT Video Editing Prompts",
+                ord: 31,
                 desc: "10 Prompts to Edit Videos with ChatGPT",
                 icon: "🎬",
                 url: "PromptColc/Prompt for ChatGPT Video Editing.html",
@@ -591,6 +666,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "AI Prompting Techniques",
+                ord: 35,
                 desc: "7 Techniques to Get Better Results from Any AI",
                 icon: "🧠",
                 url: "PromptColc/Prompt for AI Prompting Techniques.html",
@@ -601,6 +677,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "Muse AI Video Editing Prompts",
+                ord: 37,
                 desc: "10 Prompts to Edit Videos with Meta Muse AI",
                 icon: "🎬",
                 url: "PromptColc/Prompt for Muse AI Video Editing.html",
@@ -611,6 +688,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "Advanced AI Prompt Engineering",
+                ord: 38,
                 desc: "10 Advanced Prompts to Master Prompt Engineering",
                 icon: "⚡",
                 url: "PromptColc/Prompt for Advanced AI Prompt Engineering.html",
@@ -621,6 +699,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "ChatGPT Dots Prompts",
+                ord: 40,
                 desc: "8 Prompts to Turn ChatGPT into Your AI Employee",
                 icon: "🤖",
                 url: "PromptColc/Prompt for ChatGPT Dots.html",
@@ -631,6 +710,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "Claude Website Development Prompts",
+                ord: 41,
                 desc: "13 Prompts to Build a Complete Website with Claude",
                 icon: "🌐",
                 url: "PromptColc/Prompt for Claude Website Development.html",
@@ -641,6 +721,7 @@
 			{
                 category: "🤖 AI Mastery",
                 title: "Gemini AI Expert Team Prompts",
+                ord: 42,
                 desc: "8 Prompts to Build Your AI Expert Team with Gemini",
                 icon: "✨",
                 url: "PromptColc/Prompt for Gemini AI Expert Team.html",
@@ -651,6 +732,7 @@
 			{
                 category: "⚙️ Productivity & Automation",
                 title: "Claude Excel Prompts",
+                ord: 32,
                 desc: "7 Prompts to Learn Excel with Claude",
                 icon: "📊",
                 url: "PromptColc/Prompt for Claude Excel.html",
@@ -661,6 +743,7 @@
 			{
                 category: "⚙️ Productivity & Automation",
                 title: "Multi-AI Excel Prompts",
+                ord: 39,
                 desc: "10 Prompts to Get Excel Work Done with Any AI",
                 icon: "📊",
                 url: "PromptColc/Prompt for Multi-AI Excel.html",
@@ -686,12 +769,48 @@
             return toolOk && topicOk;
         }
 
+        let sortMode = 'group';
+
+        document.querySelectorAll('#sort-bar .sort-btn').forEach(btn => {
+            btn.onclick = () => {
+                sortMode = btn.dataset.sort;
+                document.querySelectorAll('#sort-bar .sort-btn').forEach(b => b.classList.toggle('active', b === btn));
+                renderHub();
+            };
+        });
+
+        function makeCard(app) {
+            const card = document.createElement('a');
+            card.href = app.url;
+            card.className = 'app-card';
+            card.style.setProperty('--theme-color', app.theme);
+
+            card.innerHTML = `
+                <div class="card-icon">${app.icon}</div>
+                <div class="card-content">
+                    <div class="card-title">${app.title}</div>
+                    <div class="card-desc">${app.desc}</div>
+                </div>
+                <div class="go-icon">›</div>
+            `;
+            return card;
+        }
+
         function renderHub() {
             const sel = getSelected();
             const mainContainer = document.getElementById('main-container');
             mainContainer.innerHTML = '';
             const filtered = promptApps.filter(app => matches(app, sel));
 
+            // Sort လုပ်ရင် Group ပြုတ်သွားတယ် — ကတ်တွေကို တင်ခဲ့တဲ့အချိန် (ord) အလိုက်
+            // အစဉ်လိုက် တစ်တန်းတည်း ပြမယ်။ အုပ်စုလိုက်ကြည့်ချင်ရင် Group mode ကို ပြန်နှိပ်ပါ။
+            if (sortMode !== 'group') {
+                const ordered = [...filtered].sort((a, b) => sortMode === 'newest' ? b.ord - a.ord : a.ord - b.ord);
+                const grid = document.createElement('div');
+                grid.className = 'grid-container';
+                ordered.forEach(app => grid.appendChild(makeCard(app)));
+                mainContainer.appendChild(grid);
+            } else {
             const groupedApps = filtered.reduce((acc, app) => {
                 if (!acc[app.category]) {
                     acc[app.category] = [];
@@ -727,6 +846,7 @@
                 });
 
                 mainContainer.appendChild(grid);
+            }
             }
 
             // My Camera Tools link ကို Filter မရှိတဲ့ အချိန်မှာပဲ ပြမယ် —
