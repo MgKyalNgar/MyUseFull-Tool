@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>ChatGPT Dots Prompts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #06b6d4; /* Cyan */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #06b6d4;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #06b6d4;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #a5f3fc;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #06b6d4;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #a5f3fc;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #a5f3fc;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #06b6d4;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #06b6d4;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #06b6d4;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a5f3fc;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #06b6d4;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #06b6d4;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #06b6d4;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #06b6d4;
+            border: 1px solid #06b6d4;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #06b6d4;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>🤖 Prompt for ChatGPT Dots</h1>
+        <p class="subtitle">ChatGPT ကို ကိုယ့်ရဲ့ ကိုယ်ပိုင် AI ဝန်ထမ်းတစ်ယောက်လို ခိုင်းစေနိုင်ဖို့ Prompt (8) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🤖 ChatGPT Dots ဆိုတာ ဘာလဲ?</h2>
+        <p>Dots ဆိုတာ ကိုယ်တိုင် ChatGPT ကို အမြဲဖွင့်ပြီး ခိုင်းနေစရာမလိုဘဲ နောက်ကွယ်ကနေ ကိုယ့်အလုပ်တွေကို ဆက်လက်ကူညီလုပ်ဆောင်ပေးနိုင်တဲ့ Proactive AI Assistant တွေဖြစ်ပါတယ်။ ကိုယ်လုပ်နေတဲ့ Project တွေကို စောင့်ကြည့်ပေးတာ၊ လိုအပ်တဲ့အချက်အလက်တွေကို Research လုပ်ပေးတာ၊ Tasks တွေကို စီမံပေးတာနဲ့ သတ်မှတ်ထားတဲ့အလုပ်တွေကို အချိန်မီ Follow-up လုပ်ပေးတာတွေအထိ ကူညီနိုင်ပါတယ်။ တစ်နည်းအားဖြင့် ကိုယ့်အတွက် Personal AI Employee တစ်ယောက်ရှိလာသလိုပါပဲ။</p>
+        <h2>👥 ဘယ်သူတွေ အသုံးပြုနိုင်မလဲ?</h2>
+        <p>လောလောဆယ်မှာတော့ Free Plan မှာ မရသေးပါဘူး။ Pro, Plus နဲ့ Enterprise Plan သမားတွေ၊ အသက် ၁၈ နှစ်ပြည့်ပြီးနဲ့ သတ်မှတ်ထားတဲ့ Region အလိုက် သုံးလို့ရပါမယ်။</p>
+        <h2>💡 နောက်ဆုံးအနေနဲ့ သိထားသင့်တာ</h2>
+        <p>AI ကို အသုံးချတယ်ဆိုတာ ကိုယ်မေးတဲ့မေးခွန်းတွေကို အဖြေပြန်ရဖို့တစ်ခုတည်း မဟုတ်တော့ပါဘူး။ အခုလို Proactive AI Assistant တွေကို အသုံးပြုပြီး ကိုယ့်ရဲ့ နေ့စဉ်လုပ်ငန်းတွေကို စနစ်တကျ စီမံခန့်ခွဲနိုင်သလို အချိန်ကုန်သက်သာစေပြီး ပိုအရေးကြီးတဲ့ အလုပ်တွေအပေါ် အာရုံစိုက်နိုင်လာမှာပါ။ ဒါပေမဲ့ သတိပြုရမယ့်အချက်တစ်ခုရှိပါတယ်။ Dots ရဲ့ လုပ်ဆောင်နိုင်စွမ်းတွေဟာ ချိတ်ဆက်ထားတဲ့ Apps၊ ခွင့်ပြုချက်နဲ့ ရရှိနိုင်တဲ့ Feature တွေအပေါ် မူတည်ပါတယ်။ ငွေကြေးဆိုင်ရာ လုပ်ဆောင်ချက်တွေ၊ Message ပို့ခြင်းနဲ့ အရေးကြီးတဲ့ အပြောင်းအလဲတွေကိုတော့ ကိုယ်တိုင်စစ်ဆေးပြီးမှ ခွင့်ပြုသင့်ပါတယ်။ AI ကို အလုပ်ခိုင်းတတ်သူနဲ့ AI ကို အဖြေမေးရုံသာ အသုံးပြုသူကြားမှာ အနာဂတ်အလုပ်လုပ်ပုံ ကွာခြားလာတော့မှာပါ။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+                {
+                                "id": 1,
+                                "title": "၁။ Daily Work Assistant",
+                                "desc": "ကိုယ့်အတွက် Daily Work Assistant တစ်ယောက် တည်ဆောက်မယ်",
+                                "en": "Every weekday morning, review my connected calendar and recent messages.\nGive me: • My top 3 priorities • Important deadlines • Pending replies • Tasks that need attention\nSuggest what I should handle first.\nAsk before sending messages or making changes.",
+                                "mm": "အပတ်စဉ် ရုံးဖွင့်ရက်တိုင်း မနက်ပိုင်းမှာ ကျွန်တော့်ရဲ့ ချိတ်ဆက်ထားတဲ့ Calendar နဲ့ လတ်တလော Messages တွေကို စစ်ဆေးပေးပါ။\nအောက်ပါအချက်တွေကို စုစည်းတင်ပြပေးပါ။\n• ဒီနေ့အတွက် အရေးအကြီးဆုံး လုပ်ဆောင်ရမယ့်အရာ (၃) ခု • အရေးကြီးတဲ့ Deadline များ • ပြန်လည်ဖြေကြားဖို့ ကျန်နေသေးတဲ့ Messages များ • အထူးဂရုစိုက်ဖို့ လိုအပ်နေတဲ့ Tasks များ\nဘယ်အလုပ်ကို အရင်ဆုံးလုပ်သင့်တယ်ဆိုတာ အကြံပြုပေးပါ။\nMessages ပို့ခြင်း သို့မဟုတ် အပြောင်းအလဲတစ်ခုခု ပြုလုပ်ခြင်းမပြုမီ ကျွန်တော့်ဆီက ခွင့်ပြုချက်တောင်းခံပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 2,
+                                "title": "၂။ Follow-up Tracker",
+                                "desc": "Follow-up လုပ်ဖို့ မေ့လျော့တာမျိုး မရှိစေတော့ဘူး",
+                                "en": "Track the important commitments I make in my connected emails and work apps.\nCreate a follow-up list with: • Person • What I promised • Due date • Current status\nFlag overdue items and draft a suitable follow-up.\nShow me the draft before sending.",
+                                "mm": "ကျွန်တော့်ရဲ့ ချိတ်ဆက်ထားတဲ့ Email နဲ့ Work Apps တွေထဲမှာ အခြားသူတွေကို ကတိပေးထားတဲ့ အရေးကြီးတဲ့အချက်တွေကို စောင့်ကြည့်မှတ်တမ်းတင်ပေးပါ။\nအောက်ပါအချက်တွေနဲ့ Follow-up List တစ်ခု ပြုလုပ်ပေးပါ။\n• ဆက်သွယ်ရမယ့်သူ • ကျွန်တော် ကတိပေးထားတဲ့အကြောင်းအရာ • ပြီးစီးရမယ့်ရက် • လက်ရှိလုပ်ဆောင်မှုအခြေအနေ\nသတ်မှတ်ရက်ကျော်လွန်နေတဲ့အရာတွေကို သီးခြားဖော်ပြပေးပြီး သင့်တော်တဲ့ Follow-up Message ကိုလည်း ရေးဆွဲပေးပါ။\nMessage မပို့ခင် ကျွန်တော့်ကို အရင်ပြသပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 3,
+                                "title": "၃။ Content Creation Workflow",
+                                "desc": "Content Creation Workflow ကို စီမံခိုင်းမယ်",
+                                "en": "Help me manage my content projects.\nTrack: • Ideas • Research • Drafts • Publishing dates • Performance notes\nKeep everything organized.\nEach morning, show me what needs to be created, edited or published next.",
+                                "mm": "ကျွန်တော့်ရဲ့ Content Creation Projects တွေကို စီမံခန့်ခွဲရာမှာ ကူညီပေးပါ။\nအောက်ပါအချက်တွေကို စောင့်ကြည့်မှတ်တမ်းတင်ပေးပါ။\n• Content Ideas များ • Research အချက်အလက်များ • ရေးသားပြီးသော Draft များ • Publishing ပြုလုပ်မယ့်ရက်များ • Content Performance နဲ့ ပတ်သက်တဲ့ မှတ်ချက်များ\nအချက်အလက်အားလုံးကို စနစ်တကျ စုစည်းထားပေးပါ။\nမနက်တိုင်း ဘယ် Content ကို အသစ်ဖန်တီးရမလဲ၊ ဘယ်ဟာကို ပြန်လည်ပြင်ဆင်ရမလဲ၊ ဘယ်ဟာကို Publish လုပ်ရမလဲဆိုတာ ပြသပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 4,
+                                "title": "၄။ Business Opportunity Research",
+                                "desc": "Business Opportunity အသစ်တွေ ရှာဖွေခိုင်းမယ်",
+                                "en": "Research potential AI and SaaS collaboration opportunities for my creator account.\nFind relevant companies, official websites and collaboration opportunities.\nCreate a tracker with: • Company • Product • Contact page • Why it's relevant • Suggested pitch\nOnly include opportunities you can verify.",
+                                "mm": "ကျွန်တော့်ရဲ့ Creator Account အတွက် AI နဲ့ SaaS နယ်ပယ်က Brand Collaboration နဲ့ Business Partnership အခွင့်အလမ်းတွေကို Research လုပ်ပေးပါ။\nသက်ဆိုင်ရာ Company တွေ၊ Official Website တွေနဲ့ ပူးပေါင်းလုပ်ဆောင်နိုင်မယ့် အခွင့်အလမ်းတွေကို ရှာဖွေပေးပါ။\nအောက်ပါအချက်တွေပါဝင်တဲ့ Tracker တစ်ခု ဖန်တီးပေးပါ။\n• Company အမည် • သူတို့ရဲ့ Product • ဆက်သွယ်နိုင်မယ့် Contact Page • ကျွန်တော့်အတွက် ဘာကြောင့် သင့်တော်သလဲ • ပူးပေါင်းဆောင်ရွက်ဖို့ ပေးပို့နိုင်မယ့် Pitch Message\nအတည်ပြုစစ်ဆေးနိုင်တဲ့ အခွင့်အလမ်းတွေကိုသာ ထည့်သွင်းပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 5,
+                                "title": "၅။ Project Tracker",
+                                "desc": "Project တွေကို ရပ်တန့်မသွားအောင် စောင့်ကြည့်ခိုင်းမယ်",
+                                "en": "Take responsibility for tracking this project: [PROJECT].\nBreak it into tasks and milestones.\nMonitor progress using my connected apps.\nIdentify delays, missing information and upcoming deadlines.\nGive me a short progress report and suggest the next action.",
+                                "mm": "[PROJECT] ဆိုတဲ့ Project ရဲ့ တိုးတက်မှုအခြေအနေကို စဉ်ဆက်မပြတ် စောင့်ကြည့်မှတ်တမ်းတင်ပေးပါ။\nProject ကို လုပ်ဆောင်ရမယ့် Tasks နဲ့ Milestones တွေအဖြစ် ခွဲခြားပေးပါ။\nကျွန်တော့်ရဲ့ ချိတ်ဆက်ထားတဲ့ Apps တွေကို အသုံးပြုပြီး လုပ်ငန်းတိုးတက်မှုကို စောင့်ကြည့်ပေးပါ။\nနှောင့်နှေးနေတဲ့အလုပ်တွေ၊ လိုအပ်နေသေးတဲ့ အချက်အလက်တွေနဲ့ နီးကပ်လာတဲ့ Deadline တွေကို ရှာဖွေဖော်ထုတ်ပေးပါ။\nအကျဉ်းချုပ် Progress Report တစ်ခု တင်ပြပေးပြီး နောက်တစ်ဆင့် ဘာလုပ်သင့်တယ်ဆိုတာ အကြံပြုပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "PROJECT",
+                                                                "label": "Project",
+                                                                "type": "text",
+                                                                "hint": "စောင့်ကြည့်ခိုင်းမယ့် Project အမည်"
+                                                }
+                                ]
+                },
+                {
+                                "id": 6,
+                                "title": "၆။ Bills & Subscriptions Monitor",
+                                "desc": "နေ့စဉ်အသုံးစရိတ်နဲ့ Subscription တွေကို စောင့်ကြည့်ခိုင်းမယ်",
+                                "en": "Help me monitor my connected bills and subscriptions.\nFlag: • Unexpected price increases • Duplicate subscriptions • Upcoming renewals • Unusual charges\nCompare available alternatives when useful.\nNever cancel or purchase anything without my approval.",
+                                "mm": "ကျွန်တော့်ရဲ့ ချိတ်ဆက်ထားတဲ့ Bills နဲ့ Subscriptions တွေကို စောင့်ကြည့်စစ်ဆေးပေးပါ။\nအောက်ပါအချက်တွေကို သတိပေးဖော်ပြပေးပါ။\n• မမျှော်လင့်ထားဘဲ ဈေးနှုန်းမြင့်တက်လာမှုများ • ထပ်နေတဲ့ Subscriptions များ • သက်တမ်းတိုးရမယ့် ရက်နီးလာတဲ့ ဝန်ဆောင်မှုများ • ပုံမှန်မဟုတ်တဲ့ ငွေကြေးကောက်ခံမှုများ\nအသုံးဝင်မယ်ဆိုရင် အခြားရွေးချယ်စရာ ဝန်ဆောင်မှုတွေနဲ့လည်း နှိုင်းယှဉ်ပေးပါ။\nကျွန်တော့်ရဲ့ ခွင့်ပြုချက်မရဘဲ ဘယ်ဝန်ဆောင်မှုကိုမှ Cancel မလုပ်ပါနဲ့။ ဘာပစ္စည်း၊ ဝန်ဆောင်မှုကိုမှ ဝယ်ယူခြင်းလည်း မပြုလုပ်ပါနဲ့။",
+                                "inputs": []
+                },
+                {
+                                "id": 7,
+                                "title": "၇။ Meeting Prep",
+                                "desc": "အရေးကြီး Meeting တွေအတွက် ကြိုတင်ပြင်ဆင်ပေးခိုင်းမယ်",
+                                "en": "Before each important meeting, review the relevant connected emails, calendar events and documents.\nPrepare: • Meeting purpose • People involved • Previous discussions • Pending decisions • Questions I should ask\nKeep the briefing short and useful.",
+                                "mm": "အရေးကြီးတဲ့ Meeting တစ်ခုစီ မတိုင်မီ သက်ဆိုင်ရာ ချိတ်ဆက်ထားတဲ့ Emails၊ Calendar Events နဲ့ Documents တွေကို ကြိုတင်စစ်ဆေးပေးပါ။\nMeeting အတွက် အောက်ပါအချက်တွေကို ပြင်ဆင်ပေးပါ။\n• Meeting ပြုလုပ်ရတဲ့ ရည်ရွယ်ချက် • ပါဝင်တက်ရောက်မယ့်သူများ • ယခင်က ဆွေးနွေးထားတဲ့ အကြောင်းအရာများ • ဆုံးဖြတ်ချက်ချဖို့ ကျန်နေသေးတဲ့ ကိစ္စများ • ကျွန်တော် မေးမြန်းသင့်တဲ့ မေးခွန်းများ\nအချိန်တိုအတွင်း ဖတ်ရှုနားလည်နိုင်ပြီး အသုံးဝင်မယ့် အကျဉ်းချုပ်ပုံစံနဲ့ တင်ပြပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 8,
+                                "title": "၈။ Personal Project Manager",
+                                "desc": "ကိုယ့်ရဲ့ Personal Project Manager အဖြစ် အသုံးပြုမယ်",
+                                "en": "Help me manage my ongoing projects.\nCheck progress regularly. Find unfinished tasks. Track deadlines. Identify blockers. Prepare weekly reports.\nSuggest what can be automated.\nAsk for approval before taking important external actions.",
+                                "mm": "ကျွန်တော် လက်ရှိလုပ်ဆောင်နေတဲ့ Project အားလုံးကို စီမံခန့်ခွဲရာမှာ ကူညီပေးပါ။\n• Project တစ်ခုချင်းစီရဲ့ တိုးတက်မှုကို ပုံမှန်စစ်ဆေးပေးပါ။ • မပြီးသေးတဲ့ Tasks တွေကို ရှာဖွေဖော်ထုတ်ပေးပါ။ • Deadline တွေကို စောင့်ကြည့်ပေးပါ။ • လုပ်ငန်းတိုးတက်မှုကို အဟန့်အတားဖြစ်စေတဲ့ ပြဿနာတွေကို ဖော်ထုတ်ပေးပါ။ • အပတ်စဉ် Progress Report တွေ ပြုလုပ်ပေးပါ။\nဘယ်အလုပ်တွေကို Automation ပြုလုပ်နိုင်မလဲဆိုတာလည်း အကြံပြုပေးပါ။\nအရေးကြီးတဲ့ ပြင်ပလုပ်ဆောင်ချက်တွေ မပြုလုပ်မီ ကျွန်တော့်ဆီက ခွင့်ပြုချက်ရယူပါ။",
+                                "inputs": []
+                }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
