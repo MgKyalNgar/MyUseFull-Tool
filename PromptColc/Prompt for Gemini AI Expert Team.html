@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Gemini AI Expert Team Prompts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #a855f7; /* Purple */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #a855f7;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #a855f7;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #e9d5ff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #a855f7;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #e9d5ff;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #e9d5ff;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #a855f7;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #a855f7;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #a855f7;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e9d5ff;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #a855f7;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #a855f7;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #a855f7;
+            border: 1px solid #a855f7;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #a855f7;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>✨ Prompt for Gemini AI Expert Team</h1>
+        <p class="subtitle">Gemini တစ်ခုတည်းနဲ့ AI Expert Team တစ်ဖွဲ့လို အသုံးချနိုင်ဖို့ Prompt (8) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🚨 Gemini က မေးခွန်းဖြေတဲ့ AI ထက် ပိုတယ်</h2>
+        <p>Google Gemini က ရိုးရိုးမေးခွန်းတွေ ဖြေကြားပေးနိုင်တဲ့ AI တစ်ခုထက် အများကြီးပိုပြီး စွမ်းဆောင်နိုင်ပြီဖြစ်ပါတယ်။ လူအများစုက Gemini ကို မေးခွန်းမေးဖို့၊ အဖြေရှာဖို့လောက်ပဲ အသုံးပြုနေကြပေမဲ့ AI ကို ထိရောက်စွာအသုံးချတတ်တဲ့ Content Creator တွေကတော့ Gemini ကို ကိုယ့်ရဲ့ ကိုယ်ပိုင် AI Expert Team တစ်ဖွဲ့အဖြစ် ပြောင်းလဲအသုံးပြုနေကြပါပြီ။ Content Strategist၊ Video Producer၊ SEO Specialist၊ Graphic Designer စတဲ့ ကျွမ်းကျင်သူတွေကို သီးခြားငှားရမ်းစရာမလိုဘဲ သက်ဆိုင်ရာ Prompt တွေကို အသုံးပြုပြီး Gemini ဆီကနေ အကူအညီရယူနိုင်ပါတယ်။</p>
+        <h2>🔥 နောက်ဆုံးအကြံပြုချက်</h2>
+        <p>ဒီ Prompt ၈ မျိုးကို Gemini မှာ တစ်ခုချင်းစီ အသုံးပြုကြည့်ပါ။ ပိုမိုကောင်းမွန်တဲ့ Result ရရှိဖို့ဆိုရင် ကိုယ့်ရဲ့ Niche၊ Target Audience၊ Brand Name နဲ့ ရည်ရွယ်ချက်တွေကိုလည်း Prompt ထဲမှာ ထည့်သွင်းပေးသင့်ပါတယ်။ ဥပမာ — ကိုယ်က YouTube Creator ဆိုရင် YouTube နဲ့သက်ဆိုင်တဲ့ Strategy တွေ တောင်းနိုင်ပါတယ်။ Facebook Page ထောင်ထားသူဆိုရင် Page Growth နဲ့ Engagement ပိုင်းကို အဓိကထားပြီး မေးနိုင်ပါတယ်။ AI Content Creator ဆိုရင် AI Image၊ AI Video နဲ့ Content Marketing ပိုင်းတွေကို အဓိကထားပြီး အသုံးပြုနိုင်ပါတယ်။</p>
+        <h2>💡 မှတ်ထားပါ</h2>
+        <p>AI ကို မေးခွန်းဖြေတဲ့ Tool တစ်ခုအဖြစ်ပဲ မသုံးပါနဲ့။ ကိုယ့်ရဲ့ လုပ်ငန်းနဲ့ Content Creation ကို တိုးတက်အောင် ကူညီပေးနိုင်တဲ့ ကိုယ်ပိုင် AI Team တစ်ဖွဲ့အဖြစ် အသုံးချကြည့်ပါ။ အသုံးဝင်တယ်ဆိုရင် နောက်မှပြန်သုံးနိုင်ဖို့ Save လုပ်ထားပြီး တခြား Content Creator မိတ်ဆွေတွေဆီကိုလည်း Share ပေးသွားနိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+                {
+                                "id": 1,
+                                "title": "၁။ AI Content Strategist",
+                                "desc": "Content မဟာဗျူဟာရေးဆွဲသူ",
+                                "en": "Act as my expert content strategist. Analyze my [niche], identify my [target audience], discover trending topics and create a 30-day content plan designed for maximum reach and engagement.",
+                                "mm": "ကျွန်တော့်ရဲ့ ကျွမ်းကျင်သော Content Strategist တစ်ဦးအဖြစ် တာဝန်ယူဆောင်ရွက်ပေးပါ။ ကျွန်တော့်ရဲ့ [niche] ကို အသေးစိတ်လေ့လာသုံးသပ်ပြီး [target audience] ကို သတ်မှတ်ပေးပါ။ လက်ရှိခေတ်စားနေသော Trending Topics များကို ရှာဖွေဖော်ထုတ်ပေးပြီး ပရိသတ်ထံ အများဆုံးရောက်ရှိနိုင်ရန်နှင့် Engagement ကောင်းမွန်စေရန် ရည်ရွယ်ထားသော ရက်ပေါင်း ၃၀ စာ Content Plan တစ်ခုကို ရေးဆွဲပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "niche",
+                                                                "label": "Niche",
+                                                                "type": "text",
+                                                                "hint": "ကိုယ့်ရဲ့ Content Niche"
+                                                },
+                                                {
+                                                                "id": "target audience",
+                                                                "label": "Target Audience",
+                                                                "type": "text",
+                                                                "hint": "ရည်ရွယ်ထားသော ပရိသတ်"
+                                                }
+                                ]
+                },
+                {
+                                "id": 2,
+                                "title": "၂။ Viral Content Creator",
+                                "desc": "လူကြိုက်များသော Content ဖန်တီးသူ",
+                                "en": "Act as a viral content creator. Turn my [topic] into engaging posts, powerful hooks, attention-grabbing captions and shareable content that makes people stop scrolling.",
+                                "mm": "ကျွန်တော့်ရဲ့ Viral Content Creator တစ်ဦးအဖြစ် လုပ်ဆောင်ပေးပါ။ ကျွန်တော်ပေးထားသော [topic] ကို ပရိသတ်စိတ်ဝင်စားစေမည့် Post များအဖြစ် ပြောင်းလဲဖန်တီးပေးပါ။ စာဖတ်သူ၏ အာရုံကို ချက်ချင်းဖမ်းစားနိုင်သော Hook များ၊ ဆွဲဆောင်မှုရှိသော Caption များနှင့် အခြားသူများထံ ပြန်လည်မျှဝေချင်စေမည့် Shareable Content များကို ရေးသားပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "topic",
+                                                                "label": "Topic",
+                                                                "type": "text",
+                                                                "hint": "ဖန်တီးချင်တဲ့ အကြောင်းအရာ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 3,
+                                "title": "၃။ Video Production Expert",
+                                "desc": "ဗီဒီယိုထုတ်လုပ်ရေး ကျွမ်းကျင်သူ",
+                                "en": "Act as my professional video producer. Take my [idea] and create a complete video plan with scripts, scenes, camera directions, B-roll suggestions and editing instructions.",
+                                "mm": "ကျွန်တော့်ရဲ့ Professional Video Producer တစ်ဦးအဖြစ် တာဝန်ယူဆောင်ရွက်ပေးပါ။ ကျွန်တော်ပေးထားသော [idea] ကို အခြေခံပြီး ပြည့်စုံသော Video Production Plan တစ်ခု ဖန်တီးပေးပါ။ Video Script၊ Scene တစ်ခုချင်းစီ၏ အစီအစဉ်၊ Camera Direction၊ B-roll အတွက် အကြံပြုချက်များနှင့် Editing Instructions များကို အသေးစိတ်ရေးဆွဲပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "idea",
+                                                                "label": "Video Idea",
+                                                                "type": "text",
+                                                                "hint": "Video Idea"
+                                                }
+                                ]
+                },
+                {
+                                "id": 4,
+                                "title": "၄။ SEO Growth Expert",
+                                "desc": "SEO တိုးတက်ရေး ကျွမ်းကျင်သူ",
+                                "en": "Act as an SEO specialist. Research relevant keywords for my [niche], analyze search intent and create SEO-friendly titles, descriptions, tags and content strategies to improve organic reach.",
+                                "mm": "ကျွန်တော့်ရဲ့ SEO Specialist တစ်ဦးအဖြစ် လုပ်ဆောင်ပေးပါ။ ကျွန်တော့်ရဲ့ [niche] နှင့် သက်ဆိုင်သော Keywords များကို ရှာဖွေလေ့လာပြီး အသုံးပြုသူများ၏ Search Intent ကို သုံးသပ်ပေးပါ။ Search Engine များတွင် ပိုမိုတွေ့ရှိနိုင်ရန် SEO-friendly ဖြစ်သော Title၊ Description၊ Tags များနှင့် Organic Reach တိုးတက်စေမည့် Content Strategy များကို ဖန်တီးပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "niche",
+                                                                "label": "Niche",
+                                                                "type": "text",
+                                                                "hint": "ကိုယ့်ရဲ့ Content Niche"
+                                                }
+                                ]
+                },
+                {
+                                "id": 5,
+                                "title": "၅။ Creative Design Director",
+                                "desc": "ဖန်တီးမှုဒီဇိုင်း ဒါရိုက်တာ",
+                                "en": "Act as my creative design director. Generate professional thumbnail concepts, poster layouts, color combinations, typography suggestions and AI image prompts for my [brand].",
+                                "mm": "ကျွန်တော့်ရဲ့ Creative Design Director တစ်ဦးအဖြစ် တာဝန်ယူပေးပါ။ ကျွန်တော့်ရဲ့ [brand] နှင့် လိုက်ဖက်သော Professional Thumbnail Concept များ၊ Poster Layout များ၊ သင့်တော်သော Color Combination များနှင့် Typography ဆိုင်ရာ အကြံပြုချက်များကို ဖန်တီးပေးပါ။ ထို့အပြင် ကျွန်တော့်ရဲ့ [brand] အတွက် အသုံးပြုနိုင်မည့် AI Image Generation Prompt များကိုလည်း ရေးသားပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "brand",
+                                                                "label": "Brand",
+                                                                "type": "text",
+                                                                "hint": "ကိုယ့်ရဲ့ Brand အမည်"
+                                                }
+                                ]
+                },
+                {
+                                "id": 6,
+                                "title": "၆။ Social Media Growth Expert",
+                                "desc": "Social Media တိုးတက်ရေး ကျွမ်းကျင်သူ",
+                                "en": "Act as my social media growth manager. Build a platform-specific strategy for YouTube, Facebook, Instagram, and TikTok. Suggest posting schedules, content formats and engagement tactics.",
+                                "mm": "ကျွန်တော့်ရဲ့ Social Media Growth Manager တစ်ဦးအဖြစ် လုပ်ဆောင်ပေးပါ။ YouTube၊ Facebook၊ Instagram နှင့် TikTok တို့အတွက် Platform တစ်ခုချင်းစီ၏ သဘောသဘာဝနှင့် ကိုက်ညီသော Growth Strategy များကို ရေးဆွဲပေးပါ။ ဘယ်အချိန်မှာ Post တင်သင့်သလဲ၊ ဘယ်လို Content Format တွေ အသုံးပြုသင့်သလဲ၊ Audience Engagement တိုးတက်လာစေရန် ဘယ်လိုနည်းလမ်းတွေ အသုံးပြုသင့်သလဲဆိုတာ အကြံပြုပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 7,
+                                "title": "၇။ Audience Research Analyst",
+                                "desc": "ပရိသတ်လေ့လာဆန်းစစ်သူ",
+                                "en": "Act as an audience research expert. Analyze my [niche] and [target audience]. Identify their biggest problems, interests, questions and content preferences. Turn these insights into high-performing content ideas.",
+                                "mm": "ကျွန်တော့်ရဲ့ Audience Research Expert တစ်ဦးအဖြစ် လုပ်ဆောင်ပေးပါ။ ကျွန်တော့်ရဲ့ [niche] နှင့် [target audience] များကို အသေးစိတ်လေ့လာဆန်းစစ်ပေးပါ။ ၎င်းတို့ ကြုံတွေ့နေရသော အဓိကပြဿနာများ၊ စိတ်ဝင်စားမှုများ၊ မေးခွန်းများနှင့် နှစ်သက်သော Content အမျိုးအစားများကို ဖော်ထုတ်ပေးပါ။ ရရှိလာသော အချက်အလက်များကို အခြေခံပြီး ပရိသတ်စိတ်ဝင်စားမှုရရှိနိုင်သော Content Idea များအဖြစ် ပြောင်းလဲပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "niche",
+                                                                "label": "Niche",
+                                                                "type": "text",
+                                                                "hint": "ကိုယ့်ရဲ့ Content Niche"
+                                                },
+                                                {
+                                                                "id": "target audience",
+                                                                "label": "Target Audience",
+                                                                "type": "text",
+                                                                "hint": "ရည်ရွယ်ထားသော ပရိသတ်"
+                                                }
+                                ]
+                },
+                {
+                                "id": 8,
+                                "title": "၈။ AI Business Growth Manager",
+                                "desc": "AI စီးပွားရေးတိုးတက်ရေး အကြံပေးသူ",
+                                "en": "Act as my AI business growth consultant. Analyze my [content brand], identify growth opportunities, develop monetization strategies and create a practical action plan to turn my audience into a sustainable business.",
+                                "mm": "ကျွန်တော့်ရဲ့ AI Business Growth Consultant တစ်ဦးအဖြစ် လုပ်ဆောင်ပေးပါ။ ကျွန်တော့်ရဲ့ [content brand] ကို လေ့လာဆန်းစစ်ပြီး လုပ်ငန်းတိုးတက်နိုင်မည့် အခွင့်အလမ်းများကို ဖော်ထုတ်ပေးပါ။ ဝင်ငွေရရှိနိုင်မည့် Monetization Strategy များကို ရေးဆွဲပေးပြီး လက်ရှိပရိသတ်များကို ရေရှည်တည်တံ့သော Online Business တစ်ခုအဖြစ် ပြောင်းလဲနိုင်ရန် လက်တွေ့အကောင်အထည်ဖော်နိုင်သော Action Plan တစ်ခု ဖန်တီးပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "content brand",
+                                                                "label": "Content Brand",
+                                                                "type": "text",
+                                                                "hint": "ကိုယ့်ရဲ့ Content Brand အမည်"
+                                                }
+                                ]
+                }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
