@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Claude Website Development Prompts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #0ea5e9; /* Sky Blue */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #0ea5e9;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #0ea5e9;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #bae6fd;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #0ea5e9;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #bae6fd;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #bae6fd;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #0ea5e9;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #0ea5e9;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #bae6fd;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #0ea5e9;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 10px rgba(14, 165, 233, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #0ea5e9;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #0ea5e9;
+            border: 1px solid #0ea5e9;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>🌐 Prompt for Claude Website Development</h1>
+        <p class="subtitle">Claude AI နဲ့ Website တစ်ခုလုံး Professional ဆန်ဆန် တည်ဆောက်နိုင်ဖို့ Prompt (13) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🚨 သိထားရမှာက</h2>
+        <p>ဒါက AI နဲ့ ကိုယ်ပိုင် Website တစ်ခုကို စမ်းသပ်တည်ဆောက်ချင်သူတွေအတွက်ဖြစ်ပါတယ်။ တကယ်လို့ Public တင်ပြီး ကိုယ့်စီးပွားရေးအတွက်အတည်လုပ်မယ်ဆိုရင်တော့ အခုလို ကိုယ်တည်ဆောက်ထားတဲ့ Website ကို ကိုယ်ကိုယ်တိုင်က Coding ရေးပြီးမတည်ဆောက်တတ်သေးဘူးဆိုရင် သက်ဆိုင်ရာ Web Developer တွေဆီကိုအပ်ပြီး သေချာစစ်ဆေးပြီးတင်တာက မိမိတို့ရဲ့ Website Security အတွက်ပါစိတ်ချရပါတယ်။</p>
+        <h2>🔥 အပိုဆောင်း အကြံပြုချက်</h2>
+        <p>ဒီ Prompt 13 ခုကို Claude မှာ အသုံးပြုတဲ့အခါ [ ] ထဲက စာသားတွေကို ကိုယ့်လုပ်ငန်းနဲ့ ကိုက်ညီအောင် အစားထိုးပြီး အသုံးပြုပါ။ ဥပမာ — ကိုယ်ပိုင် Online Shopping Website တည်ဆောက်ချင်ရင် Product နဲ့ Online Store ဆိုင်ရာ Prompt များကို အသုံးပြုနိုင်ပါတယ်။ ကိုယ်ပိုင် Restaurant Website တည်ဆောက်ချင်ရင် Booking System နဲ့ Inquiry Form များ ထည့်သွင်းနိုင်ပါတယ်။ ကိုယ်ပိုင် Business Website တည်ဆောက်ချင်ရင် Homepage၊ SEO နဲ့ Contact Form Prompt များကို အသုံးပြုနိုင်ပါတယ်။ Website ကို Coding မလုပ်ဘဲ ကိုယ်တိုင်ပြင်ဆင်ချင်ရင် CMS နဲ့ Editing Guide Prompt များကို အသုံးပြုနိုင်ပါတယ်။</p>
+        <h2>⚠️ သတိပြုရန်</h2>
+        <p>Claude က Website ရဲ့ Code နဲ့ Files များကို ဖန်တီးပေးနိုင်ပေမယ့် Domain၊ Hosting၊ Database၊ Payment Gateway နဲ့ Email Service တို့လို External Services များအတွက် ကိုယ့် Account နဲ့ Configuration များ လိုအပ်နိုင်ပါတယ်။ AI က ဖန်တီးပေးထားတဲ့ Website ကိုလည်း အမှန်တကယ် အသုံးမပြုမီ စမ်းသပ်စစ်ဆေးဖို့ မမေ့ပါနဲ့။</p>
+        <h2>💡 မှတ်ထားသင့်တာ</h2>
+        <p>နည်းပညာခေတ်မှာ Coding မတတ်တာဟာ ကိုယ်ပိုင် Website တစ်ခု မတည်ဆောက်နိုင်တော့ဘူးလို့ ဆိုလိုတာ မဟုတ်ပါဘူး။ AI ကို မှန်ကန်စွာ အသုံးချတတ်ဖို့နဲ့ ကိုယ်လိုချင်တာကို တိတိကျကျ ညွှန်ကြားတတ်ဖို့က ပိုအရေးကြီးလာပါပြီ။ ကိုယ်လိုချင်တာကို AI နဲ့ဖန်တီးပြီးရင် Web Developer တွေဆီကိုအပ်ပြီး စစ်ဆေးပြုပြင်လိုက်ရင် အချိန်ကုန်သက်သာစွာနဲ့ တည်ဆောက်နိုင်မှာဘဲဖြစ်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+                {
+                                "id": 1,
+                                "title": "၁။ Build the Complete Website",
+                                "desc": "Website တစ်ခုလုံးကို အစအဆုံး တည်ဆောက်ရန်",
+                                "en": "Build a working website for [business name], offering [products/services] to [target audience]. The main goal is [bookings/sales/inquiries]. Create Home, About, [Services/Shop], FAQ, and Contact pages using [brand colors] and a [visual style] design. Choose the simplest suitable technology and explain how to preview it. Deliver complete, editable files with working navigation and clear content placeholders. Identify features needing external accounts or setup. Never display a successful transaction or submission unless it actually succeeds.",
+                                "mm": "[business name] အတွက် [products/services] ကို [target audience] ထံ ရောင်းချရန် သို့မဟုတ် ဝန်ဆောင်မှုပေးရန် အသုံးပြုနိုင်သော Website တစ်ခုကို အစအဆုံး တည်ဆောက်ပေးပါ။ ဒီ Website ရဲ့ အဓိကရည်ရွယ်ချက်က [bookings/sales/inquiries] ဖြစ်ပါတယ်။ Home, About, [Services/Shop], FAQ နဲ့ Contact စာမျက်နှာများ ပါဝင်အောင် ဖန်တီးပေးပါ။ [brand colors] နဲ့ [visual style] ကို အသုံးပြုပေးပါ။ အလွယ်ကူဆုံးနဲ့ သင့်တော်တဲ့ Technology ကို ရွေးချယ်ပြီး Website ကို ဘယ်လို Preview ကြည့်ရမလဲဆိုတာ ရှင်းပြပေးပါ။ ပြင်ဆင်တည်းဖြတ်နိုင်တဲ့ Source Files အပြည့်အစုံ၊ အလုပ်လုပ်တဲ့ Navigation နဲ့ နောက်မှ အကြောင်းအရာဖြည့်သွင်းနိုင်မယ့် Placeholder များကို ထည့်သွင်းပေးပါ။ External Account သို့မဟုတ် သီးခြား Setup လုပ်ရန် လိုအပ်သော Feature များကိုလည်း ဖော်ပြပေးပါ။ အမှန်တကယ် အောင်မြင်မှုမရှိသေးတဲ့ Transaction သို့မဟုတ် Form Submission ကို အောင်မြင်ကြောင်း မပြသပါနဲ့။",
+                                "inputs": [
+                                                {
+                                                                "id": "business name",
+                                                                "label": "Business Name",
+                                                                "type": "text",
+                                                                "hint": "လုပ်ငန်းအမည်"
+                                                },
+                                                {
+                                                                "id": "products/services",
+                                                                "label": "Products / Services",
+                                                                "type": "text",
+                                                                "hint": "ရောင်းချမယ့် ထုတ်ကုန်များ / ဝန်ဆောင်မှုများ"
+                                                },
+                                                {
+                                                                "id": "target audience",
+                                                                "label": "Target Audience",
+                                                                "type": "text",
+                                                                "hint": "ရည်ရွယ်ထားသော ဖောက်သည်အုပ်စု"
+                                                },
+                                                {
+                                                                "id": "bookings/sales/inquiries",
+                                                                "label": "Main Goal",
+                                                                "type": "text",
+                                                                "hint": "bookings / sales / inquiries ထဲက တစ်ခု"
+                                                },
+                                                {
+                                                                "id": "Services/Shop",
+                                                                "label": "Services / Shop",
+                                                                "type": "text",
+                                                                "hint": "Services / Shop"
+                                                },
+                                                {
+                                                                "id": "brand colors",
+                                                                "label": "Brand Colors",
+                                                                "type": "text",
+                                                                "hint": "လိုချင်တဲ့ Brand အရောင်များ"
+                                                },
+                                                {
+                                                                "id": "visual style",
+                                                                "label": "Visual Style",
+                                                                "type": "text",
+                                                                "hint": "လိုချင်သော Design ပုံစံ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 2,
+                                "title": "၂။ Create a Homepage That Drives Action",
+                                "desc": "ဖောက်သည်တွေကို ဆွဲဆောင်နိုင်တဲ့ Homepage တည်ဆောက်ရန်",
+                                "en": "Redesign this website's homepage around one action: [primary action]. Write a headline explaining [main benefit], supporting copy addressing [customer problem], and a prominent [CTA text] button. Follow with three benefits, how it works, [available proof], FAQs, and a final CTA. Use [font style], [colors], generous spacing, and a mobile-friendly layout. Connect every button to its correct destination. Use clearly labeled placeholders wherever real testimonials, client logos, or results are missing.",
+                                "mm": "ဒီ Website ရဲ့ Homepage ကို ဖောက်သည်တွေဆီကနေ [primary action] တစ်ခု ရရှိစေဖို့ အဓိကထားပြီး ပြန်လည် Design ဆွဲပေးပါ။ [main benefit] ကို ရှင်းလင်းစွာ ဖော်ပြထားတဲ့ Headline တစ်ခု၊ ဖောက်သည်တွေရဲ့ [customer problem] ကို ဖြေရှင်းပေးနိုင်ကြောင်း ရှင်းပြထားတဲ့ Supporting Text နဲ့ ထင်ရှားတဲ့ [CTA text] တစ်ခု ထည့်ပေးပါ။ အဲဒီနောက်မှာ အကျိုးကျေးဇူး ၃ ခု၊ ဝန်ဆောင်မှုအလုပ်လုပ်ပုံ၊ [available proof]၊ FAQs နဲ့ နောက်ဆုံး CTA တို့ကို အစီအစဉ်တကျ ထည့်သွင်းပေးပါ။ [font style]၊ [colors] နဲ့ နေရာလွတ်များကို သင့်တော်စွာ အသုံးပြုပြီး Mobile-Friendly ဖြစ်အောင် ဖန်တီးပေးပါ။ Button တစ်ခုချင်းစီကို သက်ဆိုင်ရာ စာမျက်နှာ သို့မဟုတ် လုပ်ဆောင်ချက်ဆီ ချိတ်ဆက်ပေးပါ။ တကယ့် Customer Reviews၊ Client Logos သို့မဟုတ် ရလဒ်အချက်အလက်တွေ မရှိသေးပါက အတုအယောင် မဖန်တီးဘဲ Placeholder များကို ရှင်းလင်းစွာ ဖော်ပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "primary action",
+                                                                "label": "Primary Action",
+                                                                "type": "text",
+                                                                "hint": "အဓိကရည်ရွယ်ထားတဲ့ လုပ်ဆောင်ချက်"
+                                                },
+                                                {
+                                                                "id": "main benefit",
+                                                                "label": "Main Benefit",
+                                                                "type": "text",
+                                                                "hint": "အဓိကအကျိုးကျေးဇူး"
+                                                },
+                                                {
+                                                                "id": "customer problem",
+                                                                "label": "Customer Problem",
+                                                                "type": "text",
+                                                                "hint": "ဖောက်သည်တွေ ကြုံတွေ့နေရတဲ့ ပြဿနာ"
+                                                },
+                                                {
+                                                                "id": "CTA text",
+                                                                "label": "CTA Text",
+                                                                "type": "text",
+                                                                "hint": "CTA Button စာသား"
+                                                },
+                                                {
+                                                                "id": "available proof",
+                                                                "label": "Available Proof",
+                                                                "type": "text",
+                                                                "hint": "ရှိပြီးသား သက်သေအထောက်အထားများ"
+                                                },
+                                                {
+                                                                "id": "font style",
+                                                                "label": "Font Style",
+                                                                "type": "text",
+                                                                "hint": "လိုချင်တဲ့ Font ပုံစံ"
+                                                },
+                                                {
+                                                                "id": "colors",
+                                                                "label": "Colors",
+                                                                "type": "text",
+                                                                "hint": "လိုချင်တဲ့ အရောင်များ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 3,
+                                "title": "၃။ Fix the Mobile Experience",
+                                "desc": "Mobile မှာ Website ပိုမိုကောင်းမွန်စွာ အသုံးပြုနိုင်ရန်",
+                                "en": "Make the existing website work smoothly at 360px, 390px, 768px, and 1440px widths. Fix horizontal scrolling, overlapping text, cramped forms, and oversized images. Build a mobile menu that closes after navigation, supports keyboard use, and returns focus correctly. Keep touch targets at least 44px high. Make [primary CTA] easy to reach without covering content. Preserve the desktop design. Check each page and report the specific issues fixed.",
+                                "mm": "လက်ရှိ Website ကို 360px၊ 390px၊ 768px နဲ့ 1440px Screen Width များမှာ အဆင်ပြေချောမွေ့စွာ အသုံးပြုနိုင်အောင် ပြင်ဆင်ပေးပါ။ ဘေးတိုက် Scroll ဖြစ်နေခြင်း၊ စာသားများ ထပ်နေခြင်း၊ Form များ ကျဉ်းကျပ်နေခြင်းနဲ့ ပုံများ အလွန်ကြီးနေခြင်းတို့ကို ပြုပြင်ပေးပါ။ Menu ကို နှိပ်ပြီး စာမျက်နှာတစ်ခုသို့ သွားရောက်ပြီးနောက် အလိုအလျောက် ပိတ်သွားမယ့် Mobile Menu တစ်ခု တည်ဆောက်ပေးပါ။ Keyboard နဲ့လည်း အသုံးပြုနိုင်ပြီး Focus ကို မှန်ကန်စွာ ပြန်လည်ထိန်းချုပ်နိုင်ရပါမယ်။ Touch လုပ်ရမယ့် Button နဲ့ Element များရဲ့ အမြင့်ကို အနည်းဆုံး 44px ထားပေးပါ။ [primary CTA] ကို အခြားအကြောင်းအရာများ မဖုံးကွယ်ဘဲ အလွယ်တကူ နှိပ်နိုင်အောင် ပြုလုပ်ပေးပါ။ Desktop Design ကို မပျက်စီးစေဘဲ ထိန်းသိမ်းပေးပါ။ စာမျက်နှာတစ်ခုချင်းစီကို စစ်ဆေးပြီး ပြုပြင်ခဲ့တဲ့ ပြဿနာများကို တိတိကျကျ ဖော်ပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "primary CTA",
+                                                                "label": "Primary CTA",
+                                                                "type": "text",
+                                                                "hint": "အဓိက CTA Button"
+                                                }
+                                ]
+                },
+                {
+                                "id": 4,
+                                "title": "၄။ Build a Useful Service or Product Catalog",
+                                "desc": "Product နဲ့ Service Catalog တည်ဆောက်ရန်",
+                                "en": "Create a [services/products] catalog using these entries: [catalog entries]. Each card needs an image, title, short description, price, and [button action] button. Add keyword search, category filters, and sorting by [sort by]. Combine filters correctly and show a helpful empty state with a reset button. Give each entry a detail page. Keep catalog data in one clearly identified place so I can edit it easily.",
+                                "mm": "အောက်ပါအချက်အလက်များကို အသုံးပြုပြီး [services/products] အတွက် Catalog တစ်ခု တည်ဆောက်ပေးပါ။ [catalog entries] ကို ထည့်သွင်းပေးပါ။ Product Card တစ်ခုချင်းစီမှာ ပုံ၊ ခေါင်းစဉ်၊ အတိုချုံးဖော်ပြချက်၊ ဈေးနှုန်းနဲ့ [button action] Button ပါဝင်ရပါမယ်။ Keyword Search၊ Category Filter နဲ့ [sort by] အလိုက် Sorting လုပ်နိုင်တဲ့ Feature များ ထည့်ပေးပါ။ Filter များကို မှန်ကန်စွာ ပေါင်းစပ်အသုံးပြုနိုင်အောင် ပြုလုပ်ပြီး ရှာဖွေမှုရလဒ် မရှိတဲ့အခါ အသုံးပြုသူ နားလည်လွယ်မယ့် Empty State နဲ့ Reset Button ကို ပြသပေးပါ။ Catalog ထဲက အကြောင်းအရာတစ်ခုချင်းစီအတွက် Detail Page သီးခြားစီ ဖန်တီးပေးပါ။ နောက်ပိုင်းမှာ ကျွန်တော်ကိုယ်တိုင် အလွယ်တကူ ပြင်ဆင်နိုင်ဖို့ Catalog Data အားလုံးကို သတ်မှတ်ထားတဲ့ နေရာတစ်ခုတည်းမှာ စုစည်းထားပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "services/products",
+                                                                "label": "Services / Products",
+                                                                "type": "text",
+                                                                "hint": "ဝန်ဆောင်မှုများ / ထုတ်ကုန်များ"
+                                                },
+                                                {
+                                                                "id": "catalog entries",
+                                                                "label": "Catalog Entries",
+                                                                "type": "textarea",
+                                                                "hint": "အမည်၊ ဖော်ပြချက်၊ ဈေးနှုန်း၊ အမျိုးအစားများ"
+                                                },
+                                                {
+                                                                "id": "button action",
+                                                                "label": "Button Action",
+                                                                "type": "text",
+                                                                "hint": "အသေးစိတ်ကြည့်ရန် / Booking လုပ်ရန် / ဝယ်ယူရန်"
+                                                },
+                                                {
+                                                                "id": "sort by",
+                                                                "label": "Sort By",
+                                                                "type": "text",
+                                                                "hint": "ဈေးနှုန်း / အမည် / လူကြိုက်များမှု"
+                                                }
+                                ]
+                },
+                {
+                                "id": 5,
+                                "title": "၅။ Connect a Real Inquiry Form",
+                                "desc": "အမှန်တကယ် အလုပ်လုပ်တဲ့ Inquiry Form တည်ဆောက်ရန်",
+                                "en": "Build a working [contact/quote request] form with fields for [required information]. Validate inputs in the browser and on the server, preserve entries after errors, and prevent duplicate submissions. Send inquiries through [email provider/CRM] using server-side credentials. Include loading, success, and failure states, accessible field errors, and spam protection. Show confirmation only after the service accepts the submission. Provide the required environment variable names and exact setup steps without asking me to paste secrets into chat.",
+                                "mm": "[contact/quote request] အတွက် အမှန်တကယ် အလုပ်လုပ်နိုင်တဲ့ Form တစ်ခု တည်ဆောက်ပေးပါ။ [required information] ကို ဖြည့်သွင်းနိုင်တဲ့ Field များ ထည့်ပေးပါ။ အသုံးပြုသူရဲ့ Input များကို Browser ဘက်နဲ့ Server ဘက် နှစ်နေရာစလုံးမှာ မှန်ကန်မှုရှိ၊ မရှိ စစ်ဆေးပေးပါ။ Error ဖြစ်သွားရင် အရင်ဖြည့်ထားတဲ့ အချက်အလက်တွေ မပျောက်သွားစေဘဲ Duplicate Submission မဖြစ်အောင် ကာကွယ်ပေးပါ။ [email provider/CRM] ကို အသုံးပြုပြီး Server-Side Credentials များမှတစ်ဆင့် Inquiry များ ပေးပို့နိုင်အောင် ပြုလုပ်ပေးပါ။ Loading၊ Success၊ Failure State များ၊ အသုံးပြုရလွယ်ကူတဲ့ Field Error Messages များနဲ့ Spam Protection ကို ထည့်သွင်းပေးပါ။ Service က အချက်အလက်ကို အမှန်တကယ် လက်ခံပြီးမှသာ Confirmation ပြသပေးပါ။ လိုအပ်တဲ့ Environment Variable အမည်များနဲ့ Setup လုပ်ရမယ့် အဆင့်များကို တိတိကျကျ ဖော်ပြပေးပါ။ လျှို့ဝှက်ထားရမယ့် Password သို့မဟုတ် API Key များကို Chat ထဲမှာ ပေးပို့ခိုင်းခြင်း မပြုလုပ်ပါနဲ့။",
+                                "inputs": [
+                                                {
+                                                                "id": "contact/quote request",
+                                                                "label": "Form Type",
+                                                                "type": "text",
+                                                                "hint": "ဆက်သွယ်ရန် / ဈေးနှုန်းတောင်းခံရန်"
+                                                },
+                                                {
+                                                                "id": "required information",
+                                                                "label": "Required Information",
+                                                                "type": "text",
+                                                                "hint": "လိုအပ်တဲ့ အချက်အလက်များ"
+                                                },
+                                                {
+                                                                "id": "email provider/CRM",
+                                                                "label": "Email Provider / CRM",
+                                                                "type": "text",
+                                                                "hint": "Email Provider / CRM အမည်"
+                                                }
+                                ]
+                },
+                {
+                                "id": 6,
+                                "title": "၆။ Add Appointment Booking",
+                                "desc": "Appointment Booking System ထည့်သွင်းရန်",
+                                "en": "Add booking for [service], lasting [duration], available during [days/hours] in [business time zone]. Integrate with [booking platform/calendar provider]. Show available slots in the visitor's time zone, collect [customer details], and send confirmation with cancellation or rescheduling instructions. Respect [buffer time] and prevent double bookings through server-side availability checks or the provider's booking system. Handle unavailable slots and failed requests clearly. Explain what I must configure and test the complete booking flow.",
+                                "mm": "[service] အတွက် [duration] ရှိတဲ့ Appointment Booking System တစ်ခု ထည့်သွင်းပေးပါ။ [days/hours] နဲ့ [business time zone] အတိုင်း Booking ပြုလုပ်နိုင်အောင် စီစဉ်ပေးပါ။ [booking platform/calendar provider] နဲ့ ချိတ်ဆက်ပေးပါ။ Website လာရောက်ကြည့်ရှုသူရဲ့ ကိုယ်ပိုင် Time Zone အတိုင်း ရရှိနိုင်တဲ့ အချိန်များကို ပြသပေးပါ။ [customer details] များကို ဖြည့်သွင်းစေပြီး Booking အတည်ပြုချက်နဲ့အတူ Cancellation သို့မဟုတ် Rescheduling ပြုလုပ်နည်းများကိုလည်း ပေးပို့ပေးပါ။ Booking တစ်ခုနဲ့တစ်ခုကြား [buffer time] ကို ထည့်သွင်းတွက်ချက်ပေးပြီး Server-Side Availability Check သို့မဟုတ် Booking Provider ရဲ့ စနစ်ကို အသုံးပြုကာ အချိန်တစ်ခုတည်းကို လူနှစ်ဦး Booking လုပ်မိခြင်းမှ ကာကွယ်ပေးပါ။ မရရှိနိုင်တော့တဲ့ အချိန်များနဲ့ Request မအောင်မြင်တဲ့ အခြေအနေများကိုလည်း ရှင်းလင်းစွာ ဖော်ပြပေးပါ။ ကျွန်တော်ဘက်က ဘာတွေ Configure လုပ်ဖို့ လိုအပ်သလဲ၊ Booking Flow တစ်ခုလုံးကို ဘယ်လိုစမ်းသပ်ရမလဲဆိုတာ ရှင်းပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "service",
+                                                                "label": "Service",
+                                                                "type": "text",
+                                                                "hint": "ဝန်ဆောင်မှုအမည်"
+                                                },
+                                                {
+                                                                "id": "duration",
+                                                                "label": "Duration",
+                                                                "type": "text",
+                                                                "hint": "ကြာချိန် (ဥပမာ 30 မိနစ်)"
+                                                },
+                                                {
+                                                                "id": "days/hours",
+                                                                "label": "Days / Hours",
+                                                                "type": "text",
+                                                                "hint": "လုပ်ငန်းဖွင့်ရက် / အချိန်"
+                                                },
+                                                {
+                                                                "id": "business time zone",
+                                                                "label": "Business Time Zone",
+                                                                "type": "text",
+                                                                "hint": "လုပ်ငန်း၏ Time Zone"
+                                                },
+                                                {
+                                                                "id": "booking platform/calendar provider",
+                                                                "label": "Booking Platform / Calendar",
+                                                                "type": "text",
+                                                                "hint": "Booking Platform / Calendar Provider အမည်"
+                                                },
+                                                {
+                                                                "id": "customer details",
+                                                                "label": "Customer Details",
+                                                                "type": "text",
+                                                                "hint": "ဖြည့်သွင်းရမယ့် Customer အချက်အလက်များ"
+                                                },
+                                                {
+                                                                "id": "buffer time",
+                                                                "label": "Buffer Time",
+                                                                "type": "text",
+                                                                "hint": "Booking တစ်ခုနဲ့တစ်ခုကြား ကြားခံအချိန်"
+                                                }
+                                ]
+                },
+                {
+                                "id": 7,
+                                "title": "၇။ Build a Working Online Store",
+                                "desc": "Online Shopping Website တည်ဆောက်ရန်",
+                                "en": "Add a store selling [products] in [currency], with [sizes/colors/other variants]. Include product pages, quantity controls, a persistent cart, and checkout through [payment provider]. Keep prices and stock authoritative on the server. Use test payments first and verify payment events before marking orders paid. Handle cancellations, failed payments, and duplicate notifications. Display [shipping/returns information] and configure applicable shipping and tax settings. List the account setup and environment variables needed to accept real payments.",
+                                "mm": "[products] ကို [currency] နဲ့ ရောင်းချနိုင်တဲ့ Online Store တစ်ခု ထည့်သွင်းတည်ဆောက်ပေးပါ။ [sizes/colors/other variants] ကိုလည်း ထည့်သွင်းပေးပါ။ Product Page၊ Quantity ထိန်းချုပ်နိုင်တဲ့ Feature၊ Website ကို ပြန်ဝင်လာတဲ့အခါတောင် ပစ္စည်းရွေးချယ်မှု မပျောက်သွားမယ့် Persistent Cart နဲ့ [payment provider] မှတစ်ဆင့် ငွေပေးချေနိုင်တဲ့ Checkout System တို့ ပါဝင်ရပါမယ်။ ဈေးနှုန်းနဲ့ Stock အချက်အလက်တွေကို Server ဘက်မှာ အဓိကထိန်းချုပ်ထားပေးပါ။ အစပိုင်းမှာ Test Payment ကိုသာ အသုံးပြုပြီး Payment Event များကို အတည်ပြုပြီးမှသာ Order ကို Paid အဖြစ် သတ်မှတ်ပေးပါ။ Payment ပယ်ဖျက်ခြင်း၊ မအောင်မြင်ခြင်းနဲ့ Notification ထပ်ခါထပ်ခါ ရောက်ရှိလာခြင်းတို့ကို မှန်ကန်စွာ ကိုင်တွယ်ပေးပါ။ [shipping/returns information] ကို ဖော်ပြပေးပြီး သက်ဆိုင်ရာ Shipping နဲ့ Tax Settings များကိုလည်း သတ်မှတ်ပေးပါ။ အမှန်တကယ် ငွေပေးချေမှု လက်ခံနိုင်ဖို့ လိုအပ်တဲ့ Account Setup နဲ့ Environment Variables များကို စာရင်းပြုစုပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "products",
+                                                                "label": "Products",
+                                                                "type": "text",
+                                                                "hint": "ရောင်းချမယ့် ထုတ်ကုန်များ"
+                                                },
+                                                {
+                                                                "id": "currency",
+                                                                "label": "Currency",
+                                                                "type": "text",
+                                                                "hint": "အသုံးပြုမယ့် ငွေကြေးအမျိုးအစား"
+                                                },
+                                                {
+                                                                "id": "sizes/colors/other variants",
+                                                                "label": "Sizes / Colors / Variants",
+                                                                "type": "text",
+                                                                "hint": "အရွယ်အစား / အရောင် / အခြားရွေးချယ်စရာများ"
+                                                },
+                                                {
+                                                                "id": "payment provider",
+                                                                "label": "Payment Provider",
+                                                                "type": "text",
+                                                                "hint": "Payment Provider အမည်"
+                                                },
+                                                {
+                                                                "id": "shipping/returns information",
+                                                                "label": "Shipping / Returns Info",
+                                                                "type": "text",
+                                                                "hint": "ပို့ဆောင်ရေး / ပြန်လည်လဲလှယ်ခြင်းဆိုင်ရာ အချက်အလက်များ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 8,
+                                "title": "၈။ Create Secure Member Accounts",
+                                "desc": "လုံခြုံတဲ့ Member Account များ ဖန်တီးရန်",
+                                "en": "Add accounts using [managed authentication provider], with sign-up, sign-in, email verification, password reset, and sign-out. Create a private [dashboard/member area] showing [user-specific information]. Enforce access on the server so users can only read or change their own records. Include session-expired, loading, and error states. Keep administrative permissions separate from ordinary accounts. Provide provider setup instructions and verify access using signed-out users and two different test accounts.",
+                                "mm": "[managed authentication provider] ကို အသုံးပြုပြီး User Account စနစ်တစ်ခု ထည့်သွင်းပေးပါ။ Sign Up၊ Sign In၊ Email Verification၊ Password Reset နဲ့ Sign Out Feature များ ပါဝင်ရပါမယ်။ [user-specific information] ကို ပြသပေးနိုင်တဲ့ Private [dashboard/member area] တစ်ခု ဖန်တီးပေးပါ။ အသုံးပြုသူတစ်ဦးဟာ မိမိနဲ့ သက်ဆိုင်တဲ့ Record များကိုသာ ကြည့်ရှုခြင်း၊ ပြင်ဆင်ခြင်း ပြုလုပ်နိုင်အောင် Server ဘက်မှာ Access Control ကို တင်းကျပ်စွာ သတ်မှတ်ပေးပါ။ Session သက်တမ်းကုန်ဆုံးခြင်း၊ Loading နဲ့ Error State များကိုလည်း ထည့်သွင်းပေးပါ။ Admin Permission နဲ့ သာမန် User Account Permission တို့ကို သီးခြားခွဲခြားထားပေးပါ။ Provider ကို Setup လုပ်နည်း ရှင်းပြပေးပြီး Sign Out လုပ်ထားတဲ့ User များနဲ့ Test Account နှစ်ခု အသုံးပြုကာ Access Security ကို စမ်းသပ်အတည်ပြုပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "managed authentication provider",
+                                                                "label": "Auth Provider",
+                                                                "type": "text",
+                                                                "hint": "Authentication Provider အမည်"
+                                                },
+                                                {
+                                                                "id": "dashboard/member area",
+                                                                "label": "Dashboard / Member Area",
+                                                                "type": "text",
+                                                                "hint": "Dashboard / Member Area အမည်"
+                                                },
+                                                {
+                                                                "id": "user-specific information",
+                                                                "label": "User-Specific Information",
+                                                                "type": "text",
+                                                                "hint": "အသုံးပြုသူတစ်ဦးချင်းစီနဲ့ သက်ဆိုင်တဲ့ အချက်အလက်များ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 9,
+                                "title": "၉။ Make Content Editable Without Coding",
+                                "desc": "Coding မလုပ်ဘဲ Website Content များ ပြင်ဆင်နိုင်ရန်",
+                                "en": "Connect [CMS platform] so I can edit homepage copy, services, FAQs, and blog posts without changing code. Define clear fields, including titles, slugs, images, image descriptions, and SEO descriptions. Add draft previews and publishing controls. Build blog listing and article pages with categories, pagination, and related posts. Ensure unpublished content stays private. Explain exactly where to edit each section and how published updates appear on the website.",
+                                "mm": "[CMS platform] နဲ့ Website ကို ချိတ်ဆက်ပေးပါ။ ဒါမှ Coding ပြင်ဆင်စရာမလိုဘဲ Homepage စာသားများ၊ Services၊ FAQs နဲ့ Blog Posts များကို ကျွန်တော်ကိုယ်တိုင် ပြင်ဆင်နိုင်မှာ ဖြစ်ပါတယ်။ Title၊ Slug၊ Image၊ Image Description နဲ့ SEO Description စတဲ့ Field များကို စနစ်တကျ သတ်မှတ်ပေးပါ။ Draft Preview နဲ့ Publishing Control များလည်း ထည့်သွင်းပေးပါ။ Category၊ Pagination နဲ့ Related Posts များ ပါဝင်တဲ့ Blog Listing Page နဲ့ Article Page များကို ဖန်တီးပေးပါ။ မထုတ်ဝေရသေးတဲ့ Content များကို အများပြည်သူ ကြည့်ရှုလို့မရအောင် Private အဖြစ် ထိန်းသိမ်းပေးပါ။ Website ရဲ့ ဘယ်အပိုင်းကို ဘယ်နေရာမှာ ဝင်ရောက်ပြင်ဆင်ရမလဲ၊ ပြင်ဆင်ပြီး Publish လုပ်လိုက်တဲ့အခါ Website မှာ ဘယ်လိုပေါ်လာမလဲဆိုတာကို အဆင့်လိုက် ရှင်းပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "CMS platform",
+                                                                "label": "CMS Platform",
+                                                                "type": "text",
+                                                                "hint": "CMS Platform အမည်"
+                                                }
+                                ]
+                },
+                {
+                                "id": 10,
+                                "title": "၁၀။ Implement Page-Specific SEO",
+                                "desc": "Website ရဲ့ SEO ကို စနစ်တကျ မြှင့်တင်ရန်",
+                                "en": "Improve this website's technical and on-page SEO for [business/topic] serving [location/audience]. Implement unique page titles, descriptions, canonical URLs, descriptive slugs, one clear main heading per page, and useful internal links. Add a sitemap, appropriate robots rules, social sharing previews, and structured data supported by the actual content. Keep private and preview pages out of search results. Use [target search topics] naturally in copy. List changes by page without promising search rankings.",
+                                "mm": "[location/audience] အတွက် ဝန်ဆောင်မှုပေးနေတဲ့ [business/topic] ရဲ့ Website ကို Technical SEO နဲ့ On-Page SEO ပိုမိုကောင်းမွန်လာအောင် ပြင်ဆင်ပေးပါ။ စာမျက်နှာတစ်ခုချင်းစီအတွက် သီးခြား Page Title၊ Meta Description၊ Canonical URL၊ နားလည်လွယ်တဲ့ URL Slug၊ အဓိက Heading တစ်ခုနဲ့ အသုံးဝင်တဲ့ Internal Links များ ထည့်သွင်းပေးပါ။ Sitemap၊ သင့်တော်တဲ့ Robots Rules၊ Social Media မှာ Link မျှဝေတဲ့အခါ ပေါ်လာမယ့် Preview များနဲ့ တကယ့် Content အချက်အလက်များအပေါ် အခြေခံထားတဲ့ Structured Data များကိုလည်း ထည့်သွင်းပေးပါ။ Private Page နဲ့ Preview Page များကို Search Engine မှာ မပေါ်စေဖို့ စီစဉ်ပေးပါ။ [target search topics] များကို Content ထဲမှာ သဘာဝကျကျ အသုံးပြုပေးပါ။ Search Ranking ကို အာမခံမပေးဘဲ စာမျက်နှာတစ်ခုချင်းစီမှာ ပြောင်းလဲပြင်ဆင်ခဲ့တဲ့ အချက်များကို စာရင်းပြုစုပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "business/topic",
+                                                                "label": "Business / Topic",
+                                                                "type": "text",
+                                                                "hint": "လုပ်ငန်းအမည် / အကြောင်းအရာ"
+                                                },
+                                                {
+                                                                "id": "location/audience",
+                                                                "label": "Location / Audience",
+                                                                "type": "text",
+                                                                "hint": "နေရာဒေသ / ရည်ရွယ်ထားသော ပရိသတ်"
+                                                },
+                                                {
+                                                                "id": "target search topics",
+                                                                "label": "Target Search Topics",
+                                                                "type": "text",
+                                                                "hint": "ပစ်မှတ်ထားတဲ့ Search အကြောင်းအရာများ"
+                                                }
+                                ]
+                },
+                {
+                                "id": 11,
+                                "title": "၁၁။ Improve Speed and Accessibility",
+                                "desc": "Website Speed နဲ့ Accessibility ပိုမိုကောင်းမွန်စေရန်",
+                                "en": "Audit the current website for slow loading and accessibility barriers, then fix the findings. Resize and compress images, reserve image space, defer below-the-fold media, reduce unnecessary scripts, and avoid delaying the main image. Check contrast, keyboard navigation, visible focus, labels, heading order, and reduced-motion preferences. Run available performance and accessibility checks before and after. Report measured results, remaining issues, and anything needing manual verification. Preserve all working features.",
+                                "mm": "လက်ရှိ Website ကို စစ်ဆေးပြီး Loading နှေးကွေးနေတဲ့ ပြဿနာများနဲ့ Accessibility အခက်အခဲများကို ရှာဖွေပြုပြင်ပေးပါ။ ပုံများရဲ့ အရွယ်အစားကို လျှော့ချခြင်း၊ Compress ပြုလုပ်ခြင်း၊ ပုံများအတွက် နေရာကြိုတင်သတ်မှတ်ခြင်း၊ Screen အောက်ပိုင်းရှိ Media များကို လိုအပ်တဲ့အချိန်မှသာ Load လုပ်ခြင်း၊ မလိုအပ်တဲ့ Script များကို လျှော့ချခြင်းနဲ့ အဓိကပုံ Load ဖြစ်ချိန် မနှောင့်နှေးစေခြင်းတို့ကို ဆောင်ရွက်ပေးပါ။ Color Contrast၊ Keyboard Navigation၊ မြင်သာတဲ့ Focus Indicator၊ Form Label များ၊ Heading အစီအစဉ်နဲ့ Reduced Motion Preference များကို စစ်ဆေးပေးပါ။ Performance နဲ့ Accessibility စစ်ဆေးမှုများကို ပြုပြင်မှုမလုပ်မီနဲ့ ပြုပြင်ပြီးနောက် နှစ်ကြိမ်စလုံး လုပ်ဆောင်ပေးပါ။ တိုင်းတာရရှိတဲ့ ရလဒ်များ၊ ကျန်ရှိနေတဲ့ ပြဿနာများနဲ့ ကိုယ်တိုင် ထပ်မံစစ်ဆေးဖို့ လိုအပ်တဲ့ အချက်များကို ဖော်ပြပေးပါ။ လက်ရှိ အလုပ်လုပ်နေတဲ့ Feature များကို မပျက်စီးစေဘဲ ထိန်းသိမ်းပေးပါ။",
+                                "inputs": []
+                },
+                {
+                                "id": 12,
+                                "title": "၁၂။ Find and Fix Broken Functionality",
+                                "desc": "Website မှာ အလုပ်မလုပ်တဲ့ Feature များကို ရှာဖွေပြုပြင်ရန်",
+                                "en": "Test the website's main journeys: [inquiry/booking/purchase/sign-in/content publishing]. Check links, forms, validation, empty states, loading states, server errors, refresh behavior, and mobile interactions. Review server-side input validation, secret exposure, and authorization wherever private data exists. Fix reproducible problems and add focused tests for critical behavior. Distinguish checks you actually ran from checks I must run. Return a concise table showing each issue, its fix, and verification status.",
+                                "mm": "Website ရဲ့ အဓိကလုပ်ဆောင်ချက်များဖြစ်တဲ့ [inquiry/booking/purchase/sign-in/content publishing] တို့ကို တစ်ခုချင်းစီ စမ်းသပ်စစ်ဆေးပေးပါ။ Link များ၊ Form များ၊ Input Validation၊ Empty State၊ Loading State၊ Server Error၊ Page Refresh ပြုလုပ်တဲ့အခါ ဖြစ်ပေါ်လာတဲ့ အခြေအနေများနဲ့ Mobile Interaction များကို စစ်ဆေးပေးပါ။ Private Data ရှိတဲ့ နေရာတိုင်းမှာ Server-Side Input Validation၊ Secret များ လုံခြုံမှုရှိ၊ မရှိနဲ့ Authorization စနစ်တို့ကိုလည်း ပြန်လည်စစ်ဆေးပေးပါ။ ထပ်မံစမ်းသပ်လို့ရတဲ့ ပြဿနာများကို ပြုပြင်ပြီး အရေးကြီးတဲ့ လုပ်ဆောင်ချက်များအတွက် သီးခြား Test များ ထည့်သွင်းပေးပါ။ တကယ်စမ်းသပ်ပြီးသား အချက်များနဲ့ ကျွန်တော်ကိုယ်တိုင် ထပ်မံစမ်းသပ်ဖို့ လိုအပ်တဲ့ အချက်များကို သီးခြားခွဲခြားဖော်ပြပေးပါ။ တွေ့ရှိတဲ့ ပြဿနာ၊ ပြုပြင်ထားတဲ့ နည်းလမ်းနဲ့ Verification Status တို့ကို ဇယားပုံစံနဲ့ အကျဉ်းချုပ်ဖော်ပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "inquiry/booking/purchase/sign-in/content publishing",
+                                                                "label": "Main Journeys",
+                                                                "type": "text",
+                                                                "hint": "Inquiry / Booking / Purchase / Sign In / Content Publishing"
+                                                }
+                                ]
+                },
+                {
+                                "id": 13,
+                                "title": "၁၃။ Prepare Deployment and an Editing Guide",
+                                "desc": "Website ကို Online တင်ရန်နဲ့ ပြင်ဆင်အသုံးပြုနည်း လမ်းညွှန်ဖန်တီးရန်",
+                                "en": "Prepare this website for deployment on [hosting platform] with [custom domain]. Run the production build, fix errors, and document environment variables, database setup, redirects, HTTPS, and external-service configuration. Create a plain-language guide showing how to change text, images, colors, products, and contact details. Include launch checks for forms, payments, email delivery, mobile pages, and missing-page behavior. Provide exact deployment steps and a rollback method. Clearly state what is ready and what still requires my accounts or configuration.",
+                                "mm": "ဒီ Website ကို [custom domain] နဲ့ [hosting platform] ပေါ်မှာ အမှန်တကယ် Online တင်အသုံးပြုနိုင်ဖို့ ပြင်ဆင်ပေးပါ။ Production Build ကို Run လုပ်ပြီး Error များကို ပြုပြင်ပေးပါ။ Environment Variables၊ Database Setup၊ Redirects၊ HTTPS နဲ့ External Service များ ချိတ်ဆက်သတ်မှတ်ပုံတို့ကို မှတ်တမ်းတင်ပေးပါ။ Coding မလုပ်တတ်သူတစ်ယောက်တောင် နားလည်လွယ်အောင် Website ထဲက စာသားများ၊ ပုံများ၊ အရောင်များ၊ ထုတ်ကုန်များနဲ့ Contact Details များကို ဘယ်လိုပြင်ဆင်ရမလဲဆိုတဲ့ လမ်းညွှန်တစ်ခု ဖန်တီးပေးပါ။ Website ကို စတင်အသုံးပြုမီ Form များ၊ Payment များ၊ Email ပေးပို့မှု၊ Mobile Page များနဲ့ Page မတွေ့ရှိတဲ့အခါ ပြသမယ့် Error Page များကို စစ်ဆေးပေးပါ။ Deployment ပြုလုပ်ရမယ့် အဆင့်များနဲ့ ပြဿနာဖြစ်လာပါက ယခင် Version သို့ ပြန်လည်ပြောင်းလဲနိုင်မယ့် Rollback နည်းလမ်းကိုလည်း တိတိကျကျ ဖော်ပြပေးပါ။ ဘယ်အပိုင်းတွေ အသင့်ဖြစ်နေပြီလဲ၊ ဘယ်အပိုင်းတွေမှာ ကိုယ့် Account သို့မဟုတ် Configuration ထပ်မံလိုအပ်နေသေးလဲဆိုတာကို ရှင်းလင်းစွာ ဖော်ပြပေးပါ။",
+                                "inputs": [
+                                                {
+                                                                "id": "hosting platform",
+                                                                "label": "Hosting Platform",
+                                                                "type": "text",
+                                                                "hint": "Hosting Platform အမည်"
+                                                },
+                                                {
+                                                                "id": "custom domain",
+                                                                "label": "Custom Domain",
+                                                                "type": "text",
+                                                                "hint": "ကိုယ့်ရဲ့ Custom Domain"
+                                                }
+                                ]
+                }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
