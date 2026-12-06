@@ -230,49 +230,6 @@
             font-size: 1.5rem;
         }
 
-        .link-builder-tool {
-            margin-top: 15px; /* My Camera Tools အောက်မှာ ကပ်ထားရန် */
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .link-builder-tool a {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            text-decoration: none;
-            color: #d1d5db; /* Light grey text */
-            background: rgba(5, 20, 25, 0.8); /* Subtly different cyan/dark background */
-            border: 1px solid #00f3ff; /* Cyan Border */
-            border-radius: 8px;
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(5px);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1); /* Subtle initial glow */
-        }
-
-        /* Hover effect */
-        .link-builder-tool a:hover {
-            color: #ffffff; /* White text on hover */
-            background: rgba(7, 30, 37, 0.95); /* Deepen background */
-            border-color: #67e8f9; /* Brighten border to a light cyan */
-            transform: translateY(-3px); /* Subtly lift */
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6), inset 0 0 15px rgba(0, 243, 255, 0.3); /* Stronger glow */
-        }
-
-        /* Icon through CSS */
-        .link-builder-tool a::before {
-            content: '🔗'; /* Link icon */
-            font-size: 1.5rem;
-        }
-
     </style>
 </head>
 <body>
@@ -784,18 +741,6 @@
 
                 oldToolsLinkContainer.appendChild(linkAnchor);
                 mainContainer.appendChild(oldToolsLinkContainer);
-
-                // Link Builder button ကို My Camera Tools အောက်မှာ ကပ်ထားမယ် —
-                // ဒီ if block ထဲမှာပဲ ထည့်ထားလို့ Filter ဖွင့်ထားတဲ့ Page မှာလည်း တူတူ ဖျောက်ထားမယ်
-                const linkBuilderContainer = document.createElement('div');
-                linkBuilderContainer.className = 'link-builder-tool';
-
-                const builderAnchor = document.createElement('a');
-                builderAnchor.href = "link-builder.html";
-                builderAnchor.innerText = "Link Builder";
-
-                linkBuilderContainer.appendChild(builderAnchor);
-                mainContainer.appendChild(linkBuilderContainer);
             }
         }
 
