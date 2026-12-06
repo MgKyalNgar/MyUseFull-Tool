@@ -124,6 +124,37 @@
             margin-bottom: 8px;
         }
 
+        .sort-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .sort-btn {
+            background: transparent;
+            border: 1px solid #1e293b;
+            color: #8b9bb4;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .sort-btn:hover {
+            border-color: #00f3ff;
+            color: #00f3ff;
+        }
+
+        .sort-btn.active {
+            background: #00f3ff;
+            border-color: #00f3ff;
+            color: #040812;
+        }
+
         .result-list {
             color: #8b9bb4;
             font-size: 0.9rem;
@@ -254,6 +285,11 @@
         <div class="section-label">ရွေးထားတဲ့ Link</div>
         <div class="result-box">
             <div class="result-count" id="result-count"></div>
+            <div class="sort-row" id="sort-row">
+                <button class="sort-btn active" data-sort="group">အုပ်စုလိုက်</button>
+                <button class="sort-btn" data-sort="newest">အသစ် → အဟောင်း</button>
+                <button class="sort-btn" data-sort="oldest">အဟောင်း → အသစ်</button>
+            </div>
             <ul class="result-list" id="result-list"></ul>
             <div class="link-box">
                 <input type="text" class="link-input" id="link-input" readonly>
@@ -276,48 +312,48 @@
         // Hub index.html ထဲက promptApps နဲ့ Tag အတူတူပဲ ဖြစ်ရမယ်။
         // Collection အသစ်ထည့်တိုင်း ဒီစာရင်းထဲမှာပါ ထည့်ပေးရမယ်။
         const DATA = [
-            { t: "Photoshop Prompts", tool: "Photoshop", topics: ["Design"] },
-            { t: "Nano Banana Prompts", tool: "Gemini", topics: ["Design"] },
-            { t: "FB Page Growth", tool: "", topics: ["Facebook"] },
-            { t: "FB Engage Master", tool: "", topics: ["Facebook"] },
-            { t: "YT 30-Day Prompts", tool: "", topics: ["YouTube"] },
-            { t: "YT Channel Mastery", tool: "", topics: ["YouTube"] },
-            { t: "Boost Your Life", tool: "", topics: ["Productivity"] },
-            { t: "Dress Shop Prompts", tool: "", topics: ["Design", "E-Commerce"] },
-            { t: "Pro Product Photography", tool: "", topics: ["Design"] },
-            { t: "Claude Workflow", tool: "Claude", topics: ["Productivity"] },
-            { t: "Product Idea Prompts", tool: "", topics: ["E-Commerce"] },
-            { t: "NotebookLM Prompts", tool: "Gemini", topics: ["YouTube"] },
-            { t: "Power Productivity", tool: "", topics: ["Productivity"] },
-            { t: "Viral Short-Form Prompts", tool: "", topics: ["YouTube", "Video"] },
-            { t: "30-Day Content in 60 Min", tool: "", topics: ["Facebook"] },
-            { t: "FB Page Growth Hacks", tool: "", topics: ["Facebook"] },
-            { t: "Graphic Design AI", tool: "", topics: ["Design"] },
-            { t: "Personal Branding Prompts", tool: "ChatGPT", topics: ["Branding"] },
-            { t: "Nano Banana 2 Guide", tool: "Gemini", topics: ["Design"] },
-            { t: "Nano Banana 2 Guide 02", tool: "Gemini", topics: ["Design"] },
-            { t: "Claude Income Prompts", tool: "Claude", topics: ["E-Commerce"] },
-            { t: "Book Writing Prompts", tool: "", topics: ["Writing"] },
-            { t: "Grok 4.3 Prompts", tool: "Grok", topics: [] },
-            { t: "Web Builder Prompts", tool: "Gemini", topics: ["Web"] },
-            { t: "Web Strategy Prompts", tool: "", topics: ["Web"] },
-            { t: "AI Operator Prompts", tool: "", topics: ["Productivity"] },
-            { t: "Lyria Audio Prompts", tool: "Gemini", topics: ["Audio"] },
-            { t: "ChatGPT Graphic Design Prompts", tool: "ChatGPT", topics: ["Design"] },
-            { t: "Claude Coding Prompts", tool: "Claude", topics: ["Coding"] },
-            { t: "Google AI Studio Prompts", tool: "Gemini", topics: ["Web"] },
-            { t: "ChatGPT Freelance Prompts", tool: "ChatGPT", topics: ["E-Commerce"] },
-            { t: "Gemini Money Prompts", tool: "Gemini", topics: ["E-Commerce"] },
-            { t: "Business Management Prompts", tool: "", topics: ["E-Commerce"] },
-            { t: "ChatGPT Video Editing Prompts", tool: "ChatGPT", topics: ["Video"] },
-            { t: "AI Prompting Techniques", tool: "", topics: ["Productivity"] },
-            { t: "Muse AI Video Editing Prompts", tool: "", topics: ["Video"] },
-            { t: "Advanced AI Prompt Engineering", tool: "", topics: ["Productivity"] },
-            { t: "Claude Excel Prompts", tool: "Claude", topics: ["Excel"] },
-            { t: "Multi-AI Excel Prompts", tool: "", topics: ["Excel"] },
-            { t: "ChatGPT Dots Prompts", tool: "ChatGPT", topics: ["Productivity"] },
-            { t: "Claude Website Development Prompts", tool: "Claude", topics: ["Web", "Coding"] },
-            { t: "Gemini AI Expert Team Prompts", tool: "Gemini", topics: ["Productivity"] }
+            { t: "Photoshop Prompts", ord: 1, tool: "Photoshop", topics: ["Design"] },
+            { t: "Nano Banana Prompts", ord: 2, tool: "Gemini", topics: ["Design"] },
+            { t: "FB Page Growth", ord: 3, tool: "", topics: ["Facebook"] },
+            { t: "FB Engage Master", ord: 4, tool: "", topics: ["Facebook"] },
+            { t: "YT 30-Day Prompts", ord: 5, tool: "", topics: ["YouTube"] },
+            { t: "YT Channel Mastery", ord: 6, tool: "", topics: ["YouTube"] },
+            { t: "Boost Your Life", ord: 7, tool: "", topics: ["Productivity"] },
+            { t: "Dress Shop Prompts", ord: 8, tool: "", topics: ["Design", "E-Commerce"] },
+            { t: "Pro Product Photography", ord: 9, tool: "", topics: ["Design"] },
+            { t: "Claude Workflow", ord: 10, tool: "Claude", topics: ["Productivity"] },
+            { t: "Product Idea Prompts", ord: 11, tool: "", topics: ["E-Commerce"] },
+            { t: "NotebookLM Prompts", ord: 12, tool: "Gemini", topics: ["YouTube"] },
+            { t: "Power Productivity", ord: 13, tool: "", topics: ["Productivity"] },
+            { t: "Viral Short-Form Prompts", ord: 14, tool: "", topics: ["YouTube", "Video"] },
+            { t: "30-Day Content in 60 Min", ord: 15, tool: "", topics: ["Facebook"] },
+            { t: "FB Page Growth Hacks", ord: 16, tool: "", topics: ["Facebook"] },
+            { t: "Graphic Design AI", ord: 17, tool: "", topics: ["Design"] },
+            { t: "Personal Branding Prompts", ord: 18, tool: "ChatGPT", topics: ["Branding"] },
+            { t: "Nano Banana 2 Guide", ord: 19, tool: "Gemini", topics: ["Design"] },
+            { t: "Nano Banana 2 Guide 02", ord: 20, tool: "Gemini", topics: ["Design"] },
+            { t: "Claude Income Prompts", ord: 21, tool: "Claude", topics: ["E-Commerce"] },
+            { t: "Book Writing Prompts", ord: 22, tool: "", topics: ["Writing"] },
+            { t: "Grok 4.3 Prompts", ord: 23, tool: "Grok", topics: [] },
+            { t: "Web Builder Prompts", ord: 24, tool: "Gemini", topics: ["Web"] },
+            { t: "Web Strategy Prompts", ord: 25, tool: "", topics: ["Web"] },
+            { t: "AI Operator Prompts", ord: 26, tool: "", topics: ["Productivity"] },
+            { t: "Lyria Audio Prompts", ord: 27, tool: "Gemini", topics: ["Audio"] },
+            { t: "ChatGPT Graphic Design Prompts", ord: 34, tool: "ChatGPT", topics: ["Design"] },
+            { t: "Claude Coding Prompts", ord: 28, tool: "Claude", topics: ["Coding"] },
+            { t: "Google AI Studio Prompts", ord: 29, tool: "Gemini", topics: ["Web"] },
+            { t: "ChatGPT Freelance Prompts", ord: 30, tool: "ChatGPT", topics: ["E-Commerce"] },
+            { t: "Gemini Money Prompts", ord: 33, tool: "Gemini", topics: ["E-Commerce"] },
+            { t: "Business Management Prompts", ord: 36, tool: "", topics: ["E-Commerce"] },
+            { t: "ChatGPT Video Editing Prompts", ord: 31, tool: "ChatGPT", topics: ["Video"] },
+            { t: "AI Prompting Techniques", ord: 35, tool: "", topics: ["Productivity"] },
+            { t: "Muse AI Video Editing Prompts", ord: 37, tool: "", topics: ["Video"] },
+            { t: "Advanced AI Prompt Engineering", ord: 38, tool: "", topics: ["Productivity"] },
+            { t: "Claude Excel Prompts", ord: 32, tool: "Claude", topics: ["Excel"] },
+            { t: "Multi-AI Excel Prompts", ord: 39, tool: "", topics: ["Excel"] },
+            { t: "ChatGPT Dots Prompts", ord: 40, tool: "ChatGPT", topics: ["Productivity"] },
+            { t: "Claude Website Development Prompts", ord: 41, tool: "Claude", topics: ["Web", "Coding"] },
+            { t: "Gemini AI Expert Team Prompts", ord: 42, tool: "Gemini", topics: ["Productivity"] }
         ];
 
         const TOOLS = ["Gemini", "ChatGPT", "Claude", "Grok", "Photoshop"];
@@ -326,6 +362,7 @@
 
         let selTools = [];
         let selTopics = [];
+        let sortMode = 'group';
 
         function matches(item) {
             const toolOk = selTools.length === 0 || (item.tool && selTools.includes(item.tool));
@@ -337,6 +374,7 @@
             const params = new URLSearchParams();
             if (selTools.length) params.set('tool', selTools.join(','));
             if (selTopics.length) params.set('topic', selTopics.join(','));
+            if (sortMode !== 'group') params.set('sort', sortMode);
             const q = params.toString();
             return BASE + (q ? '?' + q : '');
         }
@@ -365,6 +403,9 @@
         function render() {
             renderChips();
             const matched = DATA.filter(matches);
+            const ordered = sortMode === 'newest' ? [...matched].sort((a, b) => b.ord - a.ord)
+                : sortMode === 'oldest' ? [...matched].sort((a, b) => a.ord - b.ord)
+                : matched;
             const picked = [...selTools, ...selTopics];
             const countEl = document.getElementById('result-count');
             countEl.innerText = picked.length
@@ -372,13 +413,21 @@
                 : 'All collections — ' + matched.length + ' collections';
             const listEl = document.getElementById('result-list');
             listEl.innerHTML = '';
-            matched.forEach(item => {
+            ordered.forEach(item => {
                 const li = document.createElement('li');
                 li.innerText = item.t;
                 listEl.appendChild(li);
             });
             document.getElementById('link-input').value = buildLink();
         }
+
+        document.querySelectorAll('#sort-row .sort-btn').forEach(btn => {
+            btn.onclick = () => {
+                sortMode = btn.dataset.sort;
+                document.querySelectorAll('#sort-row .sort-btn').forEach(b => b.classList.toggle('active', b === btn));
+                render();
+            };
+        });
 
         document.getElementById('copy-btn').onclick = function() {
             const input = document.getElementById('link-input');

@@ -230,41 +230,6 @@
             font-size: 1.5rem;
         }
 
-        .sort-bar {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin: 0 auto 20px auto;
-            width: 100%;
-            max-width: 900px;
-            padding: 0 15px;
-        }
-
-        .sort-bar .sort-btn {
-            background: rgba(10, 15, 25, 0.85);
-            border: 1px solid #1e293b;
-            color: #8b9bb4;
-            padding: 7px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .sort-bar .sort-btn:hover {
-            border-color: #00f3ff;
-            color: #e2e8f0;
-        }
-
-        .sort-bar .sort-btn.active {
-            background: #00f3ff;
-            border-color: #00f3ff;
-            color: #040812;
-        }
-
     </style>
 </head>
 <body>
@@ -272,12 +237,6 @@
     <div class="header">
         <h1>Kyal_Ngar's_Prompt_Hub</h1>
         <p class="subtitle">// System.SelectModule()</p>
-    </div>
-
-    <div class="sort-bar" id="sort-bar">
-        <button class="sort-btn active" data-sort="group">အုပ်စုလိုက်</button>
-        <button class="sort-btn" data-sort="newest">အသစ် → အဟောင်း</button>
-        <button class="sort-btn" data-sort="oldest">အဟောင်း → အသစ်</button>
     </div>
 
     <div class="main-container" id="main-container"></div>
@@ -760,7 +719,8 @@
             const params = new URLSearchParams(location.search);
             const tools = (params.get('tool') || '').split(',').filter(Boolean);
             const topics = (params.get('topic') || '').split(',').filter(Boolean);
-            return { tools, topics };
+            const sort = params.get('sort');
+            return { tools, topics, sort: (sort === 'newest' || sort === 'oldest') ? sort : '' };
         }
 
         function matches(app, sel) {
@@ -768,16 +728,6 @@
             const topicOk = sel.topics.length === 0 || (app.topics || []).some(t => sel.topics.includes(t));
             return toolOk && topicOk;
         }
-
-        let sortMode = 'group';
-
-        document.querySelectorAll('#sort-bar .sort-btn').forEach(btn => {
-            btn.onclick = () => {
-                sortMode = btn.dataset.sort;
-                document.querySelectorAll('#sort-bar .sort-btn').forEach(b => b.classList.toggle('active', b === btn));
-                renderHub();
-            };
-        });
 
         function makeCard(app) {
             const card = document.createElement('a');
@@ -802,10 +752,12 @@
             mainContainer.innerHTML = '';
             const filtered = promptApps.filter(app => matches(app, sel));
 
-            // Sort လုပ်ရင် Group ပြုတ်သွားတယ် — ကတ်တွေကို တင်ခဲ့တဲ့အချိန် (ord) အလိုက်
-            // အစဉ်လိုက် တစ်တန်းတည်း ပြမယ်။ အုပ်စုလိုက်ကြည့်ချင်ရင် Group mode ကို ပြန်နှိပ်ပါ။
-            if (sortMode !== 'group') {
-                const ordered = [...filtered].sort((a, b) => sortMode === 'newest' ? b.ord - a.ord : a.ord - b.ord);
+            // ?sort=newest / ?sort=oldest ပါလာရင် Group ပြုတ်သွားတယ် — ကတ်တွေကို
+            // တင်ခဲ့တဲ့အချိန် (ord) အလိုက် အစဉ်လိုက် တစ်တန်းတည်း ပြမယ်။
+            // Sort ကို Hub မှာ ခလုပ်နဲ့ မရွေးဘူး — /Link Page က ထုတ်ပေးတဲ့ Link ကပဲ သတ်မှတ်တယ်။
+            const sort = sel.sort;
+            if (sort) {
+                const ordered = [...filtered].sort((a, b) => sort === 'newest' ? b.ord - a.ord : a.ord - b.ord);
                 const grid = document.createElement('div');
                 grid.className = 'grid-container';
                 ordered.forEach(app => grid.appendChild(makeCard(app)));
