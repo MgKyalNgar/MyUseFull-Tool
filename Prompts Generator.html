@@ -1,272 +1,334 @@
 <!DOCTYPE html>
-<!-- saved from url=(0042)https://promptsgenerator2025.blogspot.com/ -->
-<html class="v2" dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link href="./Prompts Generator_files/573632073-css_bundle_v2.css" rel="stylesheet" type="text/css">
-<title>Prompts Generator</title>
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<html lang="my">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#040812">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="/icon-192x192.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompts Generator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap');
 
-<meta content="blogger" name="generator">
-<link href="https://promptsgenerator2025.blogspot.com/favicon.ico" rel="icon" type="image/x-icon">
-<link href="https://promptsgenerator2025.blogspot.com/" rel="canonical">
-<link rel="alternate" type="application/atom+xml" title="Prompts Generator - Atom" href="https://promptsgenerator2025.blogspot.com/feeds/posts/default">
-<link rel="alternate" type="application/rss+xml" title="Prompts Generator - RSS" href="https://promptsgenerator2025.blogspot.com/feeds/posts/default?alt=rss">
-<link rel="service.post" type="application/atom+xml" title="Prompts Generator - Atom" href="https://www.blogger.com/feeds/602320480263687584/posts/default">
-<link rel="me" href="https://www.blogger.com/profile/00331882139925970867">
-<!--Can't find substitution for tag [blog.ieCssRetrofitLinks]-->
-<meta content="https://promptsgenerator2025.blogspot.com/" property="og:url">
-<meta content="Prompts Generator" property="og:title">
-<meta content="" property="og:description">
-<style id="page-skin-1" type="text/css"><!--
-/* Global CSS Reset for consistency */
-html, body {
-margin: 0;
-padding: 0;
-width: 100%;
-height: 100%;
-overflow-x: hidden; /* Prevent horizontal scroll */
-}
-/* Full-screen mode CSS */
-body.fullscreen-mode {
-margin: 0 !important;
-overflow: hidden !important; /* Hide scrollbars for true full screen */
-height: 100vh !important; /* Set body height to full viewport height */
-width: 100vw !important; /* Set body width to full viewport width */
-}
-/* Hide common Blogger elements when in full-screen mode */
-/* You may need to inspect your blog's HTML (F12) to find exact selectors for your theme */
-/* Common selectors for Blogger elements to hide */
-.fullscreen-mode .header,
-.fullscreen-mode .footer,
-.fullscreen-mode .navbar,
-.fullscreen-mode .sidebar,
-.fullscreen-mode .blog-pager,
-.fullscreen-mode .post-footer,
-.fullscreen-mode .comments,
-.fullscreen-mode #header-wrapper, /* Common Blogger header ID */
-.fullscreen-mode #footer-wrapper, /* Common Blogger footer ID */
-.fullscreen-mode #blog-pager,
-.fullscreen-mode #sidebar-wrapper,
-.fullscreen-mode #comments-wrapper,
-.fullscreen-mode .main-outer, /* Some themes wrap main content in this */
-.fullscreen-mode .post-outer, /* Some themes wrap posts in this */
-.fullscreen-mode .post-header,
-.fullscreen-mode .post-title,
-.fullscreen-mode .blog-posts,
-.fullscreen-mode .blog-post {
-display: none !important;
-}
-/* Basic Styling for the Generator itself */
-.prompt-generator-container {
-max-width: 800px; /* Default width when not full screen */
-margin: 20px auto; /* Centered when not full screen */
-padding: 20px;
-background: #f9f9f9;
-border-radius: 8px;
-box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-box-sizing: border-box; /* Include padding in width/height */
-min-height: calc(100vh - 40px); /* Adjust min-height to fit screen minus padding */
-}
-.fullscreen-mode .prompt-generator-container {
-max-width: 100vw; /* Take full viewport width */
-height: 100vh; /* Take full viewport height */
-margin: 0; /* No margin */
-border-radius: 0; /* No border-radius in full screen */
-box-shadow: none; /* No shadow in full screen */
-padding: 20px; /* Keep padding */
-overflow-y: auto; /* Allow scrolling if content overflows */
-}
-.prompt-generator-container h1 {
-color: #0056b3;
-text-align: center;
-margin-top: 0;
-margin-bottom: 10px;
-}
-.prompt-generator-container p {
-text-align: center;
-margin-bottom: 20px;
-}
-.prompt-generator-container h2 {
-color: #0056b3;
-border-bottom: 2px solid #0056b3;
-padding-bottom: 10px;
-margin-bottom: 20px;
-}
-.form-group {
-margin-bottom: 15px;
-}
-.form-group label {
-display: block;
-margin-bottom: 5px;
-font-weight: bold;
-color: #555;
-}
-.form-group select,
-.form-group textarea,
-.form-group input[type="text"] {
-width: calc(100% - 22px); /* Adjust for padding and border */
-padding: 10px;
-border: 1px solid #ddd;
-border-radius: 4px;
-font-size: 1em;
-}
-.form-group textarea {
-min-height: 80px;
-resize: vertical;
-}
-.button-generate {
-background-color: #28a745;
-color: white;
-padding: 12px 20px;
-border: none;
-border-radius: 5px;
-cursor: pointer;
-font-size: 1.1em;
-font-weight: bold;
-transition: background-color 0.3s ease;
-width: 100%;
-margin-top: 20px;
-}
-.button-generate:hover {
-background-color: #218838;
-}
-.generated-prompt-box {
-margin-top: 30px;
-padding: 15px;
-background-color: #e2f0d9;
-border: 1px solid #4CAF50;
-border-radius: 5px;
-}
-.generated-prompt-box h3 {
-color: #4CAF50;
-margin-top: 0;
-}
-.generated-prompt-box code {
-display: block;
-background-color: #fff;
-padding: 10px;
-border: 1px dashed #ccc;
-border-radius: 4px;
-white-space: pre-wrap; /* Ensures text wraps */
-word-break: break-word; /* Breaks long words if needed */
-}
-/* Expander / Guide Styles (Mimicking Streamlit's expander) */
-.sidebar-help-section {
-background-color: #f0f0f0; /* Light grey background for the guide section */
-padding: 15px;
-border-radius: 8px;
-margin-bottom: 20px;
-}
-.sidebar-help-section h2 {
-color: #0056b3;
-border-bottom: 2px solid #0056b3;
-padding-bottom: 10px;
-margin-bottom: 15px;
-}
-.guide-expander {
-margin-bottom: 10px; /* Smaller margin for list of expanders */
-border: 1px solid #e0e0e0;
-border-radius: 5px;
-background-color: #fff;
-overflow: hidden; /* Ensures border-radius applies nicely */
-}
-.guide-expander-header {
-background-color: #e9ecef;
-padding: 10px 15px;
-cursor: pointer;
-font-weight: bold;
-color: #333;
-border-bottom: 1px solid #e0e0e0;
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-.guide-expander-header::after {
-content: '🔽';
-font-size: 0.8em;
-transition: transform 0.2s;
-}
-.guide-expander-header.expanded::after {
-transform: rotate(180deg);
-}
-.guide-expander-content {
-padding: 15px;
-display: none; /* Hidden by default */
-border-top: none; /* Removed redundant top border */
-}
-.guide-expander-content table {
-width: 100%;
-border-collapse: collapse;
-margin-top: 10px;
-font-size: 0.9em;
-}
-.guide-expander-content table, .guide-expander-content th, .guide-expander-content td {
-border: 1px solid #ddd;
-}
-.guide-expander-content th, .guide-expander-content td {
-padding: 8px;
-text-align: left;
-}
-.guide-expander-content th {
-background-color: #f2f2f2;
-font-weight: bold;
-}
-.guide-expander-content ul {
-list-style-type: disc;
-margin-left: 20px;
-padding-left: 0;
-}
-.guide-expander-content ul li {
-margin-bottom: 5px;
-}
-.guide-expander-content h3 {
-margin-top: 15px;
-margin-bottom: 10px;
-color: #0056b3;
-}
-.guide-expander-content h4 {
-margin-top: 15px;
-margin-bottom: 5px;
-color: #007bff;
-}
-.guide-expander-content p {
-margin-bottom: 8px;
-}
-/* Styling for the Copy Button */
-.copy-button {
-background-color: #007bff; /* Blue color */
-color: white;
-padding: 10px 15px;
-border: none;
-border-radius: 5px;
-cursor: pointer;
-font-size: 0.9em;
-margin-top: 15px;
-margin-bottom: 15px;/* Space from the generated prompt box */
-width: 100%; /* Make it full width */
-transition: background-color 0.3s ease;
-}
-.copy-button:hover {
-background-color: #0056b3; /* Darker blue on hover */
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', 'Noto Sans Myanmar', sans-serif;
+        }
 
---></style>
-<link href="./Prompts Generator_files/authorization.css" media="all" onload="if(media!=&#39;all&#39;)media=&#39;all&#39;" rel="stylesheet"><noscript><link href='https://www.blogger.com/dyn-css/authorization.css?targetBlogID=602320480263687584&amp;zx=3961a0aa-7280-4616-849d-a8bbbaed9dd1' rel='stylesheet'/></noscript>
-<meta name="google-adsense-platform-account" content="ca-host-pub-1556223355139109">
-<meta name="google-adsense-platform-domain" content="blogspot.com">
+        body {
+            background-color: #040812;
+            background-image:
+                linear-gradient(to right, rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.15) 0%, transparent 60%);
+            background-size: 30px 30px, 30px 30px, 100% 100%;
+            background-attachment: fixed;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 15px 0 15px;
+        }
 
-<style>
-  .imageye-selected {
-    outline: 2px solid black !important;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
-  }
-</style></head>
-<body class="fullscreen-mode">
-<div id="outer-wrapper">
-<div id="main-wrapper">
-<div class="main section" id="main-content-section"><div class="widget Blog" data-version="1" id="Blog1">
-<div class="prompt-generator-container" id="prompt-generator-main-div">
-<h1>🎨 AI Image Prompt Generator</h1>
-<p>ဖန်တီးချင်တဲ့ ပုံအတွက် dropdown နဲ့ text box ဖြင့် prompt ကို auto ပြုလုပ်ပါ။</p>
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: clamp(1.4rem, 6vw, 2.2rem);
+            letter-spacing: clamp(1px, 1.5vw, 3px);
+            margin-bottom: 8px;
+            color: #00f3ff;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5), 0 0 30px rgba(0, 243, 255, 0.2);
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #8b9bb4;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        /* Help / Guide section */
+        .sidebar-help-section {
+            background: rgba(10, 15, 25, 0.85);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar-help-section h2 {
+            color: #00f3ff;
+            border-bottom: 1px dashed #1e293b;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+        }
+
+        .guide-expander {
+            margin-bottom: 10px;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            background-color: #0a0f19;
+            overflow: hidden;
+        }
+
+        .guide-expander-header {
+            background-color: #0d1526;
+            padding: 12px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-expander-header:hover {
+            border-color: #00f3ff;
+        }
+
+        .guide-expander-header::after {
+            content: '🔽';
+            font-size: 0.8em;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .guide-expander-header.expanded::after {
+            transform: rotate(180deg);
+        }
+
+        .guide-expander-content {
+            padding: 15px;
+            display: none;
+            color: #8b9bb4;
+            line-height: 1.7;
+            font-size: 0.92rem;
+        }
+
+        .guide-expander-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .guide-expander-content table, .guide-expander-content th, .guide-expander-content td {
+            border: 1px solid #1e293b;
+        }
+
+        .guide-expander-content th, .guide-expander-content td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        .guide-expander-content th {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .guide-expander-content ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+
+        .guide-expander-content ul li {
+            margin-bottom: 5px;
+        }
+
+        .guide-expander-content h3 {
+            margin-top: 15px;
+            margin-bottom: 10px;
+            color: #00f3ff;
+        }
+
+        .guide-expander-content h4 {
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #67e8f9;
+        }
+
+        .guide-expander-content p {
+            margin-bottom: 8px;
+        }
+
+        .guide-expander-content strong, .guide-expander-content b {
+            color: #e2e8f0;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .form-group select,
+        .form-group textarea,
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background: #09090b;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group select {
+            color-scheme: dark;
+            cursor: pointer;
+        }
+
+        .form-group select:focus,
+        .form-group textarea:focus,
+        .form-group input[type="text"]:focus {
+            border-color: #00f3ff;
+            box-shadow: 0 0 0 2px rgba(0, 243, 255, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .button-generate {
+            background-color: #00f3ff;
+            color: #040812;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 8px;
+            font-family: 'Space Grotesk', 'Noto Sans Myanmar', sans-serif;
+        }
+
+        .button-generate:hover {
+            background-color: #67e8f9;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .generated-prompt-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(10, 15, 25, 0.85);
+            border: 1px solid #1e293b;
+            border-left: 4px solid #00f3ff;
+            border-radius: 8px;
+        }
+
+        .generated-prompt-box h3 {
+            color: #00f3ff;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .generated-prompt-box code {
+            display: block;
+            background-color: #09090b;
+            color: #00f3ff;
+            padding: 12px;
+            border: 1px dashed #1e293b;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.6;
+            min-height: 48px;
+        }
+
+        .copy-button {
+            background: transparent;
+            color: #00f3ff;
+            padding: 12px 15px;
+            border: 1px solid #00f3ff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', 'Noto Sans Myanmar', sans-serif;
+        }
+
+        .copy-button:hover {
+            background: #00f3ff;
+            color: #040812;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            color: #475569;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            background: rgba(4, 8, 18, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .footer span {
+            color: #00f3ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px 0 12px;
+            }
+
+            .button-generate, .copy-button {
+                padding: 12px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🎨 AI Image Prompt Generator</h1>
+        <p class="subtitle">ဖန်တီးချင်တဲ့ ပုံအတွက် dropdown နဲ့ text box ဖြင့် prompt ကို auto ပြုလုပ်ပါ။</p>
+    </div>
+
+    <div class="main-container">
 <div class="sidebar-help-section">
 <h2>📘 Help / Prompt Guide (မြန်မာဘာသာ)</h2>
 <div class="guide-expander" id="cameraAngleExpander">
@@ -536,16 +598,7 @@ background-color: #0056b3; /* Darker blue on hover */
 </div>
 <p>✅ ဒီ Guide ကို အသုံးပြု၍ မိမိဖန်တီးမည့် ပုံများအတွက် ရွေးချယ်မှုတိကျမှုများတိုးမြှင့်နိုင်ပါတယ်။</p>
 </div>
-<script type="text/javascript">
-	atOptions = {
-		'key' : '73b7bf26bd5edf2065563b10b1e68140',
-		'format' : 'iframe',
-		'height' : 250,
-		'width' : 300,
-		'params' : {}
-	};
-</script>
-<script src="./Prompts Generator_files/invoke.js.download" type="text/javascript"></script>
+
 <div class="form-group">
 <label for="mainSubject">1️⃣ ပင်မအကြောင်းအရာ (Main Subject)</label>
 <input id="mainSubject" placeholder="e.g. A female panda brushing her fur in front of a mirror" type="text">
@@ -826,164 +879,146 @@ background-color: #0056b3; /* Darker blue on hover */
 <h3>📌 Generated Prompt</h3>
 <code id="generatedPrompt"></code>
 </div>
-<script async="async" data-cfasync="false" src="./Prompts Generator_files/invoke(1).js.download"></script>
-<div id="container-b120ae219e5ac8f5461a5a144f0a5660"></div>
 <button class="copy-button" onclick="copyPrompt()">📋 Copy Prompt</button>
-<script type="text/javascript">
-	atOptions = {
-		'key' : '73b7bf26bd5edf2065563b10b1e68140',
-		'format' : 'iframe',
-		'height' : 250,
-		'width' : 300,
-		'params' : {}
-	};
-</script>
-<script src="./Prompts Generator_files/invoke.js.download" type="text/javascript"></script>
-</div>
-</div></div>
-</div>
-</div>
-<script>
-  // JavaScript to trigger full-screen mode on page load
-  window.onload = function() {
-    document.body.classList.add('fullscreen-mode');
+    </div>
 
-    var promptGeneratorDiv = document.getElementById('prompt-generator-main-div');
-    if (promptGeneratorDiv) {
-      // CSS is largely handling the full screen, this ensures the JS finds the element.
-    }
-  };
+    <div class="footer">
+        Create by <span>Mg Kyal Ngar</span>
+    </div>
 
-  // Function to toggle custom scene input
-  function toggleCustomSceneInput() {
-    var selectBox = document.getElementById('sceneSettingSelect');
-    var customInputGroup = document.getElementById('customSceneInputGroup');
-    if (selectBox.value === 'Other (Fill manually)') {
-      customInputGroup.style.display = 'block';
-    } else {
-      customInputGroup.style.display = 'none';
-      document.getElementById('customSceneInput').value = ''; // Clear custom input when hidden
-    }
-  }
-
-  // Function to toggle image description input
-  function toggleImageDescriptionInput() {
-    var selectBox = document.getElementById('uploadImageOption');
-    var descriptionInputGroup = document.getElementById('imageDescriptionInputGroup');
-    if (selectBox.value === 'Yes') {
-      descriptionInputGroup.style.display = 'block';
-    } else {
-      descriptionInputGroup.style.display = 'none';
-      document.getElementById('imageDescriptionInput').value = ''; // Clear input when hidden
-    }
-  }
-
-  // Function to toggle expanders (Guide sections)
-  document.addEventListener('DOMContentLoaded', function() {
-    var expanders = document.querySelectorAll('.guide-expander');
-    expanders.forEach(function(expander) {
-      var header = expander.querySelector('.guide-expander-header');
-      header.addEventListener('click', function() {
-        this.classList.toggle('expanded');
-        var content = this.nextElementSibling;
-        if (content.style.display === 'block') {
-          content.style.display = 'none';
-        } else {
-          content.style.display = 'block';
+    <script>
+        // Function to toggle custom scene input
+        function toggleCustomSceneInput() {
+            var selectBox = document.getElementById('sceneSettingSelect');
+            var customInputGroup = document.getElementById('customSceneInputGroup');
+            if (selectBox.value === 'Other (Fill manually)') {
+                customInputGroup.style.display = 'block';
+            } else {
+                customInputGroup.style.display = 'none';
+                document.getElementById('customSceneInput').value = '';
+            }
         }
-      });
-    });
-  });
 
-  // Main Prompt Generation Logic
-  function generatePrompt() {
-    var mainSubject = document.getElementById('mainSubject').value.trim();
-    var sceneSetting = document.getElementById('sceneSettingSelect').value;
-    var customScene = document.getElementById('customSceneInput').value.trim();
-    var era = document.getElementById('eraSelect').value;
-    var cameraAngle = document.getElementById('cameraAngleSelect').value;
-    var style = document.getElementById('styleSelect').value;
-    var lighting = document.getElementById('lightingSelect').value;
-    var objects = document.getElementById('objectsInput').value.trim();
-    var uploadImage = document.getElementById('uploadImageOption').value;
-    var imageDescription = document.getElementById('imageDescriptionInput').value.trim();
-    var exclude = document.getElementById('excludeInput').value.trim();
-    var enhancements = document.getElementById('enhancementsInput').value.trim();
-    var imageRatio = document.getElementById('imageRatioSelect').value;
+        // Function to toggle image description input
+        function toggleImageDescriptionInput() {
+            var selectBox = document.getElementById('uploadImageOption');
+            var descriptionInputGroup = document.getElementById('imageDescriptionInputGroup');
+            if (selectBox.value === 'Yes') {
+                descriptionInputGroup.style.display = 'block';
+            } else {
+                descriptionInputGroup.style.display = 'none';
+                document.getElementById('imageDescriptionInput').value = '';
+            }
+        }
 
-    var promptParts = [];
+        // Function to toggle expanders (Guide sections)
+        document.addEventListener('DOMContentLoaded', function() {
+            var expanders = document.querySelectorAll('.guide-expander');
+            expanders.forEach(function(expander) {
+                var header = expander.querySelector('.guide-expander-header');
+                header.addEventListener('click', function() {
+                    this.classList.toggle('expanded');
+                    var content = this.nextElementSibling;
+                    if (content.style.display === 'block') {
+                        content.style.display = 'none';
+                    } else {
+                        content.style.display = 'block';
+                    }
+                });
+            });
+        });
 
-    if (mainSubject) {
-      promptParts.push(mainSubject);
-    }
+        // Main Prompt Generation Logic
+        function generatePrompt() {
+            var mainSubject = document.getElementById('mainSubject').value.trim();
+            var sceneSetting = document.getElementById('sceneSettingSelect').value;
+            var customScene = document.getElementById('customSceneInput').value.trim();
+            var era = document.getElementById('eraSelect').value;
+            var cameraAngle = document.getElementById('cameraAngleSelect').value;
+            var style = document.getElementById('styleSelect').value;
+            var lighting = document.getElementById('lightingSelect').value;
+            var objects = document.getElementById('objectsInput').value.trim();
+            var uploadImage = document.getElementById('uploadImageOption').value;
+            var imageDescription = document.getElementById('imageDescriptionInput').value.trim();
+            var exclude = document.getElementById('excludeInput').value.trim();
+            var enhancements = document.getElementById('enhancementsInput').value.trim();
+            var imageRatio = document.getElementById('imageRatioSelect').value;
 
-    // Handle scene setting logic
-    if (sceneSetting === 'Other (Fill manually)' && customScene) {
-        promptParts.push(customScene);
-    } else if (sceneSetting && sceneSetting !== 'Other (Fill manually)' && sceneSetting !== 'None') { // Added 'None' check
-        promptParts.push(sceneSetting);
-    }
-    
-    if (era && era !== 'None') {
-      promptParts.push(era);
-    }
-    if (cameraAngle) {
-      promptParts.push(cameraAngle);
-    }
-    if (style) {
-      promptParts.push(style);
-    }
-    if (lighting && lighting !== 'None') {
-      promptParts.push(lighting);
-    }
-    if (objects) {
-      promptParts.push(objects);
-    }
-    if (uploadImage === 'Yes' && imageDescription) {
-      promptParts.push(imageDescription);
-    }
-    if (enhancements) {
-      promptParts.push(enhancements);
-    }
-    if (exclude) {
-      promptParts.push("Exclude: " + exclude);
-    }
-    if (imageRatio && imageRatio !== 'None') {
-      promptParts.push("Image ratio: " + imageRatio);
-    }
+            var promptParts = [];
 
-    var finalPrompt = promptParts.join(', ');
-    document.getElementById('generatedPrompt').textContent = finalPrompt;
-  }
-  // Function to copy the generated prompt to clipboard
-  function copyPrompt() {
-    var promptText = document.getElementById('generatedPrompt').textContent;
+            if (mainSubject) {
+                promptParts.push(mainSubject);
+            }
 
-  // Create a temporary textarea element to hold the text
-    var tempInput = document.createElement('textarea');
-    tempInput.value = promptText;
-    document.body.appendChild(tempInput);
+            if (sceneSetting === 'Other (Fill manually)' && customScene) {
+                promptParts.push(customScene);
+            } else if (sceneSetting && sceneSetting !== 'Other (Fill manually)' && sceneSetting !== 'None') {
+                promptParts.push(sceneSetting);
+            }
 
-  // Select the text in the textarea
-    tempInput.select();
-    tempInput.setSelectionRange(0, 99999); // For mobile devices
+            if (era && era !== 'None') {
+                promptParts.push(era);
+            }
+            if (cameraAngle) {
+                promptParts.push(cameraAngle);
+            }
+            if (style) {
+                promptParts.push(style);
+            }
+            if (lighting && lighting !== 'None') {
+                promptParts.push(lighting);
+            }
+            if (objects) {
+                promptParts.push(objects);
+            }
+            if (uploadImage === 'Yes' && imageDescription) {
+                promptParts.push(imageDescription);
+            }
+            if (enhancements) {
+                promptParts.push(enhancements);
+            }
+            if (exclude) {
+                promptParts.push("Exclude: " + exclude);
+            }
+            if (imageRatio && imageRatio !== 'None') {
+                promptParts.push("Image ratio: " + imageRatio);
+            }
 
-  // Copy the text to clipboard
-    document.execCommand('copy');
+            var finalPrompt = promptParts.join(', ');
+            document.getElementById('generatedPrompt').textContent = finalPrompt;
+        }
 
-  // Remove the temporary textarea
-    document.body.removeChild(tempInput);
+        // Function to copy the generated prompt to clipboard
+        function copyPrompt() {
+            var promptText = document.getElementById('generatedPrompt').textContent;
+            var copyBtn = document.querySelector('.copy-button');
+            var showCopied = function() {
+                if (copyBtn) {
+                    copyBtn.innerText = 'COPIED! ✨';
+                    setTimeout(function() { copyBtn.innerText = '📋 Copy Prompt'; }, 2000);
+                }
+            };
+            var fallbackCopy = function() {
+                var tempInput = document.createElement('textarea');
+                tempInput.value = promptText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(promptText).then(showCopied, function() {
+                    fallbackCopy();
+                    showCopied();
+                });
+            } else {
+                fallbackCopy();
+                showCopied();
+            }
+        }
 
-  // Optional: Provide visual feedback to the user
-    alert('Prompt copied to clipboard!'); // Or use a more subtle notification
-}
-</script>
+    </script>
 
-<script type="text/javascript" src="./Prompts Generator_files/2726972568-widgets.js.download"></script>
-<script type="text/javascript">
-window['__wavt'] = 'AOuZoY48mXEsl7zIUeOBKaf7ruNg3jPQOA:1751279251617';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d602320480263687584','//promptsgenerator2025.blogspot.com/','602320480263687584');
-_WidgetManager._SetDataContext([{'name': 'blog', 'data': {'blogId': '602320480263687584', 'title': 'Prompts Generator', 'url': 'https://promptsgenerator2025.blogspot.com/', 'canonicalUrl': 'https://promptsgenerator2025.blogspot.com/', 'homepageUrl': 'https://promptsgenerator2025.blogspot.com/', 'searchUrl': 'https://promptsgenerator2025.blogspot.com/search', 'canonicalHomepageUrl': 'https://promptsgenerator2025.blogspot.com/', 'blogspotFaviconUrl': 'https://promptsgenerator2025.blogspot.com/favicon.ico', 'bloggerUrl': 'https://www.blogger.com', 'hasCustomDomain': false, 'httpsEnabled': true, 'enabledCommentProfileImages': true, 'gPlusViewType': 'FILTERED_POSTMOD', 'adultContent': false, 'analyticsAccountNumber': '', 'encoding': 'UTF-8', 'locale': 'en', 'localeUnderscoreDelimited': 'en', 'languageDirection': 'ltr', 'isPrivate': false, 'isMobile': false, 'isMobileRequest': false, 'mobileClass': '', 'isPrivateBlog': false, 'isDynamicViewsAvailable': true, 'feedLinks': '\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Prompts Generator - Atom\x22 href\x3d\x22https://promptsgenerator2025.blogspot.com/feeds/posts/default\x22 /\x3e\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/rss+xml\x22 title\x3d\x22Prompts Generator - RSS\x22 href\x3d\x22https://promptsgenerator2025.blogspot.com/feeds/posts/default?alt\x3drss\x22 /\x3e\n\x3clink rel\x3d\x22service.post\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Prompts Generator - Atom\x22 href\x3d\x22https://www.blogger.com/feeds/602320480263687584/posts/default\x22 /\x3e\n', 'meTag': '\x3clink rel\x3d\x22me\x22 href\x3d\x22https://www.blogger.com/profile/00331882139925970867\x22 /\x3e\n', 'adsenseHostId': 'ca-host-pub-1556223355139109', 'adsenseHasAds': true, 'adsenseAutoAds': false, 'boqCommentIframeForm': true, 'loginRedirectParam': '', 'view': '', 'dynamicViewsCommentsSrc': '//www.blogblog.com/dynamicviews/4224c15c4e7c9321/js/comments.js', 'dynamicViewsScriptSrc': '//www.blogblog.com/dynamicviews/db21581542f87c3c', 'plusOneApiSrc': 'https://apis.google.com/js/platform.js', 'disableGComments': true, 'interstitialAccepted': false, 'sharing': {'platforms': [{'name': 'Get link', 'key': 'link', 'shareMessage': 'Get link', 'target': ''}, {'name': 'Facebook', 'key': 'facebook', 'shareMessage': 'Share to Facebook', 'target': 'facebook'}, {'name': 'BlogThis!', 'key': 'blogThis', 'shareMessage': 'BlogThis!', 'target': 'blog'}, {'name': 'X', 'key': 'twitter', 'shareMessage': 'Share to X', 'target': 'twitter'}, {'name': 'Pinterest', 'key': 'pinterest', 'shareMessage': 'Share to Pinterest', 'target': 'pinterest'}, {'name': 'Email', 'key': 'email', 'shareMessage': 'Email', 'target': 'email'}], 'disableGooglePlus': true, 'googlePlusShareButtonWidth': 0, 'googlePlusBootstrap': '\x3cscript type\x3d\x22text/javascript\x22\x3ewindow.___gcfg \x3d {\x27lang\x27: \x27en\x27};\x3c/script\x3e'}, 'hasCustomJumpLinkMessage': false, 'jumpLinkMessage': 'Read more', 'pageType': 'index', 'pageName': '', 'pageTitle': 'Prompts Generator'}}, {'name': 'features', 'data': {}}, {'name': 'messages', 'data': {'edit': 'Edit', 'linkCopiedToClipboard': 'Link copied to clipboard!', 'ok': 'Ok', 'postLink': 'Post Link'}}, {'name': 'template', 'data': {'name': 'custom', 'localizedName': 'Custom', 'isResponsive': false, 'isAlternateRendering': false, 'isCustom': true}}, {'name': 'view', 'data': {'classic': {'name': 'classic', 'url': '?view\x3dclassic'}, 'flipcard': {'name': 'flipcard', 'url': '?view\x3dflipcard'}, 'magazine': {'name': 'magazine', 'url': '?view\x3dmagazine'}, 'mosaic': {'name': 'mosaic', 'url': '?view\x3dmosaic'}, 'sidebar': {'name': 'sidebar', 'url': '?view\x3dsidebar'}, 'snapshot': {'name': 'snapshot', 'url': '?view\x3dsnapshot'}, 'timeslide': {'name': 'timeslide', 'url': '?view\x3dtimeslide'}, 'isMobile': false, 'title': 'Prompts Generator', 'description': '', 'url': 'https://promptsgenerator2025.blogspot.com/', 'type': 'feed', 'isSingleItem': false, 'isMultipleItems': true, 'isError': false, 'isPage': false, 'isPost': false, 'isHomepage': true, 'isArchive': false, 'isLabelSearch': false}}]);
-_WidgetManager._RegisterWidget('_BlogView', new _WidgetInfo('Blog1', 'main-content-section', document.getElementById('Blog1'), {'cmtInteractionsEnabled': false, 'navMessage': 'No posts.', 'lightboxEnabled': true, 'lightboxModuleUrl': 'https://www.blogger.com/static/v1/jsbin/1333171735-lbx.js', 'lightboxCssUrl': 'https://www.blogger.com/static/v1/v-css/123180807-lightbox_bundle.css'}, 'displayModeFull'));
-</script>
-
-</body></html>
+</body>
+</html>
