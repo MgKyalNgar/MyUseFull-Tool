@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)https://promptsgenerator2025.blogspot.com/ -->
+<html class="v2" dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link href="./Prompts Generator_files/573632073-css_bundle_v2.css" rel="stylesheet" type="text/css">
+<title>Prompts Generator</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<meta content="blogger" name="generator">
+<link href="https://promptsgenerator2025.blogspot.com/favicon.ico" rel="icon" type="image/x-icon">
+<link href="https://promptsgenerator2025.blogspot.com/" rel="canonical">
+<link rel="alternate" type="application/atom+xml" title="Prompts Generator - Atom" href="https://promptsgenerator2025.blogspot.com/feeds/posts/default">
+<link rel="alternate" type="application/rss+xml" title="Prompts Generator - RSS" href="https://promptsgenerator2025.blogspot.com/feeds/posts/default?alt=rss">
+<link rel="service.post" type="application/atom+xml" title="Prompts Generator - Atom" href="https://www.blogger.com/feeds/602320480263687584/posts/default">
+<link rel="me" href="https://www.blogger.com/profile/00331882139925970867">
+<!--Can't find substitution for tag [blog.ieCssRetrofitLinks]-->
+<meta content="https://promptsgenerator2025.blogspot.com/" property="og:url">
+<meta content="Prompts Generator" property="og:title">
+<meta content="" property="og:description">
+<style id="page-skin-1" type="text/css"><!--
+/* Global CSS Reset for consistency */
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+overflow-x: hidden; /* Prevent horizontal scroll */
+}
+/* Full-screen mode CSS */
+body.fullscreen-mode {
+margin: 0 !important;
+overflow: hidden !important; /* Hide scrollbars for true full screen */
+height: 100vh !important; /* Set body height to full viewport height */
+width: 100vw !important; /* Set body width to full viewport width */
+}
+/* Hide common Blogger elements when in full-screen mode */
+/* You may need to inspect your blog's HTML (F12) to find exact selectors for your theme */
+/* Common selectors for Blogger elements to hide */
+.fullscreen-mode .header,
+.fullscreen-mode .footer,
+.fullscreen-mode .navbar,
+.fullscreen-mode .sidebar,
+.fullscreen-mode .blog-pager,
+.fullscreen-mode .post-footer,
+.fullscreen-mode .comments,
+.fullscreen-mode #header-wrapper, /* Common Blogger header ID */
+.fullscreen-mode #footer-wrapper, /* Common Blogger footer ID */
+.fullscreen-mode #blog-pager,
+.fullscreen-mode #sidebar-wrapper,
+.fullscreen-mode #comments-wrapper,
+.fullscreen-mode .main-outer, /* Some themes wrap main content in this */
+.fullscreen-mode .post-outer, /* Some themes wrap posts in this */
+.fullscreen-mode .post-header,
+.fullscreen-mode .post-title,
+.fullscreen-mode .blog-posts,
+.fullscreen-mode .blog-post {
+display: none !important;
+}
+/* Basic Styling for the Generator itself */
+.prompt-generator-container {
+max-width: 800px; /* Default width when not full screen */
+margin: 20px auto; /* Centered when not full screen */
+padding: 20px;
+background: #f9f9f9;
+border-radius: 8px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+box-sizing: border-box; /* Include padding in width/height */
+min-height: calc(100vh - 40px); /* Adjust min-height to fit screen minus padding */
+}
+.fullscreen-mode .prompt-generator-container {
+max-width: 100vw; /* Take full viewport width */
+height: 100vh; /* Take full viewport height */
+margin: 0; /* No margin */
+border-radius: 0; /* No border-radius in full screen */
+box-shadow: none; /* No shadow in full screen */
+padding: 20px; /* Keep padding */
+overflow-y: auto; /* Allow scrolling if content overflows */
+}
+.prompt-generator-container h1 {
+color: #0056b3;
+text-align: center;
+margin-top: 0;
+margin-bottom: 10px;
+}
+.prompt-generator-container p {
+text-align: center;
+margin-bottom: 20px;
+}
+.prompt-generator-container h2 {
+color: #0056b3;
+border-bottom: 2px solid #0056b3;
+padding-bottom: 10px;
+margin-bottom: 20px;
+}
+.form-group {
+margin-bottom: 15px;
+}
+.form-group label {
+display: block;
+margin-bottom: 5px;
+font-weight: bold;
+color: #555;
+}
+.form-group select,
+.form-group textarea,
+.form-group input[type="text"] {
+width: calc(100% - 22px); /* Adjust for padding and border */
+padding: 10px;
+border: 1px solid #ddd;
+border-radius: 4px;
+font-size: 1em;
+}
+.form-group textarea {
+min-height: 80px;
+resize: vertical;
+}
+.button-generate {
+background-color: #28a745;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 1.1em;
+font-weight: bold;
+transition: background-color 0.3s ease;
+width: 100%;
+margin-top: 20px;
+}
+.button-generate:hover {
+background-color: #218838;
+}
+.generated-prompt-box {
+margin-top: 30px;
+padding: 15px;
+background-color: #e2f0d9;
+border: 1px solid #4CAF50;
+border-radius: 5px;
+}
+.generated-prompt-box h3 {
+color: #4CAF50;
+margin-top: 0;
+}
+.generated-prompt-box code {
+display: block;
+background-color: #fff;
+padding: 10px;
+border: 1px dashed #ccc;
+border-radius: 4px;
+white-space: pre-wrap; /* Ensures text wraps */
+word-break: break-word; /* Breaks long words if needed */
+}
+/* Expander / Guide Styles (Mimicking Streamlit's expander) */
+.sidebar-help-section {
+background-color: #f0f0f0; /* Light grey background for the guide section */
+padding: 15px;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+.sidebar-help-section h2 {
+color: #0056b3;
+border-bottom: 2px solid #0056b3;
+padding-bottom: 10px;
+margin-bottom: 15px;
+}
+.guide-expander {
+margin-bottom: 10px; /* Smaller margin for list of expanders */
+border: 1px solid #e0e0e0;
+border-radius: 5px;
+background-color: #fff;
+overflow: hidden; /* Ensures border-radius applies nicely */
+}
+.guide-expander-header {
+background-color: #e9ecef;
+padding: 10px 15px;
+cursor: pointer;
+font-weight: bold;
+color: #333;
+border-bottom: 1px solid #e0e0e0;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.guide-expander-header::after {
+content: '🔽';
+font-size: 0.8em;
+transition: transform 0.2s;
+}
+.guide-expander-header.expanded::after {
+transform: rotate(180deg);
+}
+.guide-expander-content {
+padding: 15px;
+display: none; /* Hidden by default */
+border-top: none; /* Removed redundant top border */
+}
+.guide-expander-content table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+font-size: 0.9em;
+}
+.guide-expander-content table, .guide-expander-content th, .guide-expander-content td {
+border: 1px solid #ddd;
+}
+.guide-expander-content th, .guide-expander-content td {
+padding: 8px;
+text-align: left;
+}
+.guide-expander-content th {
+background-color: #f2f2f2;
+font-weight: bold;
+}
+.guide-expander-content ul {
+list-style-type: disc;
+margin-left: 20px;
+padding-left: 0;
+}
+.guide-expander-content ul li {
+margin-bottom: 5px;
+}
+.guide-expander-content h3 {
+margin-top: 15px;
+margin-bottom: 10px;
+color: #0056b3;
+}
+.guide-expander-content h4 {
+margin-top: 15px;
+margin-bottom: 5px;
+color: #007bff;
+}
+.guide-expander-content p {
+margin-bottom: 8px;
+}
+/* Styling for the Copy Button */
+.copy-button {
+background-color: #007bff; /* Blue color */
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 0.9em;
+margin-top: 15px;
+margin-bottom: 15px;/* Space from the generated prompt box */
+width: 100%; /* Make it full width */
+transition: background-color 0.3s ease;
+}
+.copy-button:hover {
+background-color: #0056b3; /* Darker blue on hover */
+}
+
+--></style>
+<link href="./Prompts Generator_files/authorization.css" media="all" onload="if(media!=&#39;all&#39;)media=&#39;all&#39;" rel="stylesheet"><noscript><link href='https://www.blogger.com/dyn-css/authorization.css?targetBlogID=602320480263687584&amp;zx=3961a0aa-7280-4616-849d-a8bbbaed9dd1' rel='stylesheet'/></noscript>
+<meta name="google-adsense-platform-account" content="ca-host-pub-1556223355139109">
+<meta name="google-adsense-platform-domain" content="blogspot.com">
+
+<style>
+  .imageye-selected {
+    outline: 2px solid black !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+  }
+</style></head>
+<body class="fullscreen-mode">
+<div id="outer-wrapper">
+<div id="main-wrapper">
+<div class="main section" id="main-content-section"><div class="widget Blog" data-version="1" id="Blog1">
+<div class="prompt-generator-container" id="prompt-generator-main-div">
+<h1>🎨 AI Image Prompt Generator</h1>
+<p>ဖန်တီးချင်တဲ့ ပုံအတွက် dropdown နဲ့ text box ဖြင့် prompt ကို auto ပြုလုပ်ပါ။</p>
+<div class="sidebar-help-section">
+<h2>📘 Help / Prompt Guide (မြန်မာဘာသာ)</h2>
+<div class="guide-expander" id="cameraAngleExpander">
+<div class="guide-expander-header">
+                  📸 Camera Angle (ကင်မရာအမြင်)
+                </div>
+<div class="guide-expander-content">
+<ul>
+<li>
+                      Eye-level shot <br>
+                      ဘယ်လိုမြင်ရလဲ - ကင်မရာက ဇာတ်ကောင်ရဲ့ မျက်လုံးအမြင့်မှာ တည့်တည့်ရိုက်ထား  <br>
+                      ဘယ်မှာသုံးမလဲ - ပုံမှန်စကားပြောခန်း၊ ခံစားချက်ပုံမှန်ပြချင်တဲ့အခါ  <br>
+                      ရလဒ် - သဘာဝကျပြီး ပရိသတ်ကို ဇာတ်ကောင်နဲ့တိုက်ရိုက်ခံစားစေ
+                    </li>
+<li>
+                      Low angle shot <br>
+                      ဘယ်လိုမြင်ရလဲ - ဇာတ်ကောင်ကို အောက်ကနေ မော့ကြည့်သလို  <br>
+                      ဘယ်မှာသုံးမလဲ - ဇာတ်ကောင်ကို အာဏာရှိ/ကြီးကျယ်တဲ့ပုံဖော်ချင်တဲ့အခါ  <br>
+                      ရလဒ် - ဇာတ်ကောင်ကို ပိုကြီးမားပြီး စွမ်းအားရှိသလိုခံစားရ
+                    </li>
+<li>
+                      High angle shot <br>
+                      ဘယ်လိုမြင်ရလဲ - ဇာတ်ကောင်ကို အပေါ်ကနေ စိုက်ကြည့်သလို  <br>
+                      ဘယ်မှာသုံးမလဲ - ဇာတ်ကောင်ကို အားနည်း/သေးငယ်တဲ့ပုံပြချင်တဲ့အခါ  <br>
+                      ရလဒ် - ဇာတ်ကောင်ကို ပိုသေးငယ်ပြီး မစွမ်းမသန်ဖြစ်နေသလိုခံစားရ
+                    </li>
+<li>
+                      Bird's-eye view <br>
+                      ဘယ်လိုမြင်ရလဲ - အပေါ်စီးကနေ လေယာဉ်ပေါ်ကနေကြည့်သလို  <br>
+                      ဘယ်မှာသုံးမလဲ - မြို့ပြ/စစ်မြေပြင် ကျယ်ပြန့်တဲ့နေရာတွေပြချင်တဲ့အခါ  <br>
+                      ရလဒ် - ကျယ်ပြန့်တဲ့ရှုထောင့်နဲ့ အခြေအနေတစ်ခုလုံးကိုမြင်စေ
+                    </li>
+<li>
+                      Worm's-eye view <br>
+                      ဘယ်လိုမြင်ရလဲ - မြေကြီးနဲ့နီးပြီး အောက်ကနေကြည့်သလို  <br>
+                      ဘယ်မှာသုံးမလဲ - အရာဝတ္ထုတစ်ခုကို ကြီးမားတဲ့ပုံဖော်ချင်တဲ့အခါ  <br>
+                      ရလဒ် - ဇာတ်ကောင်ကို ပိုကြီးမားပြီး အာဏာရှိသလိုခံစားရ
+                    </li>
+<li>
+                      Wide shot <br>
+                      ဘယ်လိုမြင်ရလဲ - ဇာတ်ကောင်နဲ့ ပတ်ဝန်းကျင်ကို ကျယ်ကျယ်ပြန့်ပြန့်မြင်ရ  <br>
+                      ဘယ်မှာသုံးမလဲ - ဇာတ်လမ်းအစ (establishing shot)  <br>
+                      ရလဒ် - ဇာတ်ကောင်နဲ့ ပတ်ဝန်းကျင်ဆက်စပ်မှုကိုပြသ
+                    </li>
+<li>
+                      Close-up shot** <br>
+                      ဘယ်လိုမြင်ရလဲ - မျက်နှာတစ်ခုလုံးကို ဖမ်းထား  <br>
+                      ဘယ်မှာသုံးမလဲ - ဇာတ်ကောင်ရဲ့ ခံစားချက်ကို အပြင်းထန်ဆုံးပြချင်တဲ့အခါ  <br>
+                      ရလဒ် - ပရိသတ်ကို ဇာတ်ကောင်နဲ့ ပိုနီးစပ်စေ
+                    </li>
+<li>
+                      Tilted/Dutch angle <br>
+                      ဘယ်လိုမြင်ရလဲ - ကင်မရာကို စောင်းထားတဲ့အတွက် မြင်ကွင်းကလည်း စောင်းနေ  <br>
+                      ဘယ်မှာသုံးမလဲ - စိတ်ဖိစီးမှု/မငြိမ်မသက်ဖြစ်မှုကိုပြချင်တဲ့အခါ  <br>
+                      ရလဒ် - ပရိသတ်ကို စိတ်မသက်မသာဖြစ်စေ
+                    </li>
+</ul>
+</div>
+</div>
+<div class="guide-expander" id="styleExpander">
+<div class="guide-expander-header">
+                  🎨 Style (စတိုင်)
+                </div>
+<div class="guide-expander-content">
+<h3>🎨 အနုပညာစတိုင်များ အပြည့်အစုံလမ်းညွှန်</h3>
+<ul>
+<li>**Pixar-style 3D Animation**: ပုံစံ: ပျော့ပျောင်းသော အလင်းအမှောင် • စူးရှသောအရောင် • ချစ်စရာကောင်းသောဇာတ်ကောင်ဒီဇိုင်း</li>
+<li>**Realistic 3D Render**: ပုံစံ: ဓာတ်ပုံအစစ်နှင့်ခွဲခြားမရ • အသေးစိတ်အကြောင်းအရာ • PBR ပစ္စည်းများ</li>
+<li>**Studio Ghibli Anime Style**: ပုံစံ: ရေဆေးပန်းချီလက်ရာ • သဘာဝအလင်းရောင် • နူးညံ့သောအသွင်အပြင်</li>
+<li>**Cyberpunk 2077 Game Style**: ပုံစံ: နီယွန်အလင်းတန်း • Hi-Tech မြို့ပြ • မှောင်မိုက်သောအနာဂတ်</li>
+<li>**Pixel Art (8-bit/16-bit)**: ပုံစံ: စတုရန်းအစက် • ရိုးရှင်းသောအရောင် • ရီထရိုဒီဇိုင်း</li>
+<li>**Oil Painting on Canvas**: ပုံစံ: ဆီဆေးလွှာ • စုတ်တံလှုပ်ရှားမှု • အနုပညာလက်ရာ</li>
+<li>**Photorealistic CGI**: ပုံစံ: ဓာတ်ပုံအစစ်နှင့်တူ • မျက်နှာပြင်အသေးစိတ် • Ray Tracing</li>
+<li>**Flat Vector Illustration**: ပုံစံ: 2D ရိုးရှင်း • အရောင်တောက် • မျဉ်းကြောင်းရှင်းလင်း</li>
+<li>**Cartoon Style (Western Animation)**: ပုံစံ: ရောင်စုံပြင်း • ရုပ်လုံးကြွဒီဇိုင်း • ဟာသဉာဏ်ရှိ</li>
+<li>**Ukiyo-e Japanese Woodblock**: ပုံစံ: သစ်သားပုံနှိပ် • ရိုးရာဂျပန် • ရေလှိုင်းပုံစံ</li>
+<li>**Watercolor Painting**: ပုံစံ: ရေဆေးဖြန်း • နူးညံ့သောအရောင် • စာရွက်အလွင့်</li>
+<li>**Charcoal Sketch**: ပုံစံ: မီးသွေးခြစ် • မဲပြာ • စုတ်တံလွှာ</li>
+<li>**Cyberwave/Outrun**: ပုံစံ: 80s စတိုင် • နီယွန်အလင်း • VHS အရောင်</li>
+<li>**Claymation**: ပုံစံ: ရွှံ့ဖြင့်လုပ်ထား • လက်တွေ့ခံစားမှု • Stop Motion</li>
+<li>**Comic Book Style (Marvel/DC)**: ပုံစံ: Halftone dots • Bold outlines • Dynamic framing</li>
+<li>**Minimalist Line Art**: ပုံစံ: အရိုးချထား • Negative space • မျဉ်းကြောင်းရှင်းလင်း</li>
+<li>**Surrealist Painting**: ပုံစံ: စိတ်ကူးယဉ် • ထူးဆန်းသော • အိပ်မက်ဆန်ဆန်</li>
+<li>**Low Poly 3D Art**: ပုံစံ: Geometric shapes • Flat shading • Digital look</li>
+<li>**Children's Book Illustration**: ပုံစံ: ချစ်စရာကောင်း • ရောင်စုံပြင်း • ရိုးရှင်း</li>
+<li>**Noir Graphic Novel**: ပုံစံ: အနက်ရောင်-အဖြူ • Hard shadows • Dramatic</li>
+</ul>
+<p>💡 **ရွေးချယ်ရာတွင်**: </p>
+<ul>
+<li>ပရိသတ်အသက်အရွယ်ကိုအရင်စဉ်းစား</li>
+<li>ရည်ရွယ်ချက်နှင့်ကိုက်ညီမှုရှိစေ</li>
+<li>ပရောဂျက်ဘတ်ဂျက်နှင့်လိုက်ဖက်စေ</li>
+</ul>
+</div>
+</div>
+<div class="guide-expander" id="lightingExpander">
+<div class="guide-expander-header">
+                  💡 Lighting (မီးအလင်းအထူးပြုမှု)
+                </div>
+<div class="guide-expander-content">
+<h3>🎬 အလင်းအပြင် (Lighting and Mood) အပြည့်အစုံလမ်းညွှန်</h3>
+<h4>🌞 သဘာဝအလင်းများ</h4>
+<ul>
+<li>**Golden Hour Sunlight**: အသွင်အပြင်: နွေးသောလိမ္မော်-ပန်းရောင် အလင်းတန်း • အသုံးပြုရန်: ရိုမန်တစ်ဇာတ်လမ်း, သဘာဝဓာတ်ပုံ • အကျိုး: နွေးထွေးသော, ပျော်ရွှင်ဖွယ်ခံစားမှု</li>
+<li>**Blue Hour Twilight**: အသွင်အပြင်: အေးသောအပြာ-ခရမ်းရောင် လေဟာပြင် • အသုံးပြုရန်: စိတ်ကူးယဉ်ဆန်သောဇာတ်လမ်း • အကျိုး: အေးဆေးတည်ငြိမ်သော</li>
+<li>**Midday Harsh Sunlight**: အသွင်အပြင်: ပြင်းထန်သောအဖြူရောင် အလင်း • အသုံးပြုရန်: ဒရာမာ, စိတ်ဖိစီးမှုဇာတ်လမ်း • အကျိုး: တင်းမာသော, ပူပြင်းသော</li>
+<li>**Moonlit Night**: အသွင်အပြင်: အေးသောအဖြူ-အပြာရောင် အလင်း • အသုံးပြုရန်: လျှို့ဝှက်ဆန်းကြယ်ဇာတ်လမ်း • အကျိုး: လျှို့ဝှက်, စိတ်ကူးယဉ်ဖွယ်</li>
+</ul>
+<h4>🏠 အတွင်းပိုင်းအလင်းများ</h4>
+<ul>
+<li>**Candlelit Scene**: အသွင်အပြင်: မီးတောက်လှုပ်ရှားမှု, လိမ္မော်ရောင် • အသုံးပြုရန်: သမိုင်းဝင်ဇာတ်လမ်း • အကျိုး: ရိုမန်တစ်, လျှို့ဝှက်</li>
+<li>**Warm Fireplace Glow**: အသွင်အပြင်: နွေးသောလိမ္မော်-အနီရောင် • အသုံးပြုရန်: မိသားစုဇာတ်လမ်း • အကျိုး: နွေးထွေး, သက်တောင့်သက်သာ</li>
+<li>**Fluorescent Office Lights**: အသွင်အပြင်: အေးသောအဖြူရောင် • အသုံးပြုရန်: ခေတ်ပြိုင်ဇာတ်လမ်း • အကျိုး: စက်မှုဆန်သော, တင်းမာ</li>
+</ul>
+<h4>🌃 မြို့ပြအလင်းများ</h4>
+<ul>
+<li>**Neon Glow Cyberpunk**: အသွင်အပြင်: တောက်ပသောနီယွန်အရောင် • အသုံးပြုရန်: အနာဂတ်သိပ္ပံစိတ်ကူးယဉ် • အကျိုး: စွမ်းအားပြည့်, နည်းပညာဆန်</li>
+<li>**Rainy City Reflections**: အသွင်အပြင်: စိုစွတ်သောမျက်နှာပြင် • အသုံးပြုရန်: နွေးထွေးသောဒရာမာ • အကျိုး: စိတ်လှုပ်ရှား, အာရုံစူးစိုက်</li>
+<li>**Streetlight Ambiance**: အသွင်အပြင်: လိမ္မော်ရောင်-အဝါရောင် • အသုံးပြုရန်: မြို့ပြဇာတ်လမ်း • အကျိုး: နွေးထွေး, သက်တောင့်သက်သာ</li>
+</ul>
+<h4>🌌 အထူးအလင်းများ</h4>
+<ul>
+<li>**Mystical Glowing Forest**: အသွင်အပြင်: အစိမ်း-အပြာရောင် အလင်း • အသုံးပြုရန်: စိတ်ကူးယဉ်ဇာတ်လမ်း • အကျိုး: ရှုပါးထွေပြား</li>
+<li>**Underwater Caustics**: အသွင်အပြင်: ရေလှိုင်းအလင်း • အသုံးပြုရန်: သမုဒ္ဒရာဇာတ်လမ်း • အကျိုး: ငြိမ်းချမ်း, သဘာဝကျ</li>
+<li>**Volcanic Lava Glow**: အသွင်အပြင်: တောက်ပသောအနီရောင် • အသုံးပြုရန်: စိတ်လှုပ်ရှားဖွယ်ဇာတ်လမ်း • အကျိုး: အန္တရာယ်ရှိ, စွမ်းအားပြည့်</li>
+</ul>
+<h4>🎨 အနုပညာလက်ရာများ</h4>
+<ul>
+<li>**Rembrandt Lighting**: အသွင်အပြင်: 45 ဒီဂရီအလင်း • အသုံးပြုရန်: ပန်းချီဆန်သောပုံရိပ် • အကျိုး: အနုပညာဆန်, နက်ရှိုင်း</li>
+<li>**Noir Style Shadows**: အသွင်အပြင်: အမှောင်ထု, ပြင်းထန်သောအရိပ် • အသုံးပြုရန်: လျှို့ဝှက်ဆန်းကြယ်ဇာတ်လမ်း • အကျိုး: လျှို့ဝှက်, တင်းမာ</li>
+</ul>
+<p>💡 **အကြံပြုချက်**: </p>
+<ul>
+<li>စိတ်ခံစားမှုကိုအလေးပေးလိုပါက `Candlelit` သို့မဟုတ် `Noir Style`</li>
+<li>သဘာဝကျသောမြင်ကွင်းအတွက် `Golden Hour`</li>
+<li>စိတ်ကူးယဉ်ဇာတ်လမ်းအတွက် `Mystical Forest`</li>
+<li>စိတ်လှုပ်ရှားဖွယ်ဇာတ်လမ်းအတွက် `Volcanic Glow`</li>
+</ul>
+</div>
+</div>
+<div class="guide-expander" id="sceneSettingExpander">
+<div class="guide-expander-header">
+                  🏞️ Scene Setting (ပတ်ဝန်းကျင်)
+                </div>
+<div class="guide-expander-content">
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>မြန်မာဘာသာပြန်</th>
+</tr>
+</thead>
+<tbody>
+<tr><td colspan="2"><b>Nature and Landscapes</b></td></tr>
+<tr><td>In a misty forest at dawn</td><td>နံနက်စောစော မြူဆိုင်းနေသောတောထဲတွင်</td></tr>
+<tr><td>On a tropical beach with clear blue water</td><td>ကြည်လင်သောအပြာရောင်ရေပြင်ရှိ အပူပိုင်းကမ်းခြေတွင်</td></tr>
+<tr><td>In a bamboo grove</td><td>ဝါးတောအုပ်ကြီးအတွင်း</td></tr>
+<tr><td>In a desert under a starry night</td><td>ကြယ်စုံညတွင် သဲကန္တာရ၌</td></tr>
+<tr><td>At a lakeside during sunset</td><td>နေဝင်ဆည်းဆာတွင် ကန်ကမ်းစပ်၌</td></tr>
+<tr><td>By a flowing waterfall surrounded by moss</td><td>မှော်ပင်များဝန်းရံထားသော ရေတံခွန်အနီး</td></tr>
+<tr><td>In a cherry blossom garden</td><td>ချယ်ရီပန်းပွင့်ဥယျာဉ်တွင်</td></tr>
+<tr><td>On a volcanic crater edge</td><td>မီးတောင်ပါးစပ်အစွန်းတွင်</td></tr>
+<tr><td>In a sunflower field at noon</td><td>မွန်းတည့်နေပူတွင် နေကြာခင်း၌</td></tr>
+<tr><td>Among giant sequoia trees</td><td>ဧရာမသစ်ပင်ကြီးများကြား</td></tr>
+<tr><td>On an iceberg in the Arctic</td><td>အာတိတ်ဒေသရေခဲတောင်ပေါ်တွင်</td></tr>
+<tr><td colspan="2"><b>Urban and Modern</b></td></tr>
+<tr><td>In a bustling night market</td><td>စည်ကားသောညဈေးတွင်</td></tr>
+<tr><td>On a busy Tokyo street with neon signs</td><td>နီယွန်မီးလုံးများဖြင့် တိုကျိုမြို့၏စည်ကားလမ်းတွင်</td></tr>
+<tr><td>Inside a crowded subway station</td><td>လူထူထပ်သော မြေအောက်ရထားဘူတာတွင်</td></tr>
+<tr><td>In a futuristic cybercity</td><td>အနာဂတ်ဆန်းပြားသော ဆိုက်ဘာမြို့တော်တွင်</td></tr>
+<tr><td>At an airport departure lounge</td><td>လေဆိပ်အဝင်ခန်းမတွင်</td></tr>
+<tr><td>In a high-tech laboratory</td><td>အဆင့်မြင့်နည်းပညာဓာတ်ခွဲခန်းတွင်</td></tr>
+<tr><td>On a rooftop garden at dusk</td><td>ညနေစောင်းတွင် အမိုးပေါ်ဥယှာဉ်၌</td></tr>
+<tr><td>In a grand concert hall</td><td>ခန်းနားသော ဂီတခန်းမကြီးတွင်</td></tr>
+<tr><td colspan="2"><b>Historical and Cultural</b></td></tr>
+<tr><td>Inside a traditional Burmese monastery</td><td>ရှေးဟောင်းမြန်မာဘုန်းကြီးကျောင်းတွင်း</td></tr>
+<tr><td>In a medieval European village square</td><td>ဥရောပအလယ်ခေတ်ရွာလယ်ခုံတွင်</td></tr>
+<tr><td>In a Japanese tea house with tatami floors</td><td>တာတာမီကြမ်းခင်းရှိ ဂျပန်လက်ဖက်ရည်ဆိုင်တွင်</td></tr>
+<tr><td>In an ancient Egyptian pyramid</td><td>ရှေးဟောင်းအီဂျစ်ပိရမစ်အတွင်း</td></tr>
+<tr><td>At a samurai training dojo</td><td>ဆာမူရိုင်းလေ့ကျင့်ရာနေရာတွင်</td></tr>
+<tr><td>In a colonial-era train station</td><td>ကိုလိုနီခေတ်ရထားဘူတာတွင်</td></tr>
+<tr><td>At a traditional tea plantation</td><td>ရိုးရာလက်ဖက်ခြံတစ်ခုတွင်</td></tr>
+<tr><td>In a Viking longhouse</td><td>ဗိုက်ကင်းတို့၏ရှည်လျားသောအိမ်ကြီးတွင်</td></tr>
+<tr><td colspan="2"><b>Fantasy and Sci-Fi</b></td></tr>
+<tr><td>Inside a glowing crystal cave</td><td>တောက်ပသောပုံဆောင်ခဲဂူအတွင်း</td></tr>
+<tr><td>In a floating city in the sky</td><td>မိုးပြင်တွင် မြို့ပျံကြီး၌</td></tr>
+<tr><td>In a steampunk gear-filled workshop</td><td>စတီမ်ပန့်စက်ပစ္စည်းများနှင့် စက်ရုံခန်းမတွင်</td></tr>
+<tr><td>In an elven tree city</td><td>နတ်သမီးများ၏သစ်ပင်မြို့တော်တွင်</td></tr>
+<tr><td>On a spaceship observation deck</td><td>အာကာသယာဉ်၏မြင်ကွင်းကျယ်ခန်းမတွင်</td></tr>
+<tr><td>In a dragon's treasure cave</td><td>နဂါး၏ဘဏ္ဍာဂူအတွင်း</td></tr>
+<tr><td>At a wizard's tower library</td><td>မှော်ဆရာကြီး၏စာအုပ်စင်တိုင်တွင်</td></tr>
+<tr><td>In a post-apocalyptic wasteland</td><td>ကမ္ဘာပျက်ပြီးနောက် လူသူကင်းမဲ့ရာတွင်</td></tr>
+<tr><td colspan="2"><b>Seasonal and Weather</b></td></tr>
+<tr><td>On a rainy evening with umbrellas</td><td>ထီးများနှင့် မိုးရွာသောညနေ၌</td></tr>
+<tr><td>Under a rainbow after rain</td><td>မိုးပြီးလိုက်သော သက်တံ့အောက်၌</td></tr>
+<tr><td>Under a full moon with fog</td><td>မြူများနှင့် လပြည့်ည၌</td></tr>
+<tr><td>During autumn leaf fall</td><td>ဆောင်းဦးရွက်ကြွေချိန်၌</td></tr>
+<tr><td>In a spring flower valley</td><td>နွေဦးပန်းခြံထဲ၌</td></tr>
+<tr><td>On a frozen winter lake</td><td>ဆောင်းတွင်းရေခဲကန်ပေါ်၌</td></tr>
+<tr><td>In a monsoon rainstorm</td><td>မုတ်သုံမိုးကြီးနေစဉ်၌</td></tr>
+<tr><td>During a sandstorm in the desert</td><td>သဲကန္တာရတွင် သဲမုန်တိုင်းကျစဉ်၌</td></tr>
+<tr><td colspan="2"><b>Unique Situations</b></td></tr>
+<tr><td>In a cozy wooden bedroom</td><td>နွေးထွေးသော သစ်သားအိပ်ခန်း၌</td></tr>
+<tr><td>Inside a modern coffee shop</td><td>ခေတ်မီကော်ဖီဆိုင်တွင်း၌</td></tr>
+<tr><td>In a dining room with candlelight dinner setup</td><td>ဖယောင်းတိုင်မီးအလင်းနှင့် ညစာစားခန်း၌</td></tr>
+<tr><td>At a traditional Burmese wedding ceremony</td><td>မြန်မာ့ရိုးရာမင်္ဂလာဆောင်အခမ်းအနား၌</td></tr>
+<tr><td>On a festival street full of paper lanterns</td><td>စက္ကူလင်းများနှင့် ပွဲတော်လမ်း၌</td></tr>
+<tr><td>Inside a giant whale's mouth</td><td>ဝေလငါးကြီး၏ပါးစပ်အတွင်း၌</td></tr>
+<tr><td>On a floating market boat</td><td>ရေပေါ်ဈေးလှေပေါ်၌</td></tr>
+<tr><td>At a circus tent during show</td><td>ဆပ်ကပ်ရုံအတွင်း ဖျော်ဖြေပွဲချိန်၌</td></tr>
+<tr><td>In an underwater research station</td><td>ရေအောက်သုတေသနစခန်း၌</td></tr>
+<tr><td>On a hot air balloon at sunrise</td><td>နေထွက်ချိန် လေပူပူဘောလုံးပေါ်၌</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="guide-expander" id="eraExpander">
+<div class="guide-expander-header">
+                  ⏳ ခေတ်ကာလများ (Eras and Time Periods)
+                </div>
+<div class="guide-expander-content">
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>မြန်မာဘာသာပြန်</th>
+</tr>
+</thead>
+<tbody>
+<tr><td colspan="2"><b>Historical Eras</b></td></tr>
+<tr><td>Prehistoric (Stone Age)</td><td>သမိုင်းမတင်မီခေတ် (ကျောက်ခေတ်)</td></tr>
+<tr><td>Ancient Egypt</td><td>ရှေးဟောင်းအီဂျစ်</td></tr>
+<tr><td>Ancient Greece</td><td>ရှေးဟောင်းဂရိ</td></tr>
+<tr><td>Ancient Rome</td><td>ရှေးဟောင်းရောမ</td></tr>
+<tr><td>Medieval Europe (Knights and Castles)</td><td>အလယ်ခေတ်ဥရောပ (သူရဲကောင်းနှင့် ရဲတိုက်များ)</td></tr>
+<tr><td>Viking Age</td><td>ဗိုက်ကင်းခေတ်</td></tr>
+<tr><td>Feudal Japan (Samurai Era)</td><td>ဂျပန်ပဒေသရာဇ်ခေတ် (ဆာမူရိုင်းခေတ်)</td></tr>
+<tr><td>Ming Dynasty China</td><td>မင်မင်းဆက် တရုတ်ပြည်</td></tr>
+<tr><td>Renaissance (14th-17th Century Europe)</td><td>ရီနေးဆွန်းခေတ် (၁၄-၁၇ ရာစု ဥရောပ)</td></tr>
+<tr><td>Age of Exploration (15th-17th Century)</td><td>စူးစမ်းရှာဖွေရေးခေတ် (၁၅-၁၇ ရာစု)</td></tr>
+<tr><td>Colonial America (17th-18th Century)</td><td>ကိုလိုနီခေတ် အမေရိက (၁၇-၁၈ ရာစု)</td></tr>
+<tr><td>Regency Era (Early 19th Century England)</td><td>ရီဂျင်စီခေတ် (၁၉ ရာစုအစောပိုင်း အင်္ဂလန်)</td></tr>
+<tr><td>Victorian Era (1800s England)</td><td>ဗစ်တိုးရီးယားခေတ် (၁၈၀၀ ပြည့်နှစ်များ အင်္ဂလန်)</td></tr>
+<tr><td>Wild West (American Frontier)</td><td>တောရိုင်းအနောက်ပိုင်း (အမေရိကန်နယ်စပ်)</td></tr>
+<tr><td>Belle Époque (Late 19th - Early 20th Century Europe)</td><td>ဘဲလ်အီပုတ်ခ် (၁၉ ရာစုနှောင်းပိုင်း - ၂၀ ရာစုအစောပိုင်း ဥရောပ)</td></tr>
+<tr><td>Great Depression Era (1930s)</td><td>စီးပွားပျက်ကပ်ခေတ် (၁၉၃၀ ပြည့်နှစ်များ)</td></tr>
+<tr><td>World War II Era (1940s)</td><td>ဒုတိယကမ္ဘာစစ်ခေတ် (၁၉၄၀ ပြည့်နှစ်များ)</td></tr>
+<tr><td>Cold War Era (Mid-20th Century)</td><td>စစ်အေးခေတ် (၂၀ ရာစုအလယ်ပိုင်း)</td></tr>
+<tr><td colspan="2"><b>Modern Eras</b></td></tr>
+<tr><td>Roaring Twenties (1920s)</td><td>၂၀ ပြည့်နှစ်များ (ဆူညံသောနှစ်များ)</td></tr>
+<tr><td>Swinging Sixties (1960s)</td><td>စီးဝင်းဆစ်စတီးစ် (၁၉၆၀ ပြည့်နှစ်များ)</td></tr>
+<tr><td>1980s (Retro Pop Culture)</td><td>၁၉၈၀ ပြည့်နှစ်များ (ရီထရိုပေါ့ပ်ယဉ်ကျေးမှု)</td></tr>
+<tr><td>1990s (Early Digital Age)</td><td>၁၉၉၀ ပြည့်နှစ်များ (အစောပိုင်း ဒစ်ဂျစ်တယ်ခေတ်)</td></tr>
+<tr><td>Modern Day (2020s)</td><td>ခေတ်သစ်ကာလ (၂၀၂၀ ပြည့်နှစ်များ)</td></tr>
+<tr><td colspan="2"><b>Future and Fantasy Eras</b></td></tr>
+<tr><td>Near Future (Next 10-50 Years)</td><td>နီးစပ်သောအနာဂတ် (နောက် ၁၀-၅၀ နှစ်)</td></tr>
+<tr><td>Cyberpunk Future</td><td>ဆိုက်ဘာပန့်ခ်အနာဂတ်</td></tr>
+<tr><td>Steampunk Era (Industrial Fantasy)</td><td>စတီမ်ပန့်ခ်ခေတ် (စက်မှုစိတ်ကူးယဉ်)</td></tr>
+<tr><td>Solarpunk Ecotopia</td><td>ဆိုလာပန့်ခ် အီကိုတိုပီးယား</td></tr>
+<tr><td>Post-Apocalyptic</td><td>ကမ္ဘာပျက်ပြီးနောက်</td></tr>
+<tr><td>Distant Future (Space Exploration)</td><td>ဝေးလံသောအနာဂတ် (အာကာသစူးစမ်းလေ့လာရေး)</td></tr>
+<tr><td>Fantasy Realm (Generic Magical World)</td><td>စိတ်ကူးယဉ်နယ်ပယ် (ယေဘုယျမှော်ကမ္ဘာ)</td></tr>
+<tr><td>Mythological Age (Gods and Legends)</td><td>ဒဏ္ဍာရီခေတ် (ဘုရားများနှင့် ဒဏ္ဍာရီများ)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>✅ ဒီ Guide ကို အသုံးပြု၍ မိမိဖန်တီးမည့် ပုံများအတွက် ရွေးချယ်မှုတိကျမှုများတိုးမြှင့်နိုင်ပါတယ်။</p>
+</div>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '73b7bf26bd5edf2065563b10b1e68140',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script src="./Prompts Generator_files/invoke.js.download" type="text/javascript"></script>
+<div class="form-group">
+<label for="mainSubject">1️⃣ ပင်မအကြောင်းအရာ (Main Subject)</label>
+<input id="mainSubject" placeholder="e.g. A female panda brushing her fur in front of a mirror" type="text">
+</div>
+<div class="form-group">
+<label for="sceneSettingSelect">2️⃣ ပတ်ဝန်းကျင်ရွေးပါ (Scene Setting)</label>
+<select id="sceneSettingSelect" onchange="toggleCustomSceneInput()">
+<option value="">None</option>
+<optgroup label="Nature and Landscapes">
+<option value="In a misty forest at dawn">In a misty forest at dawn</option>
+<option value="On a tropical beach with clear blue water">On a tropical beach with clear blue water</option>
+<option value="In a bamboo grove">In a bamboo grove</option>
+<option value="In a desert under a starry night">In a desert under a starry night</option>
+<option value="At a lakeside during sunset">At a lakeside during sunset</option>
+<option value="By a flowing waterfall surrounded by moss">By a flowing waterfall surrounded by moss</option>
+<option value="In a cherry blossom garden">In a cherry blossom garden</option>
+<option value="On a volcanic crater edge">On a volcanic crater edge</option>
+<option value="In a sunflower field at noon">In a sunflower field at noon</option>
+<option value="Among giant sequoia trees">Among giant sequoia trees</option>
+<option value="On an iceberg in the Arctic">On an iceberg in the Arctic</option>
+</optgroup>
+<optgroup label="Urban and Modern">
+<option value="In a bustling night market">In a bustling night market</option>
+<option value="On a busy Tokyo street with neon signs">On a busy Tokyo street with neon signs</option>
+<option value="Inside a crowded subway station">Inside a crowded subway station</option>
+<option value="In a futuristic cybercity">In a futuristic cybercity</option>
+<option value="At an airport departure lounge">At an airport departure lounge</option>
+<option value="In a high-tech laboratory">In a high-tech laboratory</option>
+<option value="On a rooftop garden at dusk">On a rooftop garden at dusk</option>
+<option value="In a grand concert hall">In a grand concert hall</option>
+</optgroup>
+<optgroup label="Historical and Cultural">
+<option value="Inside a traditional Burmese monastery">Inside a traditional Burmese monastery</option>
+<option value="In a medieval European village square">In a medieval European village square</option>
+<option value="In a Japanese tea house with tatami floors">In a Japanese tea house with tatami floors</option>
+<option value="In an ancient Egyptian pyramid">In an ancient Egyptian pyramid</option>
+<option value="At a samurai training dojo">At a samurai training dojo</option>
+<option value="In a colonial-era train station">In a colonial-era train station</option>
+<option value="At a traditional tea plantation">At a traditional tea plantation</option>
+<option value="In a Viking longhouse">In a Viking longhouse</option>
+</optgroup>
+<optgroup label="Fantasy and Sci-Fi">
+<option value="Inside a glowing crystal cave">Inside a glowing crystal cave</option>
+<option value="In a floating city in the sky">In a floating city in the sky</option>
+<option value="In a steampunk gear-filled workshop">In a steampunk gear-filled workshop</option>
+<option value="In an elven tree city">In an elven tree city</option>
+<option value="On a spaceship observation deck">On a spaceship observation deck</option>
+<option value="In a dragon&#39;s treasure cave">In a dragon's treasure cave</option>
+<option value="At a wizard&#39;s tower library">At a wizard's tower library</option>
+<option value="In a post-apocalyptic wasteland">In a post-apocalyptic wasteland</option>
+</optgroup>
+<optgroup label="Seasonal and Weather">
+<option value="On a rainy evening with umbrellas">On a rainy evening with umbrellas</option>
+<option value="Under a rainbow after rain">Under a rainbow after rain</option>
+<option value="Under a full moon with fog">Under a full moon with fog</option>
+<option value="During autumn leaf fall">During autumn leaf fall</option>
+<option value="In a spring flower valley">In a spring flower valley</option>
+<option value="On a frozen winter lake">On a frozen winter lake</option>
+<option value="In a monsoon rainstorm">In a monsoon rainstorm</option>
+<option value="During a sandstorm in the desert">During a sandstorm in the desert</option>
+</optgroup>
+<optgroup label="Unique Situations">
+<option value="In a cozy wooden bedroom">In a cozy wooden bedroom</option>
+<option value="Inside a modern coffee shop">Inside a modern coffee shop</option>
+<option value="In a dining room with candlelight dinner setup">In a dining room with candlelight dinner setup</option>
+<option value="At a traditional Burmese wedding ceremony">At a traditional Burmese wedding ceremony</option>
+<option value="On a festival street full of paper lanterns">On a festival street full of paper lanterns</option>
+<option value="Inside a giant whale&#39;s mouth">Inside a giant whale's mouth</option>
+<option value="On a floating market boat">On a floating market boat</option>
+<option value="At a circus tent during show">At a circus tent during show</option>
+<option value="In an underwater research station">In an underwater research station</option>
+<option value="On a hot air balloon at sunrise">On a hot air balloon at sunrise</option>
+</optgroup>
+<option value="Other (Fill manually)">Other (Fill manually)</option>
+</select>
+</div>
+<div class="form-group" id="customSceneInputGroup" style="display: none;">
+<label for="customSceneInput">👉 သင်သိသလောက်ရေးပါ (Custom Scene Setting)</label>
+<input id="customSceneInput" placeholder="e.g. Inside a glowing cave" type="text">
+</div>
+<div class="form-group">
+<label for="eraSelect">3️⃣ ခေတ်ကာလ (Era or Time Period)</label>
+<select id="eraSelect">
+<option value="">None</option>
+<optgroup label="Historical Eras">
+<option value="Prehistoric (Stone Age)">Prehistoric (Stone Age)</option>
+<option value="Ancient Egypt">Ancient Egypt</option>
+<option value="Ancient Greece">Ancient Greece</option>
+<option value="Ancient Rome">Ancient Rome</option>
+<option value="Medieval Europe (Knights and Castles)">Medieval Europe (Knights and Castles)</option>
+<option value="Viking Age">Viking Age</option>
+<option value="Feudal Japan (Samurai Era)">Feudal Japan (Samurai Era)</option>
+<option value="Ming Dynasty China">Ming Dynasty China</option>
+<option value="Renaissance (14th-17th Century Europe)">Renaissance (14th-17th Century Europe)</option>
+<option value="Age of Exploration (15th-17th Century)">Age of Exploration (15th-17th Century)</option>
+<option value="Colonial America (17th-18th Century)">Colonial America (17th-18th Century)</option>
+<option value="Regency Era (Early 19th Century England)">Regency Era (Early 19th Century England)</option>
+<option value="Victorian Era (1800s England)">Victorian Era (1800s England)</option>
+<option value="Wild West (American Frontier)">Wild West (American Frontier)</option>
+<option value="Belle Époque (Late 19th - Early 20th Century Europe)">Belle Époque (Late 19th - Early 20th Century Europe)</option>
+<option value="Great Depression Era (1930s)">Great Depression Era (1930s)</option>
+<option value="World War II Era (1940s)">World War II Era (1940s)</option>
+<option value="Cold War Era (Mid-20th Century)">Cold War Era (Mid-20th Century)</option>
+</optgroup>
+<optgroup label="Modern Eras">
+<option value="Roaring Twenties (1920s)">Roaring Twenties (1920s)</option>
+<option value="Swinging Sixties (1960s)">Swinging Sixties (1960s)</option>
+<option value="1980s (Retro Pop Culture)">1980s (Retro Pop Culture)</option>
+<option value="1990s (Early Digital Age)">1990s (Early Digital Age)</option>
+<option value="Modern Day (2020s)">Modern Day (2020s)</option>
+</optgroup>
+<optgroup label="Future and Fantasy Eras">
+<option value="Near Future (Next 10-50 Years)">Near Future (Next 10-50 Years)</option>
+<option value="Cyberpunk Future">Cyberpunk Future</option>
+<option value="Steampunk Era (Industrial Fantasy)">Steampunk Era (Industrial Fantasy)</option>
+<option value="Solarpunk Ecotopia">Solarpunk Ecotopia</option>
+<option value="Post-Apocalyptic">Post-Apocalyptic</option>
+<option value="Distant Future (Space Exploration)">Distant Future (Space Exploration)</option>
+<option value="Fantasy Realm (Generic Magical World)">Fantasy Realm (Generic Magical World)</option>
+<option value="Mythological Age (Gods and Legends)">Mythological Age (Gods and Legends)</option>
+</optgroup>
+</select>
+</div>
+<div class="form-group">
+<label for="cameraAngleSelect">4️⃣ ကင်မရာအမြင် (Camera Angle)</label>
+<select id="cameraAngleSelect">
+<option value="Eye-level shot">Eye-level shot (မျက်စိမြင့်မှ ပုံမှန်မြင်ကွင်း)</option>
+<option value="Low angle shot (looking up)">Low angle shot (looking up) (အောက်ကနေ မြင်မြင်)</option>
+<option value="High angle shot (looking down)">High angle shot (looking down) (အပေါ်ကနေမြင်မြင်)</option>
+<option value="Bird&#39;s-eye view">Bird's-eye view (တောင်ပံမြင်ကွင်း)</option>
+<option value="Worm&#39;s-eye view">Worm's-eye view (မြေညီအောက်ကနေ)</option>
+<option value="Wide shot">Wide shot (မြင်ကွင်းကျယ်)</option>
+<option value="Extreme wide shot">Extreme wide shot (Landscape-level view)</option>
+<option value="Medium shot">Medium shot (ခန္ဓာကိုယ်အချင်းဝက်ရိုက်ကူး)</option>
+<option value="Medium close-up">Medium close-up (မျက်နှာ+ဖျာတစ်စိတ်တစ်ပိုင်း)</option>
+<option value="Close-up shot">Close-up shot (မျက်နှာနားနား)</option>
+<option value="Extreme close-up">Extreme close-up (မျက်စိ၊ အခမဲ့အစိတ်အပိုင်း)</option>
+<option value="Over-the-shoulder shot">Over-the-shoulder shot (တစ်ယောက်နောက်ကနေကြည့်)</option>
+<option value="Point of view (POV) shot">Point of view (POV) shot (ဇာတ်ကောင်ရဲ့မျက်လုံးမြင်ကွင်း)</option>
+<option value="Two-shot">Two-shot (ဇာတ်ကောင် ၂ ယောက်ပါသောမြင်ကွင်း)</option>
+<option value="Tracking shot (dolly shot)">Tracking shot (dolly shot) (ဇာတ်ကောင်နောက်ကိုလိုက်)</option>
+<option value="Crane shot">Crane shot (အမြင့်က ရိုက်)</option>
+<option value="Dutch angle (Tilted)">Dutch angle (Tilted) (လှည့်ထားသောကင်မရာ)</option>
+<option value="Top-down (Direct overhead)">Top-down (Direct overhead) (ဗဟိုအပေါ်ကနေတိုက်ရိုက်)</option>
+<option value="Bottom-up (Direct underneath)">Bottom-up (Direct underneath) (အောက်ကနေ တိုက်ရိုက်ကြည့်)</option>
+<option value="Behind-the-back shot">Behind-the-back shot (နောက်ပြင်/နောက်ကျောမြင်ကွင်း)</option>
+<option value="Mirror reflection shot">Mirror reflection shot (မှန်ပြင်ထဲကရိုက်မြင်ခြင်း)</option>
+</select>
+</div>
+<div class="form-group">
+<label for="styleSelect">5️⃣ စတိုင်နှင့် ဖန်တီးပုံ (Style)</label>
+<select id="styleSelect">
+<option value="Pixar-style 3D animation">Pixar-style 3D animation</option>
+<option value="Realistic 3D render">Realistic 3D render</option>
+<option value="Studio Ghibli anime style">Studio Ghibli anime style</option>
+<option value="Makoto Shinkai anime style">Makoto Shinkai anime style</option>
+<option value="Cyberpunk 2077 game style">Cyberpunk 2077 game style</option>
+<option value="Dieselpunk aesthetic">Dieselpunk aesthetic</option>
+<option value="Steampunk illustration">Steampunk illustration</option>
+<option value="Pixel art (8-bit/16-bit)">Pixel art (8-bit/16-bit)</option>
+<option value="Low poly 3D art">Low poly 3D art</option>
+<option value="Oil painting on canvas">Oil painting on canvas</option>
+<option value="Watercolor painting">Watercolor painting</option>
+<option value="Ink wash painting">Ink wash painting</option>
+<option value="Charcoal sketch">Charcoal sketch</option>
+<option value="Photorealistic CGI">Photorealistic CGI</option>
+<option value="Hyperrealistic digital art">Hyperrealistic digital art</option>
+<option value="Flat vector illustration">Flat vector illustration</option>
+<option value="Isometric design">Isometric design</option>
+<option value="Minimalist line art">Minimalist line art</option>
+<option value="Cartoon style (Western animation)">Cartoon style (Western animation)</option>
+<option value="Anime/manga style">Anime/manga style</option>
+<option value="Webtoon style">Webtoon style</option>
+<option value="Ukiyo-e Japanese woodblock">Ukiyo-e Japanese woodblock</option>
+<option value="Art Deco illustration">Art Deco illustration</option>
+<option value="Surrealist painting">Surrealist painting</option>
+<option value="Impressionist painting">Impressionist painting</option>
+<option value="Pop art style">Pop art style</option>
+<option value="Graffiti street art">Graffiti street art</option>
+<option value="Chalkboard drawing">Chalkboard drawing</option>
+<option value="Claymation style">Claymation style</option>
+<option value="Paper cutout animation">Paper cutout animation</option>
+<option value="Silhouette animation">Silhouette animation</option>
+<option value="Cyberwave/outrun">Cyberwave/outrun</option>
+<option value="Doodle sketch style">Doodle sketch style</option>
+<option value="Comic book style (Marvel/DC)">Comic book style (Marvel/DC)</option>
+<option value="Noir graphic novel">Noir graphic novel</option>
+<option value="Children&#39;s book illustration">Children's book illustration</option>
+<option value="Fantasy concept art">Fantasy concept art</option>
+<option value="Sci-fi concept art">Sci-fi concept art</option>
+<option value="Medieval illuminated manuscript">Medieval illuminated manuscript</option>
+<option value="Psychedelic art">Psychedelic art</option>
+</select>
+</div>
+<div class="form-group">
+<label for="lightingSelect">6️⃣ အလင်းအပြင် (Lighting and Mood)</label>
+<select id="lightingSelect">
+<option value="">None</option>
+<optgroup label="🌞 သဘာဝအလင်းများ">
+<option value="Golden hour sunlight (နေဝင်ချိန်/နေထွက်ချိန်)">Golden hour sunlight (နေဝင်ချိန်/နေထွက်ချိန်)</option>
+<option value="Blue hour twilight (နေဝင်ပြီးချိန်အပြာရောင်)">Blue hour twilight (နေဝင်ပြီးချိန်အပြာရောင်)</option>
+<option value="Midday harsh sunlight (မွန်းတည့်နေပူ)">Midday harsh sunlight (မွန်းတည့်နေပူ)</option>
+<option value="Overcast daylight (မိုးမလင်းသည့်နေ့)">Overcast daylight (မိုးမလင်းသည့်နေ့)</option>
+<option value="Moonlit night (လပြည့်ည)">Moonlit night (လပြည့်ည)</option>
+<option value="Starlit night sky (ကြယ်တာရာည)">Starlit night sky (ကြယ်တာရာည)</option>
+</optgroup>
+<optgroup label="🏠 အတွင်းပိုင်းအလင်းများ">
+<option value="Candlelit scene (ဖယောင်းတိုင်အလင်း)">Candlelit scene (ဖယောင်းတိုင်အလင်း)</option>
+<option value="Warm fireplace glow (မီးဖိုချောင်အလင်း)">Warm fireplace glow (မီးဖိုချောင်အလင်း)</option>
+<option value="Soft lamp lighting (စားပွဲမီးအိမ်)">Soft lamp lighting (စားပွဲမီးအိမ်)</option>
+<option value="Fluorescent office lights (ရုံးအလင်း)">Fluorescent office lights (ရုံးအလင်း)</option>
+<option value="Hospital sterile lighting (ဆေးရုံအလင်း)">Hospital sterile lighting (ဆေးရုံအလင်း)</option>
+</optgroup>
+<optgroup label="🌃 မြို့ပြအလင်းများ">
+<option value="Neon glow in cyberpunk city (ဆိုက်ဘာပန့်မြို့)">Neon glow in cyberpunk city (ဆိုက်ဘာပန့်မြို့)</option>
+<option value="Rainy city with reflections (မိုးရွာသည့်မြို့)">Rainy city with reflections (မိုးရွာသည့်မြို့)</option>
+<option value="Streetlight ambiance (လမ်းမီးအလင်း)">Streetlight ambiance (လမ်းမီးအလင်း)</option>
+<option value="Subway station lighting (ရထားဘူတာ)">Subway station lighting (ရထားဘူတာ)</option>
+<option value="Concert stage lighting (ဖျော်ဖြေရေးအလင်း)">Concert stage lighting (ဖျော်ဖြေရေးအလင်း)</option>
+</optgroup>
+<optgroup label="🌌 အထူးအလင်းများ">
+<option value="Mystical glowing forest (မှော်ဆန်သောတောအလင်း)">Mystical glowing forest (မှော်ဆန်သောတောအလင်း)</option>
+<option value="Underwater caustics (ရေအောက်အလင်း)">Underwater caustics (ရေအောက်အလင်း)</option>
+<option value="Bioluminescent beach (ပင်လယ်ရေညှိအလင်း)">Bioluminescent beach (ပင်လယ်ရေညှိအလင်း)</option>
+<option value="Volcanic lava glow (မီးတောင်အလင်း)">Volcanic lava glow (မီးတောင်အလင်း)</option>
+</optgroup>
+<optgroup label="ရာသီဥတုဆိုင်ရာ">
+<option value="Foggy mysterious light (မြူထူသည့်အလင်း)">Foggy mysterious light (မြူထူသည့်အလင်း)</option>
+<option value="Snowy winter glow (နှင်းကျသည့်ည)">Snowy winter glow (နှင်းကျသည့်ည)</option>
+<option value="Desert midday glare (ကန္တာရနေပူ)">Desert midday glare (ကန္တာရနေပူ)</option>
+<option value="Thunderstorm flashes (မိုးကြိုးပစ်သည့်ည)">Thunderstorm flashes (မိုးကြိုးပစ်သည့်ည)</option>
+</optgroup>
+<optgroup label="🎨 အနုပညာလက်ရာများ">
+<option value="Rembrandt lighting (ပန်းချီဆန်သောအရိပ်)">Rembrandt lighting (ပန်းချီဆန်သောအရိပ်)</option>
+<option value="High contrast chiaroscuro (အရောင်ချွတ်အလင်း)">High contrast chiaroscuro (အရောင်ချွတ်အလင်း)</option>
+<option value="Soft cinematic glow (ရုပ်ရှင်ဆန်သောအလင်း)">Soft cinematic glow (ရုပ်ရှင်ဆန်သောအလင်း)</option>
+<option value="Noir style shadows (နွားရိုင်းဇာတ်လမ်းအလင်း)">Noir style shadows (နွားရိုင်းဇာတ်လမ်းအလင်း)</option>
+</optgroup>
+</select>
+</div>
+<div class="form-group">
+<label for="objectsInput">7️⃣ ထည့်ချင်သောအရာများ (Specific Objects)</label>
+<textarea id="objectsInput" placeholder="e.g. A green detergent tub with a pink lid labeled &#39;NATURAL AND COMFORTA&#39;"></textarea>
+</div>
+<div class="form-group">
+<label for="uploadImageOption">8️⃣ ပုံတင်မှာလား? (Upload Image?)</label>
+<select id="uploadImageOption" onchange="toggleImageDescriptionInput()">
+<option value="No">No</option>
+<option value="Yes">Yes</option>
+</select>
+</div>
+<div class="form-group" id="imageDescriptionInputGroup" style="display: none;">
+<label for="imageDescriptionInput">📝 ပုံနဲ့ပတ်သက်တဲ့ ဖော်ပြချက် (Image Description)</label>
+<textarea id="imageDescriptionInput" placeholder="e.g. The uploaded detergent tub is green with a pink lid"></textarea>
+</div>
+<div class="form-group">
+<label for="excludeInput">9️⃣ မထည့်ချင်သောအရာများ (Exclude)</label>
+<textarea id="excludeInput" placeholder="e.g. No people in the background"></textarea>
+</div>
+<div class="form-group">
+<label for="enhancementsInput">🔟 ထပ်ဆောင်းဖော်ပြချက်များ (Enhancements)</label>
+<textarea id="enhancementsInput" placeholder="e.g. Sparkles around the product"></textarea>
+</div>
+<div class="form-group">
+<label for="imageRatioSelect">🔢 ပုံအချိုးအစား (Image Ratio)</label>
+<select id="imageRatioSelect">
+<option value="">None</option>
+<option value="1:1">1:1 (Square)</option>
+<option value="16:9">16:9 (Widescreen)</option>
+<option value="4:3">4:3 (Standard)</option>
+<option value="9:16">9:16 (Portrait)</option>
+<option value="3:2">3:2 (Classic photo)</option>
+<option value="21:9">21:9 (Cinema)</option>
+</select>
+</div>
+<button class="button-generate" onclick="generatePrompt()">✨ Prompt Generate ပါ</button>
+<div class="generated-prompt-box">
+<h3>📌 Generated Prompt</h3>
+<code id="generatedPrompt"></code>
+</div>
+<script async="async" data-cfasync="false" src="./Prompts Generator_files/invoke(1).js.download"></script>
+<div id="container-b120ae219e5ac8f5461a5a144f0a5660"></div>
+<button class="copy-button" onclick="copyPrompt()">📋 Copy Prompt</button>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '73b7bf26bd5edf2065563b10b1e68140',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script src="./Prompts Generator_files/invoke.js.download" type="text/javascript"></script>
+</div>
+</div></div>
+</div>
+</div>
+<script>
+  // JavaScript to trigger full-screen mode on page load
+  window.onload = function() {
+    document.body.classList.add('fullscreen-mode');
+
+    var promptGeneratorDiv = document.getElementById('prompt-generator-main-div');
+    if (promptGeneratorDiv) {
+      // CSS is largely handling the full screen, this ensures the JS finds the element.
+    }
+  };
+
+  // Function to toggle custom scene input
+  function toggleCustomSceneInput() {
+    var selectBox = document.getElementById('sceneSettingSelect');
+    var customInputGroup = document.getElementById('customSceneInputGroup');
+    if (selectBox.value === 'Other (Fill manually)') {
+      customInputGroup.style.display = 'block';
+    } else {
+      customInputGroup.style.display = 'none';
+      document.getElementById('customSceneInput').value = ''; // Clear custom input when hidden
+    }
+  }
+
+  // Function to toggle image description input
+  function toggleImageDescriptionInput() {
+    var selectBox = document.getElementById('uploadImageOption');
+    var descriptionInputGroup = document.getElementById('imageDescriptionInputGroup');
+    if (selectBox.value === 'Yes') {
+      descriptionInputGroup.style.display = 'block';
+    } else {
+      descriptionInputGroup.style.display = 'none';
+      document.getElementById('imageDescriptionInput').value = ''; // Clear input when hidden
+    }
+  }
+
+  // Function to toggle expanders (Guide sections)
+  document.addEventListener('DOMContentLoaded', function() {
+    var expanders = document.querySelectorAll('.guide-expander');
+    expanders.forEach(function(expander) {
+      var header = expander.querySelector('.guide-expander-header');
+      header.addEventListener('click', function() {
+        this.classList.toggle('expanded');
+        var content = this.nextElementSibling;
+        if (content.style.display === 'block') {
+          content.style.display = 'none';
+        } else {
+          content.style.display = 'block';
+        }
+      });
+    });
+  });
+
+  // Main Prompt Generation Logic
+  function generatePrompt() {
+    var mainSubject = document.getElementById('mainSubject').value.trim();
+    var sceneSetting = document.getElementById('sceneSettingSelect').value;
+    var customScene = document.getElementById('customSceneInput').value.trim();
+    var era = document.getElementById('eraSelect').value;
+    var cameraAngle = document.getElementById('cameraAngleSelect').value;
+    var style = document.getElementById('styleSelect').value;
+    var lighting = document.getElementById('lightingSelect').value;
+    var objects = document.getElementById('objectsInput').value.trim();
+    var uploadImage = document.getElementById('uploadImageOption').value;
+    var imageDescription = document.getElementById('imageDescriptionInput').value.trim();
+    var exclude = document.getElementById('excludeInput').value.trim();
+    var enhancements = document.getElementById('enhancementsInput').value.trim();
+    var imageRatio = document.getElementById('imageRatioSelect').value;
+
+    var promptParts = [];
+
+    if (mainSubject) {
+      promptParts.push(mainSubject);
+    }
+
+    // Handle scene setting logic
+    if (sceneSetting === 'Other (Fill manually)' && customScene) {
+        promptParts.push(customScene);
+    } else if (sceneSetting && sceneSetting !== 'Other (Fill manually)' && sceneSetting !== 'None') { // Added 'None' check
+        promptParts.push(sceneSetting);
+    }
+    
+    if (era && era !== 'None') {
+      promptParts.push(era);
+    }
+    if (cameraAngle) {
+      promptParts.push(cameraAngle);
+    }
+    if (style) {
+      promptParts.push(style);
+    }
+    if (lighting && lighting !== 'None') {
+      promptParts.push(lighting);
+    }
+    if (objects) {
+      promptParts.push(objects);
+    }
+    if (uploadImage === 'Yes' && imageDescription) {
+      promptParts.push(imageDescription);
+    }
+    if (enhancements) {
+      promptParts.push(enhancements);
+    }
+    if (exclude) {
+      promptParts.push("Exclude: " + exclude);
+    }
+    if (imageRatio && imageRatio !== 'None') {
+      promptParts.push("Image ratio: " + imageRatio);
+    }
+
+    var finalPrompt = promptParts.join(', ');
+    document.getElementById('generatedPrompt').textContent = finalPrompt;
+  }
+  // Function to copy the generated prompt to clipboard
+  function copyPrompt() {
+    var promptText = document.getElementById('generatedPrompt').textContent;
+
+  // Create a temporary textarea element to hold the text
+    var tempInput = document.createElement('textarea');
+    tempInput.value = promptText;
+    document.body.appendChild(tempInput);
+
+  // Select the text in the textarea
+    tempInput.select();
+    tempInput.setSelectionRange(0, 99999); // For mobile devices
+
+  // Copy the text to clipboard
+    document.execCommand('copy');
+
+  // Remove the temporary textarea
+    document.body.removeChild(tempInput);
+
+  // Optional: Provide visual feedback to the user
+    alert('Prompt copied to clipboard!'); // Or use a more subtle notification
+}
+</script>
+
+<script type="text/javascript" src="./Prompts Generator_files/2726972568-widgets.js.download"></script>
+<script type="text/javascript">
+window['__wavt'] = 'AOuZoY48mXEsl7zIUeOBKaf7ruNg3jPQOA:1751279251617';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d602320480263687584','//promptsgenerator2025.blogspot.com/','602320480263687584');
+_WidgetManager._SetDataContext([{'name': 'blog', 'data': {'blogId': '602320480263687584', 'title': 'Prompts Generator', 'url': 'https://promptsgenerator2025.blogspot.com/', 'canonicalUrl': 'https://promptsgenerator2025.blogspot.com/', 'homepageUrl': 'https://promptsgenerator2025.blogspot.com/', 'searchUrl': 'https://promptsgenerator2025.blogspot.com/search', 'canonicalHomepageUrl': 'https://promptsgenerator2025.blogspot.com/', 'blogspotFaviconUrl': 'https://promptsgenerator2025.blogspot.com/favicon.ico', 'bloggerUrl': 'https://www.blogger.com', 'hasCustomDomain': false, 'httpsEnabled': true, 'enabledCommentProfileImages': true, 'gPlusViewType': 'FILTERED_POSTMOD', 'adultContent': false, 'analyticsAccountNumber': '', 'encoding': 'UTF-8', 'locale': 'en', 'localeUnderscoreDelimited': 'en', 'languageDirection': 'ltr', 'isPrivate': false, 'isMobile': false, 'isMobileRequest': false, 'mobileClass': '', 'isPrivateBlog': false, 'isDynamicViewsAvailable': true, 'feedLinks': '\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Prompts Generator - Atom\x22 href\x3d\x22https://promptsgenerator2025.blogspot.com/feeds/posts/default\x22 /\x3e\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/rss+xml\x22 title\x3d\x22Prompts Generator - RSS\x22 href\x3d\x22https://promptsgenerator2025.blogspot.com/feeds/posts/default?alt\x3drss\x22 /\x3e\n\x3clink rel\x3d\x22service.post\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Prompts Generator - Atom\x22 href\x3d\x22https://www.blogger.com/feeds/602320480263687584/posts/default\x22 /\x3e\n', 'meTag': '\x3clink rel\x3d\x22me\x22 href\x3d\x22https://www.blogger.com/profile/00331882139925970867\x22 /\x3e\n', 'adsenseHostId': 'ca-host-pub-1556223355139109', 'adsenseHasAds': true, 'adsenseAutoAds': false, 'boqCommentIframeForm': true, 'loginRedirectParam': '', 'view': '', 'dynamicViewsCommentsSrc': '//www.blogblog.com/dynamicviews/4224c15c4e7c9321/js/comments.js', 'dynamicViewsScriptSrc': '//www.blogblog.com/dynamicviews/db21581542f87c3c', 'plusOneApiSrc': 'https://apis.google.com/js/platform.js', 'disableGComments': true, 'interstitialAccepted': false, 'sharing': {'platforms': [{'name': 'Get link', 'key': 'link', 'shareMessage': 'Get link', 'target': ''}, {'name': 'Facebook', 'key': 'facebook', 'shareMessage': 'Share to Facebook', 'target': 'facebook'}, {'name': 'BlogThis!', 'key': 'blogThis', 'shareMessage': 'BlogThis!', 'target': 'blog'}, {'name': 'X', 'key': 'twitter', 'shareMessage': 'Share to X', 'target': 'twitter'}, {'name': 'Pinterest', 'key': 'pinterest', 'shareMessage': 'Share to Pinterest', 'target': 'pinterest'}, {'name': 'Email', 'key': 'email', 'shareMessage': 'Email', 'target': 'email'}], 'disableGooglePlus': true, 'googlePlusShareButtonWidth': 0, 'googlePlusBootstrap': '\x3cscript type\x3d\x22text/javascript\x22\x3ewindow.___gcfg \x3d {\x27lang\x27: \x27en\x27};\x3c/script\x3e'}, 'hasCustomJumpLinkMessage': false, 'jumpLinkMessage': 'Read more', 'pageType': 'index', 'pageName': '', 'pageTitle': 'Prompts Generator'}}, {'name': 'features', 'data': {}}, {'name': 'messages', 'data': {'edit': 'Edit', 'linkCopiedToClipboard': 'Link copied to clipboard!', 'ok': 'Ok', 'postLink': 'Post Link'}}, {'name': 'template', 'data': {'name': 'custom', 'localizedName': 'Custom', 'isResponsive': false, 'isAlternateRendering': false, 'isCustom': true}}, {'name': 'view', 'data': {'classic': {'name': 'classic', 'url': '?view\x3dclassic'}, 'flipcard': {'name': 'flipcard', 'url': '?view\x3dflipcard'}, 'magazine': {'name': 'magazine', 'url': '?view\x3dmagazine'}, 'mosaic': {'name': 'mosaic', 'url': '?view\x3dmosaic'}, 'sidebar': {'name': 'sidebar', 'url': '?view\x3dsidebar'}, 'snapshot': {'name': 'snapshot', 'url': '?view\x3dsnapshot'}, 'timeslide': {'name': 'timeslide', 'url': '?view\x3dtimeslide'}, 'isMobile': false, 'title': 'Prompts Generator', 'description': '', 'url': 'https://promptsgenerator2025.blogspot.com/', 'type': 'feed', 'isSingleItem': false, 'isMultipleItems': true, 'isError': false, 'isPage': false, 'isPost': false, 'isHomepage': true, 'isArchive': false, 'isLabelSearch': false}}]);
+_WidgetManager._RegisterWidget('_BlogView', new _WidgetInfo('Blog1', 'main-content-section', document.getElementById('Blog1'), {'cmtInteractionsEnabled': false, 'navMessage': 'No posts.', 'lightboxEnabled': true, 'lightboxModuleUrl': 'https://www.blogger.com/static/v1/jsbin/1333171735-lbx.js', 'lightboxCssUrl': 'https://www.blogger.com/static/v1/v-css/123180807-lightbox_bundle.css'}, 'displayModeFull'));
+</script>
+
+</body></html>

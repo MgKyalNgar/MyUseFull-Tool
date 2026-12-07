@@ -192,6 +192,8 @@
             width: 100%;
             display: flex;
             justify-content: center;
+            flex-wrap: wrap; /* ခလုတ် ၂ ခု ဘေးချင်းကပ် — ဖုန်းကျဉ်းရင် အောက်ဆင်းမယ် */
+            gap: 15px;
         }
 
         .my-camera-tool a {
@@ -228,6 +230,10 @@
         .my-camera-tool a::before {
             content: '📸'; /* Folder icon */
             font-size: 1.5rem;
+        }
+
+        .my-camera-tool a.pg-btn::before {
+            content: '🎨'; /* Prompts Generator icon */
         }
 
     </style>
@@ -812,6 +818,16 @@
                 linkAnchor.innerText = "My Camera Tools";
 
                 oldToolsLinkContainer.appendChild(linkAnchor);
+
+                // Prompts Generator button — My Camera Tools ရဲ့ ဘေးမှာ ကပ်ထားမယ်။
+                // ဒီ container + no-filter block ထဲမှာပဲ ရှိလို့ Collection ကတ် မဟုတ်ဘူး၊
+                // Filter ဖွင့်ထားတဲ့ Page မှာလည်း My Camera Tools နဲ့ တူတူ ဖျောက်ထားမယ်။
+                const pgAnchor = document.createElement('a');
+                pgAnchor.href = "Prompts Generator.html";
+                pgAnchor.innerText = "Prompts Generator";
+                pgAnchor.className = "pg-btn";
+
+                oldToolsLinkContainer.appendChild(pgAnchor);
                 mainContainer.appendChild(oldToolsLinkContainer);
             }
         }
