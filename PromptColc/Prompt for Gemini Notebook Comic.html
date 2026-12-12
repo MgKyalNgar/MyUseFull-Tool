@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Gemini Notebook Comic</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #ef4444; /* Red */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #ef4444;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #ef4444;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #fca5a5;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #ef4444;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #fca5a5;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #fca5a5;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #ef4444;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #ef4444;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #ef4444;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #ef4444;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fca5a5;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #ef4444;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #ef4444;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #ef4444;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>💬 Prompt for Gemini Notebook Comic</h1>
+        <p class="subtitle">Gemini Notebook ရဲ့ Comic Feature နဲ့ Comic ပုံတွေ ဖန်တီးနိုင်ဖို့ Prompt (7) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🎨 Gemini Notebook Comic Feature အကြောင်း</h2>
+        <p>Gemini Notebook ရဲ့ Comic Feature ကို အခု Free Plan အသုံးပြုသူတွေအတွက်ပါ ဖြန့်ချိပေးလိုက်ပါပြီ။ ကိုယ်တိုင် ပုံဆွဲတတ်စရာ မလိုပါဘူး — ဇာတ်လမ်းတစ်ပုဒ်၊ သင်ခန်းစာတစ်ခု၊ ဗဟုသုတအကြောင်းအရာတစ်ခု ဒါမှမဟုတ် ကိုယ်ရှင်းပြချင်တဲ့ အကြောင်းအရာတစ်ခုကို ထည့်ပေးရုံနဲ့ Comic Story ပုံစံအဖြစ် ပြောင်းလဲဖန်တီးနိုင်ပါတယ်။ အသုံးပြုပုံကလည်း ရိုးရှင်းပါတယ် — ကိုယ့်အကြောင်းအရာကို Notebook ထဲမှာ Source အဖြစ် ထည့်ထားပြီး သက်ဆိုင်ရာ Prompt ကို အသုံးပြုလိုက်ရုံပါပဲ။</p>
+        <h2>⭐ Bonus – Comic ဖန်တီးတဲ့အခါ သတိထားသင့်တဲ့အချက် (၄) ချက်</h2>
+        <p>1. <strong>Source ကို သေချာထည့်ပါ</strong> — PDF, Notes, ဇာတ်လမ်း ဒါမှမဟုတ် ကိုယ်ရေးထားတဲ့ Content ကို Notebook ထဲ အရင်ထည့်ထားပါ။<br>2. <strong>Character Consistency ကို ဂရုစိုက်ပါ</strong> — Comic တစ်ပုဒ်လုံးမှာ ဇာတ်ကောင်တွေရဲ့ မျက်နှာ၊ ဆံပင်၊ အဝတ်အစားနဲ့ အသွင်အပြင်တွေ မပြောင်းလဲစေဖို့ Prompt ထဲမှာ ထည့်ရေးပါ။<br>3. <strong>စာသားကို စစ်ဆေးပါ</strong> — AI က ဖန်တီးပေးတဲ့ Speech Bubbles တွေမှာ စာလုံးပေါင်းမှားတာ၊ စာသားမပြည့်စုံတာတွေ ရှိနိုင်လို့ ပြန်စစ်ပါ။<br>4. <strong>ကိုယ်ပိုင်အကြောင်းအရာ ဖန်တီးပါ</strong> — တခြားသူတွေရဲ့ Comic ကို တိုက်ရိုက်ကူးယူတာထက် ကိုယ့်စိတ်ကူး၊ ကိုယ့်ဇာတ်လမ်းနဲ့ ကိုယ်ပိုင် Content တွေ ဖန်တီးပါ။</p>
+        <h2>🔥 နောက်ဆုံးအနေနဲ့ မှတ်ထားရမယ့်အချက်</h2>
+        <p>Comic Feature ကို ပုံလှလှလေးတွေ ထုတ်ဖို့သက်သက် မသုံးဘဲ Facebook Content Creation အတွက် အသုံးချကြည့်ပါ။ ဥပမာ AI နည်းပညာတစ်ခုကို စာရှည်ကြီးရေးရှင်းပြမယ့်အစား ဇာတ်ကောင်နှစ်ယောက် ဆွေးနွေးတဲ့ Comic လေးအဖြစ် ဖန်တီးလိုက်ရင် ဖတ်ရတာ ပိုစိတ်ဝင်စားဖို့ကောင်းလာနိုင်ပါတယ်။ ကိုယ်ဖန်တီးထားတဲ့ Comic တွေကို Facebook မှာ Series အနေနဲ့ အပိုင်းဆက်တင်တာမျိုးလည်း စမ်းကြည့်နိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ Educational Comic – ပညာပေး Comic ဖန်တီးရန်",
+        "desc": "ဒီ Prompt က နည်းပညာ၊ သိပ္ပံ၊ AI၊ ကျန်းမာရေးအသိပညာနဲ့ အထွေထွေဗဟုသုတတွေကို စာဖတ်ရတာပျင်းစရာမကောင်းဘဲ Comic ဇာတ်လမ်းလေးအဖြစ် ရှင်းပြချင်သူတွေအတွက်ပါ။",
+        "en": "Create an engaging educational comic book based on the following topic:\n\n[topic]\n\nInstructions:\n- Turn the topic into an easy-to-understand visual story.\n- Start with an interesting question or surprising situation.\n- Use 6–10 comic panels with a logical sequence.\n- Introduce characters who explain the topic through natural conversations.\n- Make difficult concepts simple using visual examples and comparisons.\n- Include accurate facts and practical examples.\n- Add short, meaningful speech bubbles and narration.\n- Make every panel visually interesting and connected to the next.\n- Use consistent character designs throughout.\n- Use colorful, professional, high-quality comic book illustrations.\n- Make the content educational, entertaining, and suitable for social media audiences.\n- End with a memorable lesson or takeaway.\n\nImportant: Keep all educational information accurate and do not invent facts.",
+        "mm": "အောက်ပါ အကြောင်းအရာကို အခြေခံပြီး စိတ်ဝင်စားဖွယ် ပညာပေး Comic စာအုပ်တစ်အုပ် ဖန်တီးပေးပါ။\n\n[topic]\n\nညွှန်ကြားချက်များ-\n- အကြောင်းအရာကို နားလည်ရလွယ်တဲ့ ပုံပြဇာတ်လမ်းအဖြစ် ပြောင်းပေးပါ။\n- စိတ်ဝင်စားစရာ မေးခွန်းတစ်ခု ဒါမှမဟုတ် အံ့အားသင့်စရာ အခြေအနေတစ်ခုနဲ့ စတင်ပါ။\n- အစီအစဉ်ကျတဲ့ Comic Panel 6–10 ခု အသုံးပြုပါ။\n- အကြောင်းအရာကို သဘာဝကျတဲ့ စကားပြောဆိုမှုတွေနဲ့ ရှင်းပြပေးမယ့် ဇာတ်ကောင်တွေ ထည့်ပေးပါ။\n- ခက်ခဲတဲ့ အယူအဆတွေကို ပုံဥပမာတွေ၊ နှိုင်းယှဉ်ချက်တွေနဲ့ ရိုးရှင်းအောင် လုပ်ပေးပါ။\n- တိကျမှန်ကန်တဲ့ အချက်အလက်တွေနဲ့ လက်တွေ့ကျတဲ့ ဥပမာတွေ ထည့်ပေးပါ။\n- တိုတိုရှင်းရှင်းနဲ့ အဓိပ္ပာယ်ရှိတဲ့ Speech Bubble တွေနဲ့ ဇာတ်ကြောင်းပြောပြချက်တွေ ထည့်ပေးပါ။\n- Panel တစ်ခုချင်းစီကို ကြည့်ရစိတ်ဝင်စားစရာဖြစ်အောင်၊ နောက် Panel နဲ့ ဆက်စပ်နေအောင် လုပ်ပေးပါ။\n- Comic တစ်လျှောက်လုံး ဇာတ်ကောင်ပုံစံတွေ မပြောင်းလဲအောင် ထိန်းထားပါ။\n- အရောင်စုံပြီး ပရော်ဖက်ရှင်နယ်ကျတဲ့ အရည်အသွေးမြင့် Comic ပုံဖော်ချက်တွေ အသုံးပြုပါ။\n- အကြောင်းအရာကို ပညာပေး၊ ဖျော်ဖြေမှုပေး၊ Social Media ပရိသတ်နဲ့ သင့်တော်အောင် လုပ်ပေးပါ။\n- မှတ်မိစရာ သင်ခန်းစာ ဒါမှမဟုတ် အနှစ်ချုပ်နဲ့ အဆုံးသတ်ပါ။\n\nအရေးကြီးသည်- ပညာပေးအချက်အလက်အားလုံး တိကျမှန်ကန်အောင် ထိန်းထားပြီး အချက်အလက်အတုတွေ မဖန်တီးပါနဲ့။",
+        "inputs": [
+            {
+                "id": "topic",
+                "label": "အကြောင်းအရာ (Topic)",
+                "type": "textarea",
+                "hint": "e.g. AI ဆိုတာ ဘာလဲ / ရေစက်လည်ပတ်ပုံ"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "၂။ Horror & Mystery Comic – သရဲ၊ ထိတ်လန့်ဖွယ် Comic",
+        "desc": "Facebook မှာ လူစိတ်ဝင်စားမှုရစေမယ့် Horror Story တွေ ဖန်တီးချင်သူတွေအတွက်ပါ။ ဇာတ်လမ်းအစမှာ စိတ်ဝင်စားစရာကောင်းတဲ့ Mystery တစ်ခုနဲ့ စပြီး နောက်ဆုံးမှာ မထင်မှတ်ထားတဲ့ Twist ပါအောင် ဖန်တီးခိုင်းနိုင်ပါတယ်။",
+        "en": "Create a suspenseful horror and mystery comic book using this story idea:\n\n[horror story idea]\n\nInstructions:\n- Develop the idea into a complete horror comic story.\n- Use 8–12 cinematic comic panels.\n- Start with a mysterious and attention-grabbing opening.\n- Build suspense gradually through visual storytelling.\n- Include believable characters with consistent faces, clothing, and appearances.\n- Use dark cinematic lighting, atmospheric environments, dramatic shadows, and unsettling details.\n- Add natural dialogue and short narration.\n- Create unexpected clues and a shocking final twist.\n- Make each panel flow naturally into the next.\n- Keep the horror atmosphere consistent throughout.\n- Make it suspenseful rather than relying only on graphic violence.\n- End with a powerful cliffhanger or unexpected revelation.\n\nVisual style: Premium dark graphic novel, cinematic horror illustration, detailed environments, professional comic composition.",
+        "mm": "ဒီဇာတ်လမ်းအကြံကို အသုံးပြုပြီး ရင်ခုန်စရာ Horror နဲ့ Mystery Comic စာအုပ်တစ်အုပ် ဖန်တီးပေးပါ။\n\n[horror story idea]\n\nညွှန်ကြားချက်များ-\n- အကြံကို ပြည့်စုံတဲ့ Horror Comic ဇာတ်လမ်းတစ်ခုအဖြစ် ချဲ့ထွင်ပေးပါ။\n- ရုပ်ရှင်ဆန်တဲ့ Comic Panel 8–12 ခု အသုံးပြုပါ။\n- လျှို့ဝှက်ဆန်းကြယ်ပြီး အာရုံစိုက်စရာ အဖွင့်နဲ့ စတင်ပါ။\n- ပုံပြဇာတ်ကြောင်းနဲ့ ရင်ခုန်စရာကို တစ်ဆင့်ချင်း တည်ဆောက်သွားပါ။\n- မျက်နှာ၊ အဝတ်အစားနဲ့ အသွင်အပြင် မပြောင်းလဲတဲ့ ယုံကြည်ရတဲ့ ဇာတ်ကောင်တွေ ထည့်ပေးပါ။\n- မှောင်မိုက်တဲ့ ရုပ်ရှင်ဆန် အလင်းအမှောင်၊ ပတ်ဝန်းကျင်အငွေ့အသက်၊ ပြင်းထန်တဲ့ အရိပ်တွေနဲ့ စိတ်မသက်သာစရာ အသေးစိတ်တွေ အသုံးပြုပါ။\n- သဘာဝကျတဲ့ စကားပြောဆိုမှုတွေနဲ့ တိုတောင်းတဲ့ ဇာတ်ကြောင်းပြောပြချက်တွေ ထည့်ပေးပါ။\n- မထင်မှတ်ထားတဲ့ သဲလွန်စတွေနဲ့ ထိတ်လန့်စရာ နောက်ဆုံးလှည့်ကွက် (Twist) ဖန်တီးပေးပါ။\n- Panel တစ်ခုချင်းစီ နောက် Panel ဆီ သဘာဝကျကျ စီးဆင်းသွားအောင် လုပ်ပေးပါ။\n- Horror အငွေ့အသက်ကို တစ်လျှောက်လုံး တသမတ်တည်း ထိန်းထားပါ။\n- သွေးထွက်သံယို အကြမ်းဖက်မှုကိုပဲ အားကိုးတာထက် ရင်ခုန်စရာဖြစ်အောင် လုပ်ပေးပါ။\n- အားကောင်းတဲ့ Cliffhanger ဒါမှမဟုတ် မထင်မှတ်ထားတဲ့ ဖော်ထုတ်ချက်နဲ့ အဆုံးသတ်ပါ။\n\nပုံစံ- အရည်အသွေးမြင့် မှောင်မိုက်တဲ့ Graphic Novel၊ ရုပ်ရှင်ဆန် Horror ပုံဖော်ချက်၊ အသေးစိတ်ကျတဲ့ ပတ်ဝန်းကျင်များ၊ ပရော်ဖက်ရှင်နယ်ကျ Comic ဖွဲ့စည်းမှု။",
+        "inputs": [
+            {
+                "id": "horror story idea",
+                "label": "သရဲဇာတ်လမ်းအကြံ (Horror Story Idea)",
+                "type": "textarea",
+                "hint": "e.g. ရွာဟောင်းက အိမ်ပျက်ကြီးထဲက အသံတွေ"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "၃။ Funny & Comedy Comic – ရယ်စရာ Comic",
+        "desc": "နေ့စဉ်ဘဝမှာ ကြုံတွေ့ရတဲ့ အဖြစ်အပျက်တွေ၊ သူငယ်ချင်းတွေအကြား ဟာသတွေ၊ ရုံးလုပ်ငန်းခွင်အကြောင်းတွေကို ရယ်စရာ Comic အဖြစ် ဖန်တီးနိုင်ပါတယ်။",
+        "en": "Create a funny and highly entertaining comic strip based on this idea:\n\n[funny idea]\n\nInstructions:\n- Turn the idea into a humorous short comic story.\n- Use 6–8 comic panels.\n- Create memorable characters with exaggerated facial expressions.\n- Include relatable everyday situations.\n- Write natural, funny conversations.\n- Use clever jokes, misunderstandings, unexpected reactions, and comedic timing.\n- Make the humor easy to understand.\n- Keep character appearances consistent in every panel.\n- Use colorful cartoon illustrations and expressive body language.\n- Make the final panel deliver a strong and unexpected punchline.\n- Ensure the comic is suitable for Facebook sharing.\n\nThe comic should make readers smile, laugh, and want to share it with friends.",
+        "mm": "ဒီအကြံကို အခြေခံပြီး ရယ်စရာကောင်းပြီး အရမ်းဖျော်ဖြေမှုပေးတဲ့ Comic Strip တစ်ခု ဖန်တီးပေးပါ။\n\n[funny idea]\n\nညွှန်ကြားချက်များ-\n- အကြံကို ရယ်စရာ Comic ဇာတ်လမ်းတိုလေးအဖြစ် ပြောင်းပေးပါ။\n- Comic Panel 6–8 ခု အသုံးပြုပါ။\n- မျက်နှာအမူအရာ အလွန်အကျွံပြထားတဲ့ မှတ်မိစရာ ဇာတ်ကောင်တွေ ဖန်တီးပေးပါ။\n- လူတိုင်းကြုံဖူးတဲ့ နေ့စဉ်အဖြစ်အပျက်တွေ ထည့်ပေးပါ။\n- သဘာဝကျ၊ ရယ်စရာကောင်းတဲ့ စကားပြောဆိုမှုတွေ ရေးပေးပါ။\n- လိမ္မာတဲ့ ဟာသတွေ၊ နားလည်မှုလွဲတာတွေ၊ မထင်မှတ်ထားတဲ့ တုံ့ပြန်မှုတွေနဲ့ ဟာသအချိန်ကိုက် (Comedic Timing) ထည့်ပေးပါ။\n- ဟာသကို နားလည်ရလွယ်အောင် လုပ်ပေးပါ။\n- Panel တိုင်းမှာ ဇာတ်ကောင်အသွင်အပြင်တွေ မပြောင်းလဲအောင် ထိန်းထားပါ။\n- အရောင်စုံ ကာတွန်းပုံဖော်ချက်တွေနဲ့ ဖော်ပြချက်အားကောင်းတဲ့ ကိုယ်ခန္ဓာအမူအရာတွေ အသုံးပြုပါ။\n- နောက်ဆုံး Panel မှာ အားကောင်းပြီး မထင်မှတ်ထားတဲ့ Punchline ပေးပါ။\n- Comic က Facebook မှာ မျှဝေဖို့ သင့်တော်အောင် သေချာလုပ်ပေးပါ။\n\nComic က စာဖတ်သူတွေ ပြုံးရယ်မိပြီး သူငယ်ချင်းတွေနဲ့ မျှဝေချင်စိတ် ဖြစ်လာအောင် လုပ်ပေးပါ။",
+        "inputs": [
+            {
+                "id": "funny idea",
+                "label": "ရယ်စရာအကြံ (Funny Idea)",
+                "type": "textarea",
+                "hint": "e.g. ရုံးမှာ အစည်းအဝေး နောက်ကျတဲ့ အဖြစ်အပျက်"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "၄။ Life Lessons & Motivational Comic – ဘဝသင်ခန်းစာ Comic",
+        "desc": "ဘဝအတွေ့အကြုံ၊ အောင်မြင်မှု၊ ကျရှုံးမှု၊ မိသားစုမေတ္တာနဲ့ လူမှုဆက်ဆံရေးအကြောင်းတွေကို ဇာတ်လမ်းလေးနဲ့ သင်ခန်းစာပေးချင်ရင် ဒီ Prompt ကိုသုံးပါ။",
+        "en": "Create an emotional and inspiring life lesson comic based on this topic:\n\n[life lesson or message]\n\nInstructions:\n- Transform the topic into a meaningful short story.\n- Use 8–10 comic panels.\n- Create relatable characters with realistic emotions.\n- Begin with a challenging life situation.\n- Show the character experiencing struggles, making decisions, and learning from mistakes.\n- Develop the story through meaningful conversations.\n- Include emotional moments and powerful visual scenes.\n- Maintain consistent character appearance throughout.\n- Use cinematic lighting and expressive comic illustrations.\n- Avoid generic motivational quotes.\n- Make the message feel natural and realistic.\n- End with a meaningful life lesson that readers can remember.\n\nThe final comic should emotionally connect with readers and encourage them to reflect on their own lives.",
+        "mm": "ဒီအကြောင်းအရာကို အခြေခံပြီး စိတ်ခံစားမှုပေးပြီး အားတက်စေတဲ့ ဘဝသင်ခန်းစာ Comic တစ်ခု ဖန်တီးပေးပါ။\n\n[life lesson or message]\n\nညွှန်ကြားချက်များ-\n- အကြောင်းအရာကို အဓိပ္ပာယ်ရှိတဲ့ ဇာတ်လမ်းတိုလေးအဖြစ် ပြောင်းပေးပါ။\n- Comic Panel 8–10 ခု အသုံးပြုပါ။\n- တကယ့်ခံစားချက်တွေရှိတဲ့ လူတွေနဲ့ ဆက်စပ်နိုင်တဲ့ ဇာတ်ကောင်တွေ ဖန်တီးပေးပါ။\n- ခက်ခဲတဲ့ ဘဝအခြေအနေတစ်ခုနဲ့ စတင်ပါ။\n- ဇာတ်ကောင် ရုန်းကန်ရတာ၊ ဆုံးဖြတ်ချက်ချရတာ၊ အမှားတွေကနေ သင်ယူရတာတွေကို ပြပေးပါ။\n- အဓိပ္ပာယ်ရှိတဲ့ စကားပြောဆိုမှုတွေနဲ့ ဇာတ်လမ်းကို တည်ဆောက်သွားပါ။\n- စိတ်ခံစားမှုဆိုင်ရာ အခိုက်အတန့်တွေနဲ့ အားကောင်းတဲ့ ပုံပြမြင်ကွင်းတွေ ထည့်ပေးပါ။\n- Comic တစ်လျှောက်လုံး ဇာတ်ကောင်အသွင်အပြင် မပြောင်းလဲအောင် ထိန်းထားပါ။\n- ရုပ်ရှင်ဆန် အလင်းအမှောင်နဲ့ ဖော်ပြချက်အားကောင်းတဲ့ Comic ပုံဖော်ချက်တွေ အသုံးပြုပါ။\n- ယေဘုယျ အားတက်စေတဲ့ ကိုးကားချက်တွေကို ရှောင်ပါ။\n- သတင်းစကားကို သဘာဝကျ၊ တကယ့်အဖြစ်နဲ့ တူအောင် လုပ်ပေးပါ။\n- စာဖတ်သူတွေ မှတ်မိနေမယ့် အဓိပ္ပာယ်ရှိတဲ့ ဘဝသင်ခန်းစာနဲ့ အဆုံးသတ်ပါ။\n\nနောက်ဆုံး Comic က စာဖတ်သူတွေရဲ့ စိတ်ခံစားမှုနဲ့ ဆက်သွယ်ပြီး ကိုယ့်ဘဝအကြောင်း ပြန်တွေးမိစေသင့်ပါတယ်။",
+        "inputs": [
+            {
+                "id": "life lesson or message",
+                "label": "ဘဝသင်ခန်းစာ (Life Lesson)",
+                "type": "textarea",
+                "hint": "e.g. အရှုံးကနေ ပြန်ထရပ်နိုင်ခြင်း"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "၅။ Business & Money Education Comic – စီးပွားရေးနဲ့ ငွေကြေးပညာ Comic",
+        "desc": "Business, Marketing, Online Business, Personal Finance နဲ့ Entrepreneurship အကြောင်းတွေကို လူတွေ လွယ်လွယ်ကူကူ နားလည်အောင် ရှင်းပြနိုင်ပါတယ်။ ကိုယ်သင်ပေးချင်တဲ့ စီးပွားရေးအကြောင်းအရာကို ဇာတ်ကောင်နှစ်ယောက် ဆွေးနွေးတဲ့ပုံစံနဲ့ ဖန်တီးခိုင်းလို့လည်း ရပါတယ်။",
+        "en": "Create a professional business education comic based on this topic:\n\n[business or money topic]\n\nInstructions:\n- Explain the topic through a realistic business scenario.\n- Use 8–12 comic panels.\n- Introduce two or three consistent characters, such as a beginner entrepreneur and an experienced business mentor.\n- Show a common business problem.\n- Let the characters discuss possible solutions.\n- Explain important business concepts in simple language.\n- Include practical examples and realistic situations.\n- Add short, engaging dialogue and visual explanations.\n- Maintain consistent character designs.\n- Use modern professional comic illustrations.\n- Avoid unrealistic income promises or misleading financial claims.\n- Finish with 3 practical lessons readers can apply.\n\nMake the comic educational, practical, beginner-friendly, and visually attractive.",
+        "mm": "ဒီအကြောင်းအရာကို အခြေခံပြီး ပရော်ဖက်ရှင်နယ်ကျ စီးပွားရေးပညာပေး Comic တစ်ခု ဖန်တီးပေးပါ။\n\n[business or money topic]\n\nညွှန်ကြားချက်များ-\n- အကြောင်းအရာကို တကယ့်စီးပွားရေးအခြေအနေတစ်ခုနဲ့ ရှင်းပြပေးပါ။\n- Comic Panel 8–12 ခု အသုံးပြုပါ။\n- စတင်သူ စီးပွားရေးလုပ်ငန်းရှင်တစ်ယောက်နဲ့ အတွေ့အကြုံရှိ စီးပွားရေးလမ်းညွှန်ဆရာတစ်ယောက်လို မပြောင်းလဲတဲ့ ဇာတ်ကောင် နှစ်ယောက် ဒါမှမဟုတ် သုံးယောက် ထည့်ပေးပါ။\n- အဖြစ်များတဲ့ စီးပွားရေးပြဿနာတစ်ခု ပြပေးပါ။\n- ဇာတ်ကောင်တွေကို ဖြစ်နိုင်တဲ့ ဖြေရှင်းနည်းတွေ ဆွေးနွေးခိုင်းပါ။\n- အရေးကြီးတဲ့ စီးပွားရေးအယူအဆတွေကို ရိုးရှင်းတဲ့ဘာသာစကားနဲ့ ရှင်းပြပေးပါ။\n- လက်တွေ့ကျတဲ့ ဥပမာတွေနဲ့ တကယ့်အခြေအနေတွေ ထည့်ပေးပါ။\n- တိုတောင်းပြီး စိတ်ဝင်စားစရာ စကားပြောဆိုမှုတွေနဲ့ ပုံပြရှင်းလင်းချက်တွေ ထည့်ပေးပါ။\n- ဇာတ်ကောင်ပုံစံတွေ မပြောင်းလဲအောင် ထိန်းထားပါ။\n- ခေတ်မီပြီး ပရော်ဖက်ရှင်နယ်ကျ Comic ပုံဖော်ချက်တွေ အသုံးပြုပါ။\n- တကယ်မဖြစ်နိုင်တဲ့ ဝင်ငွေကတိတွေ၊ လမ်းလွဲစေတဲ့ ငွေကြေးအဆိုတွေကို ရှောင်ပါ။\n- စာဖတ်သူတွေ လက်တွေ့အသုံးချနိုင်မယ့် သင်ခန်းစာ ၃ ခုနဲ့ အဆုံးသတ်ပါ။\n\nComic ကို ပညာပေး၊ လက်တွေ့ကျ၊ စတင်သူတွေနဲ့ သင့်တော်၊ ကြည့်ရဆွဲဆောင်မှုရှိအောင် လုပ်ပေးပါ။",
+        "inputs": [
+            {
+                "id": "business or money topic",
+                "label": "စီးပွားရေး/ငွေကြေးအကြောင်း (Business Topic)",
+                "type": "textarea",
+                "hint": "e.g. Online Shop စတင်နည်း"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "၆။ Historical & Biography Comic – သမိုင်းနဲ့ လူပုဂ္ဂိုလ်အကြောင်း Comic",
+        "desc": "သမိုင်းဝင်ဖြစ်ရပ်တွေ၊ ထင်ရှားတဲ့ပုဂ္ဂိုလ်တွေရဲ့ ဘဝဇာတ်ကြောင်းတွေ၊ တီထွင်မှုတွေရဲ့ နောက်ခံအကြောင်းတွေကို Comic ပုံစံနဲ့ ပြန်လည်တင်ဆက်နိုင်ပါတယ်။",
+        "en": "Create an engaging historical or biography comic based on this subject:\n\n[historical event or person]\n\nInstructions:\n- Transform the subject into an informative visual story.\n- Use 8–12 comic panels.\n- Present events in chronological order.\n- Introduce historically relevant characters and locations.\n- Show important moments through cinematic comic scenes.\n- Include short dialogue and informative narration.\n- Use historically appropriate clothing, architecture, and environments.\n- Maintain consistent character appearances.\n- Highlight important achievements, challenges, and turning points.\n- Make the storytelling easy for beginners to understand.\n- Distinguish documented historical facts from dramatized dialogue.\n- Do not invent historical events or misleading information.\n- End with the historical significance and key takeaway.\n\nVisual style: Detailed historical graphic novel with cinematic composition and professional illustrations.",
+        "mm": "ဒီအကြောင်းအရာကို အခြေခံပြီး စိတ်ဝင်စားစရာ သမိုင်း ဒါမှမဟုတ် လူပုဂ္ဂိုလ်အကြောင်း Comic တစ်ခု ဖန်တီးပေးပါ။\n\n[historical event or person]\n\nညွှန်ကြားချက်များ-\n- အကြောင်းအရာကို အချက်အလက်ပေးတဲ့ ပုံပြဇာတ်လမ်းအဖြစ် ပြောင်းပေးပါ။\n- Comic Panel 8–12 ခု အသုံးပြုပါ။\n- ဖြစ်ရပ်တွေကို အချိန်အစီအစဉ်အတိုင်း တင်ပြပေးပါ။\n- သမိုင်းနဲ့ ဆက်စပ်တဲ့ ဇာတ်ကောင်တွေနဲ့ နေရာတွေ ထည့်ပေးပါ။\n- အရေးကြီးတဲ့ အခိုက်အတန့်တွေကို ရုပ်ရှင်ဆန် Comic မြင်ကွင်းတွေနဲ့ ပြပေးပါ။\n- တိုတောင်းတဲ့ စကားပြောဆိုမှုတွေနဲ့ အချက်အလက်ပေးတဲ့ ဇာတ်ကြောင်းပြောပြချက်တွေ ထည့်ပေးပါ။\n- သမိုင်းခေတ်နဲ့ ကိုက်ညီတဲ့ အဝတ်အစား၊ ဗိသုကာလက်ရာနဲ့ ပတ်ဝန်းကျင်တွေ အသုံးပြုပါ။\n- ဇာတ်ကောင်အသွင်အပြင်တွေ မပြောင်းလဲအောင် ထိန်းထားပါ။\n- အရေးကြီးတဲ့ အောင်မြင်မှုတွေ၊ စိန်ခေါ်မှုတွေနဲ့ အလှည့်အပြောင်းတွေကို ထင်ရှားအောင် ပြပေးပါ။\n- ဇာတ်ကြောင်းပြောပြပုံကို စတင်သူတွေ နားလည်ရလွယ်အောင် လုပ်ပေးပါ။\n- မှတ်တမ်းတင်ထားတဲ့ သမိုင်းအချက်အလက်တွေနဲ့ ဖန်တီးထားတဲ့ စကားပြောဆိုမှုတွေကို ခွဲခြားပြပေးပါ။\n- သမိုင်းဖြစ်ရပ်အတုတွေ၊ လမ်းလွဲစေတဲ့ အချက်အလက်တွေ မဖန်တီးပါနဲ့။\n- သမိုင်းဆိုင်ရာ အရေးပါမှုနဲ့ အဓိကအနှစ်ချုပ်နဲ့ အဆုံးသတ်ပါ။\n\nပုံစံ- အသေးစိတ်ကျတဲ့ သမိုင်းဆိုင်ရာ Graphic Novel၊ ရုပ်ရှင်ဆန် ဖွဲ့စည်းမှု၊ ပရော်ဖက်ရှင်နယ်ကျ ပုံဖော်ချက်များ။",
+        "inputs": [
+            {
+                "id": "historical event or person",
+                "label": "သမိုင်းဖြစ်ရပ်/ပုဂ္ဂိုလ် (Event or Person)",
+                "type": "textarea",
+                "hint": "e.g. ပုဂံခေတ် / Thomas Edison"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "၇။ Children's Story Comic – ကလေးပုံပြင် Comic",
+        "desc": "ကလေးတွေအတွက် ပုံပြင်လေးတွေ၊ တိရစ္ဆာန်ဇာတ်လမ်းတွေ၊ စွန့်စားခန်းနဲ့ ကိုယ်ကျင့်တရားသင်ခန်းစာတွေကို ဖန်တီးချင်ရင် ဒီ Prompt ကို အသုံးပြုနိုင်ပါတယ်။",
+        "en": "Create a beautiful children's story comic based on this story idea:\n\n[story idea]\n\nInstructions:\n- Turn the idea into a complete children's comic story.\n- Use 8–10 colorful comic panels.\n- Create cute, friendly, memorable characters.\n- Use simple language suitable for children aged 5–10.\n- Include fun adventures, interesting situations, and positive interactions.\n- Give every character a consistent appearance throughout the comic.\n- Use bright colors, adorable expressions, and beautiful storybook environments.\n- Include short dialogue and easy-to-read speech bubbles.\n- Make the story entertaining and easy to follow.\n- Include a positive moral lesson such as kindness, honesty, friendship, courage, or sharing.\n- Keep the content age-appropriate and family-friendly.\n- End with a happy and meaningful conclusion.\n\nVisual style: High-quality colorful children's picture book mixed with professional comic storytelling.",
+        "mm": "ဒီဇာတ်လမ်းအကြံကို အခြေခံပြီး လှပတဲ့ ကလေးပုံပြင် Comic တစ်ခု ဖန်တီးပေးပါ။\n\n[story idea]\n\nညွှန်ကြားချက်များ-\n- အကြံကို ပြည့်စုံတဲ့ ကလေး Comic ဇာတ်လမ်းတစ်ခုအဖြစ် ပြောင်းပေးပါ။\n- အရောင်စုံ Comic Panel 8–10 ခု အသုံးပြုပါ။\n- ချစ်စရာ၊ ဖော်ရွေပြီး မှတ်မိစရာ ဇာတ်ကောင်တွေ ဖန်တီးပေးပါ။\n- အသက် ၅–၁၀ နှစ် ကလေးတွေနဲ့ သင့်တော်တဲ့ ရိုးရှင်းတဲ့ဘာသာစကား အသုံးပြုပါ။\n- ပျော်စရာ စွန့်စားခန်းတွေ၊ စိတ်ဝင်စားစရာ အခြေအနေတွေနဲ့ အပြုသဘောဆောင်တဲ့ ဆက်ဆံမှုတွေ ထည့်ပေးပါ။\n- ဇာတ်ကောင်တိုင်းကို Comic တစ်လျှောက်လုံး အသွင်အပြင် မပြောင်းလဲအောင် လုပ်ပေးပါ။\n- တောက်ပတဲ့ အရောင်တွေ၊ ချစ်စရာ မျက်နှာအမူအရာတွေနဲ့ လှပတဲ့ ပုံပြင်စာအုပ်ဆန် ပတ်ဝန်းကျင်တွေ အသုံးပြုပါ။\n- တိုတောင်းတဲ့ စကားပြောဆိုမှုတွေနဲ့ ဖတ်ရလွယ်တဲ့ Speech Bubble တွေ ထည့်ပေးပါ။\n- ဇာတ်လမ်းကို ဖျော်ဖြေမှုပေး၊ လိုက်နားလည်ရလွယ်အောင် လုပ်ပေးပါ။\n- ကြင်နာမှု၊ ရိုးသားမှု၊ သူငယ်ချင်းဆက်ဆံရေး၊ သတ္တိ ဒါမှမဟုတ် မျှဝေမှုလို အပြုသဘောဆောင်တဲ့ ကိုယ်ကျင့်တရားသင်ခန်းစာ ထည့်ပေးပါ။\n- အကြောင်းအရာကို အသက်အရွယ်နဲ့ သင့်တော်၊ မိသားစုနဲ့ သင့်တော်အောင် ထိန်းထားပါ။\n- ပျော်ရွှင်ပြီး အဓိပ္ပာယ်ရှိတဲ့ အဆုံးသတ်နဲ့ ပြီးဆုံးပါ။\n\nပုံစံ- အရည်အသွေးမြင့် အရောင်စုံ ကလေးပုံပြင်စာအုပ်နဲ့ ပရော်ဖက်ရှင်နယ်ကျ Comic ဇာတ်ကြောင်းပြောပြပုံ ပေါင်းစပ်ထားတဲ့ ပုံစံ။",
+        "inputs": [
+            {
+                "id": "story idea",
+                "label": "ကလေးပုံပြင်အကြံ (Story Idea)",
+                "type": "textarea",
+                "hint": "e.g. သူငယ်ချင်းဖြစ်သွားတဲ့ ယုန်နဲ့ လိပ်"
+            }
+        ]
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
