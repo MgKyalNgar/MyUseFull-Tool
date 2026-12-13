@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>NanoBanana 3 Photo Editing</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #eab308; /* Banana Yellow */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #eab308;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #eab308;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #fef08a;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(234, 179, 8, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #eab308;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #fef08a;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #fef08a;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #eab308;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #eab308;
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #eab308;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #eab308;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fef08a;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #eab308;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #eab308;
+            box-shadow: 0 0 10px rgba(234, 179, 8, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #eab308;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #eab308;
+            border: 1px solid #eab308;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #eab308;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>🍌 Prompt for NanoBanana 3 Photo Editing</h1>
+        <p class="subtitle">NanoBanana 3 နဲ့ ဓာတ်ပုံတွေကို စိတ်ကြိုက်ပြင်ဆင်နိုင်ဖို့ Prompt (8) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🍌 NanoBanana 3 ရဲ့ စွမ်းဆောင်ရည်</h2>
+        <p>ကိုယ့်ရဲ့ဓာတ်ပုံတစ်ပုံကို Google Gemini ထဲ Upload လုပ်ပြီး ဒီ Prompt (၈) ခုကို စမ်းသပ်ကြည့်လိုက်ပါ။ သာမန်ဓာတ်ပုံတစ်ပုံကို စိတ်ကြိုက်ပြင်ဆင်နိုင်သလို၊ ပုံထဲက Object တွေကို သီးသန့်ပြောင်းလဲတာ၊ Text တွေသီးသန့်ပြင်တာ၊ Background ဖယ်ရှားတာ၊ Brand Design ပြုလုပ်တာနဲ့ ပုံရဲ့ Quality ကို မြှင့်တင်တာတွေအထိ လုပ်ဆောင်နိုင်ပါတယ်။</p>
+        <h2>🔥 အသုံးပြုနည်း (How to Use)</h2>
+        <ul>
+            <li>Google Gemini ကို ဖွင့်ပါ။</li>
+            <li>ပြင်ဆင်ချင်တဲ့ မူရင်းဓာတ်ပုံကို Upload လုပ်ပါ။</li>
+            <li>Prompt (၈) ခုထဲက ကြိုက်နှစ်သက်ရာတစ်ခုကို Copy လုပ်ပါ။</li>
+            <li>[object]၊ [new object]၊ [primary hex code] စတဲ့ နေရာလွတ်တွေကို ကိုယ်လိုချင်တဲ့အကြောင်းအရာနဲ့ အစားထိုးပါ။</li>
+            <li>Prompt ကို Paste လုပ်ပြီး Generate လုပ်ကြည့်ပါ။</li>
+        </ul>
+        <h2>💡 မှတ်ချက်</h2>
+        <p>Prompt တွေက AI ကို လမ်းညွှန်ပေးတဲ့ ညွှန်ကြားချက်တွေဖြစ်ပြီး ရလဒ်အရည်အသွေး၊ Transparent PNG၊ Editable Layers နဲ့ 8K Output ရရှိမှုတွေဟာ အသုံးပြုတဲ့ Gemini Version နဲ့ လက်ရှိရရှိနိုင်တဲ့ Feature တွေပေါ် မူတည်နိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ PRECISE OBJECT-LEVEL EDITING — ဓာတ်ပုံထဲက ကိုယ်ပြောင်းချင်တဲ့အရာတစ်ခုတည်းကိုသာ ပြင်ဆင်ခြင်း",
+        "desc": "ဓာတ်ပုံတစ်ပုံလုံးကို ပြန်ဖန်တီးစရာမလိုဘဲ ကိုယ်ပြောင်းချင်တဲ့ Object တစ်ခုတည်းကိုသာ ရွေးချယ်ပြီး ပြင်ဆင်နိုင်ပါတယ်။",
+        "en": "Edit only [object] in this photo. Replace it with [new object], matching the original perspective, scale, lighting, reflections, and shadows. Keep every other element completely unchanged, including the background and subject.",
+        "mm": "ဒီဓာတ်ပုံထဲမှာ [object] ကိုသာ ပြင်ဆင်ပေးပါ။ ၎င်းကို [new object] ဖြင့် အစားထိုးပေးပြီး မူရင်းဓာတ်ပုံထဲက မြင်ကွင်းရှုထောင့် (Perspective)၊ အရွယ်အစား (Scale)၊ အလင်းအမှောင် (Lighting)၊ အလင်းပြန်မှု (Reflections) နဲ့ အရိပ် (Shadows) တွေကိုက်ညီအောင် ဖန်တီးပေးပါ။ Background နဲ့ Subject အပါအဝင် ကျန်ရှိနေတဲ့ အရာအားလုံးကို လုံးဝမပြောင်းလဲဘဲ မူရင်းအတိုင်း ထိန်းသိမ်းပေးပါ။",
+        "inputs": [
+            {
+                "id": "object",
+                "label": "ပြောင်းချင်တဲ့ Object",
+                "type": "text",
+                "hint": "ဥပမာ - the red car"
+            },
+            {
+                "id": "new object",
+                "label": "အစားထိုးမယ့် Object အသစ်",
+                "type": "text",
+                "hint": "ဥပမာ - a blue motorcycle"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "၂။ TURN FLAT IMAGES INTO EDITABLE LAYERS — ပုံတစ်ပုံတည်းကို သီးခြားပြင်ဆင်နိုင်တဲ့ Layers များအဖြစ် ခွဲထုတ်ခြင်း",
+        "desc": "ပေါင်းစပ်ထားတဲ့ Image တစ်ပုံကို Background၊ Foreground၊ Object နဲ့ Text စသည်ဖြင့် သီးခြား Layer တွေအဖြစ် ခွဲထုတ်ပြီး တစ်ခုချင်းစီ ပြင်ဆင်နိုင်ဖို့ အသုံးပြုနိုင်ပါတယ်။",
+        "en": "Decompose this image into separate editable layers: background, foreground, individual objects, and text. Reconstruct hidden areas behind each element. Preserve the original positions, proportions, and appearance so every layer can be independently moved, resized, or edited.",
+        "mm": "ဒီ Image ကို သီးခြားပြင်ဆင်နိုင်တဲ့ Editable Layers တွေအဖြစ် ခွဲထုတ်ပေးပါ။ Background၊ Foreground၊ Object တစ်ခုချင်းစီနဲ့ Text တွေကို သီးခြား Layer အဖြစ် ဖန်တီးပေးပါ။ Element တစ်ခုချင်းစီရဲ့ နောက်ကွယ်မှာ ဖုံးကွယ်နေတဲ့ နေရာတွေကိုလည်း မူရင်းပုံစံအတိုင်း ပြန်လည်ဖြည့်စွက်ဖန်တီးပေးပါ။ Layer တစ်ခုချင်းစီကို သီးခြားရွှေ့ခြင်း၊ အရွယ်အစားပြောင်းခြင်းနဲ့ ပြင်ဆင်ခြင်းတွေ ပြုလုပ်နိုင်ဖို့ မူရင်းနေရာ၊ အချိုးအစားနဲ့ ပုံပန်းသဏ္ဌာန်တွေကို ထိန်းသိမ်းပေးပါ။",
+        "inputs": []
+    },
+    {
+        "id": 3,
+        "title": "၃။ CREATE TRANSPARENT PRODUCT CUTOUTS — Product ဓာတ်ပုံတွေကို Transparent Background ဖြင့် သီးခြားထုတ်ယူခြင်း",
+        "desc": "Online Shopping၊ Product Advertising နဲ့ Graphic Design တွေအတွက် အသုံးဝင်ပါတယ်။ Product ကိုသာ ခွဲထုတ်ပြီး Transparent Background ပါတဲ့ PNG Image အဖြစ် ဖန်တီးနိုင်ပါတယ်။",
+        "en": "Extract [object] from this image and create a high-quality PNG with a genuinely transparent background. Preserve intricate edges, fine details, material textures, and natural proportions. Remove all background remnants and unwanted shadows.",
+        "mm": "ဒီဓာတ်ပုံထဲက [object] ကိုသာ သီးခြားခွဲထုတ်ပြီး အရည်အသွေးမြင့် Transparent Background ပါဝင်တဲ့ PNG Image တစ်ပုံ ဖန်တီးပေးပါ။ အနားသတ်အသေးစိတ်များ၊ သေးငယ်တဲ့အချက်အလက်များ၊ ပစ္စည်းရဲ့ မျက်နှာပြင်အသားအရေနဲ့ သဘာဝအချိုးအစားတွေကို မပျက်မစီး ထိန်းသိမ်းပေးပါ။ နောက်ခံအကြွင်းအကျန်တွေနဲ့ မလိုအပ်တဲ့ အရိပ်တွေကို အားလုံးဖယ်ရှားပေးပါ။",
+        "inputs": [
+            {
+                "id": "object",
+                "label": "ခွဲထုတ်ချင်တဲ့ Object / Product",
+                "type": "text",
+                "hint": "ဥပမာ - the perfume bottle"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "၄။ APPLY A CONSISTENT BRAND STYLE — ကိုယ့်ရဲ့ Brand Identity နဲ့ ကိုက်ညီတဲ့ Design ဖန်တီးခြင်း",
+        "desc": "ကိုယ့်လုပ်ငန်းရဲ့ Brand Color၊ Font နဲ့ Design ပုံစံတွေကို အသုံးပြုပြီး ပုံတစ်ပုံလုံးကို Professional ဆန်တဲ့ Brand Design အဖြစ် ပြောင်းလဲနိုင်ပါတယ်။",
+        "en": "Restyle this image using my brand identity: primary color [primary hex code], secondary color [secondary hex code], and typography [font style]. Preserve the original layout while applying consistent colors, font treatments, spacing, and premium visual styling.",
+        "mm": "ဒီ Image ကို ကျွန်တော့်ရဲ့ Brand Identity နဲ့ ကိုက်ညီအောင် Design ပုံစံပြောင်းလဲပေးပါ။ Primary Color ကို [primary hex code]၊ Secondary Color ကို [secondary hex code] နဲ့ Typography ကို [font style] အသုံးပြုပေးပါ။ မူရင်း Layout ကို ထိန်းသိမ်းထားပြီး Color၊ Font Style၊ Spacing နဲ့ Premium Visual Styling တွေကို တစ်သမတ်တည်းဖြစ်အောင် ပြင်ဆင်ပေးပါ။",
+        "inputs": [
+            {
+                "id": "primary hex code",
+                "label": "Primary Color (Hex Code)",
+                "type": "text",
+                "hint": "ဥပမာ - #7c3aed"
+            },
+            {
+                "id": "secondary hex code",
+                "label": "Secondary Color (Hex Code)",
+                "type": "text",
+                "hint": "ဥပမာ - #06b6d4"
+            },
+            {
+                "id": "font style",
+                "label": "Typography / Font Style",
+                "type": "text",
+                "hint": "ဥပမာ - bold modern sans-serif"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "၅။ KEEP THE SAME CHARACTER ACROSS SCENES — ဓာတ်ပုံတစ်ပုံတည်းမှ လူတစ်ယောက်တည်းကို Scene မတူညီစွာ ဖန်တီးခြင်း",
+        "desc": "ကိုယ့်ဓာတ်ပုံတစ်ပုံကို Reference အဖြစ် အသုံးပြုပြီး နေရာအမျိုးမျိုး၊ လှုပ်ရှားမှုပုံစံအမျိုးမျိုးနဲ့ ဓာတ်ပုံ ၄ ပုံ ဖန်တီးနိုင်ပါတယ်။ အရေးကြီးတာက ပုံတိုင်းမှာ မျက်နှာနဲ့ ကိုယ်ပိုင်အသွင်အပြင်ကို တစ်သမတ်တည်း ထိန်းထားနိုင်ဖို့ပါ။",
+        "en": "Use the uploaded person as the identity reference. Create 4 different scenes showing the same person [activities] in [locations]. Maintain identical facial features, hairstyle, skin details, and recognizable identity across every image. Vary only the poses, environments, and camera angles.",
+        "mm": "Upload လုပ်ထားတဲ့ လူပုံကို Identity Reference အဖြစ် အသုံးပြုပေးပါ။ အဲဒီလူတစ်ယောက်တည်းက [activities] လုပ်ဆောင်နေတဲ့ ပုံစံကို [locations] နေရာအသီးသီးမှာ Scene မတူညီတဲ့ ဓာတ်ပုံ ၄ ပုံ ဖန်တီးပေးပါ။ ပုံတိုင်းမှာ မျက်နှာသွင်ပြင်၊ ဆံပင်ပုံစံ၊ အသားအရေအသေးစိတ်နဲ့ မူရင်းလူရဲ့ ကိုယ်ပိုင်အသွင်အပြင်ကို တစ်ထပ်တည်း တူညီအောင် ထိန်းသိမ်းပေးပါ။ Pose၊ ပတ်ဝန်းကျင်နဲ့ Camera Angle တွေကိုသာ ပြောင်းလဲပေးပါ။",
+        "inputs": [
+            {
+                "id": "activities",
+                "label": "လုပ်ဆောင်နေတဲ့ ပုံစံများ (Activities)",
+                "type": "textarea",
+                "hint": "ဥပမာ - drinking coffee, working on a laptop, walking, smiling at camera"
+            },
+            {
+                "id": "locations",
+                "label": "နေရာများ (Locations)",
+                "type": "textarea",
+                "hint": "ဥပမာ - a cafe, an office, a beach, a city street"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "၆။ TRANSLATE TEXT INSIDE IMAGES — ဓာတ်ပုံထဲက စာသားတွေကို ဘာသာပြန်ပြီး မူရင်း Design အတိုင်း ထိန်းသိမ်းခြင်း",
+        "desc": "Poster၊ Infographic နဲ့ ကြော်ငြာပုံတွေထဲက စာသားတွေကို ဘာသာစကားတစ်ခုကနေ တစ်ခုကို ပြောင်းလဲနိုင်ပါတယ်။",
+        "en": "Translate all visible text in this image into [language]. Replace the original wording while preserving the exact layout, font style, text hierarchy, alignment, colors, and graphic elements. Ensure every translated word is correctly spelled and legible.",
+        "mm": "ဒီ Image ထဲမှာ မြင်ရတဲ့ စာသားအားလုံးကို [language] ဘာသာစကားသို့ ဘာသာပြန်ပေးပါ။ မူရင်းစာသားတွေကို ဘာသာပြန်ထားတဲ့ စာသားတွေနဲ့ အစားထိုးပေးပါ။ သို့သော် မူရင်း Layout၊ Font Style၊ စာသားအဆင့်ဆင့်ဖော်ပြပုံ (Text Hierarchy)၊ Alignment၊ Color နဲ့ Graphic Element တွေကို မပြောင်းလဲဘဲ ထိန်းသိမ်းပေးပါ။ ဘာသာပြန်ထားတဲ့ စာလုံးတိုင်းကို စာလုံးပေါင်းမှန်ကန်ပြီး ဖတ်ရှုရလွယ်ကူအောင် ဖန်တီးပေးပါ။",
+        "inputs": [
+            {
+                "id": "language",
+                "label": "ဘာသာပြန်မယ့် ဘာသာစကား",
+                "type": "text",
+                "hint": "ဥပမာ - Myanmar / English / Thai"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "၇။ CHANGE LIGHTING WITH REALISTIC EFFECTS — ဓာတ်ပုံရဲ့ အလင်းအမှောင်နဲ့ Lighting ပုံစံကို ပြောင်းလဲခြင်း",
+        "desc": "ဓာတ်ပုံတစ်ပုံကို နေ့အလင်းရောင်၊ ညအလင်းရောင်၊ Studio Lighting နဲ့ Cinematic Lighting စတဲ့ ပုံစံအမျိုးမျိုး ပြောင်းလဲဖန်တီးနိုင်ပါတယ်။",
+        "en": "Move the main light source to [new position] and change the lighting to [lighting style]. Recalculate the shadows, reflections, highlights, and ambient illumination across the entire scene. Preserve the original objects, composition, and realistic material properties.",
+        "mm": "အဓိကအလင်းရောင်ကျရောက်တဲ့ နေရာကို [new position] သို့ ပြောင်းရွှေ့ပေးပြီး Lighting ပုံစံကို [lighting style] အဖြစ် ပြောင်းလဲပေးပါ။ Scene တစ်ခုလုံးမှာရှိတဲ့ Shadows၊ Reflections၊ Highlights နဲ့ Ambient Lighting တွေကို အလင်းရောင်အနေအထားအသစ်နဲ့ ကိုက်ညီအောင် ပြန်လည်ချိန်ညှိပေးပါ။ မူရင်း Object တွေ၊ Composition နဲ့ ပစ္စည်းတွေရဲ့ သဘာဝမျက်နှာပြင်အသွင်အပြင်တွေကို မပျက်မစီး ထိန်းသိမ်းပေးပါ။",
+        "inputs": [
+            {
+                "id": "new position",
+                "label": "အလင်းရောင် နေရာအသစ်",
+                "type": "text",
+                "hint": "ဥပမာ - the left side / behind the subject"
+            },
+            {
+                "id": "lighting style",
+                "label": "Lighting ပုံစံ",
+                "type": "text",
+                "hint": "ဥပမာ - golden hour / studio lighting / cinematic night"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "၈။ UPSCALE YOUR IMAGE TO 8K — ဓာတ်ပုံရဲ့ Resolution ကို 8K အထိ မြှင့်တင်ခြင်း",
+        "desc": "Resolution နိမ့်နေတဲ့ ဓာတ်ပုံတွေကို ပိုမိုကြည်လင်ပြတ်သားစေဖို့၊ အသေးစိတ်အချက်အလက်တွေနဲ့ Texture တွေကို ပိုကောင်းလာစေဖို့ အသုံးပြုနိုင်ပါတယ်။",
+        "en": "Upscale this image to 8K resolution (7680 × 4320 for a 16:9 image). Recover fine details, improve texture definition, refine edges, reduce compression artifacts, and preserve natural skin details. Maintain the original composition, colors, proportions, and identity without introducing artificial details.",
+        "mm": "ဒီ Image ကို 8K Resolution (16:9 ပုံအတွက် 7680 × 4320) အထိ အရည်အသွေးမြှင့်တင်ပေးပါ။ ပျောက်ဆုံးနေတဲ့ အသေးစိတ်အချက်အလက်တွေကို ပြန်လည်ဖော်ထုတ်ပေးပြီး Texture တွေကို ပိုမိုကြည်လင်စေပါ။ အနားသတ်တွေကို ပိုမိုပြတ်သားအောင် ပြုပြင်ပေးပြီး Compression Artifacts တွေကို လျှော့ချပေးပါ။ အသားအရေရဲ့ သဘာဝအသေးစိတ်တွေကို မပျက်မစီး ထိန်းသိမ်းပေးပါ။ မူရင်း Composition၊ Color၊ အချိုးအစားနဲ့ လူပုံရဲ့ Identity ကို မပြောင်းလဲဘဲ ထိန်းသိမ်းပေးပြီး မရှိတဲ့အသေးစိတ်တွေကို အတုအယောင် ဖန်တီးထည့်သွင်းခြင်း မပြုလုပ်ပါနဲ့။",
+        "inputs": []
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
