@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Multi-AI Product Photo Content</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #84cc16; /* Lime */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #84cc16;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(132, 204, 22, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #84cc16;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #d9f99d;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(132, 204, 22, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #84cc16;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #d9f99d;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #d9f99d;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #84cc16;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #84cc16;
+            box-shadow: 0 0 15px rgba(132, 204, 22, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #84cc16;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #84cc16;
+            box-shadow: 0 0 20px rgba(132, 204, 22, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d9f99d;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #84cc16;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #84cc16;
+            box-shadow: 0 0 10px rgba(132, 204, 22, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #84cc16;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #84cc16;
+            border: 1px solid #84cc16;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #84cc16;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(132, 204, 22, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>📸 Prompt for Multi-AI Product Photo Content</h1>
+        <p class="subtitle">Product Photo တစ်ပုံတည်းကနေ တစ်ပတ်စာ Content (7) မျိုး ဖန်တီးနိုင်ဖို့ Prompt (7) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>📸 ပြဿနာက ဓာတ်ပုံမရှိတာ မဟုတ်ပါဘူး</h2>
+        <p>Content ဖန်တီးဖို့ ဓာတ်ပုံတွေ အများကြီးရှိနေဖို့ မလိုပါဘူး။ ပြဿနာက ဓာတ်ပုံမရှိတာမဟုတ်ဘဲ အကြောင်းအရာဖန်တီးဖို့ Idea မရှိတာပါ။ Product Photo တစ်ပုံတည်းကို အသုံးပြုပြီး Facebook, TikTok နဲ့ Instagram အတွက် တစ်ပတ်စာ Content (၇) မျိုး ဖန်တီးနိုင်ပါတယ်။ ဒီ Prompt (၇) မျိုးက ChatGPT, Gemini, Claude — ဘယ် AI နဲ့မဆို အသုံးပြုနိုင်ပါတယ်။ အသုံးပြုနည်း — AI မှာ Product Photo ကို အရင် Upload တင်ပြီးမှ Prompt ကို Copy ထည့်သုံးပါ။</p>
+        <h2>🔥 အဓိက မှတ်သားစရာ</h2>
+        <p>Product Photo တစ်ပုံရှိရုံနဲ့ Content တစ်ခုတည်းပဲ ဖန်တီးလို့ရတာ မဟုတ်ပါဘူး။ AI ကို မှန်ကန်တဲ့ Prompt ပေးတတ်မယ်ဆိုရင် ဓာတ်ပုံတစ်ပုံတည်းကနေ Educational Post, Storytelling Video, Product Advertisement, Carousel နဲ့ Q&A Content တွေအထိ အမျိုးမျိုး ဖန်တီးနိုင်ပါတယ်။ ဒါကြောင့် Content ဖန်တီးဖို့ ပစ္စည်းပုံအသစ်တွေ အမြဲလိုက်ရှာနေစရာမလိုတော့ပါဘူး။ ရှိပြီးသားပုံတွေကို Idea အသစ်တွေနဲ့ ပြန်လည်အသုံးချတတ်ဖို့ပဲ လိုပါတယ်။</p>
+        <h2>⚠️ သတိပြုရန်</h2>
+        <p>Prompt နံပါတ် (၄) New Photo က ပုံအသစ်ထုတ်နိုင်တဲ့ Image Generation AI လိုအပ်ပြီး၊ နံပါတ် (၅) Video Animation က Video ထုတ်နိုင်တဲ့ AI လိုအပ်ပါတယ်။ ကိုယ်သုံးတဲ့ AI မှာ အဲဒီ Feature ရှိမှ အလုပ်လုပ်ပါမယ်။ ကျန်တဲ့ Prompt တွေကတော့ ပုံကြည့်ပြီး စာရေးပေးနိုင်တဲ့ AI တိုင်းနဲ့ အသုံးပြုနိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ Content Calendar Prompt (တစ်ပတ်စာ Content အစီအစဉ်)",
+        "desc": "Product Photo တစ်ပုံကနေ တစ်ရက်ကို Content တစ်မျိုးစီနဲ့ ၇ ရက်စာ Content Idea တွေ ထုတ်ပေးစေမယ့် Prompt ပါ။",
+        "en": "Based on this product photo, come up with 7 content ideas for 7 days: a different format each day (educational, storytelling, comparison, demo, testimonial, tips, entertainment), complete with hooks.",
+        "mm": "ဒီ Product Photo ကို အခြေခံပြီး ၇ ရက်စာ Content Idea (၇) ခု ဖန်တီးပေးပါ။ တစ်ရက်နဲ့တစ်ရက် Content ပုံစံမတူညီစေဘဲ Educational, Storytelling, Comparison, Demo, Testimonial, Tips နဲ့ Entertainment ပုံစံများ ခွဲခြားဖန်တီးပေးပါ။ Content တစ်ခုချင်းစီအတွက် ပရိသတ်ရဲ့စိတ်ဝင်စားမှုကို ချက်ချင်းရရှိစေမယ့် Hook စာသားများပါ ထည့်ပေးပါ။",
+        "inputs": []
+    },
+    {
+        "id": 2,
+        "title": "၂။ Educational Prompt (ဗဟုသုတပေးတဲ့ Content)",
+        "desc": "Product အကြောင်း စိတ်ဝင်စားစရာကောင်းတဲ့ ဗဟုသုတတစ်ခုကို အသုံးပြုပြီး 20-second Video Script ဖန်တီးနိုင်ပါတယ်။",
+        "en": "Write a 20-second video script from this product photo with an educational angle: 1 little-known fact about [product category], delivered casually.",
+        "mm": "ဒီ Product Photo ကို အခြေခံပြီး Educational Content ပုံစံ 20-second Video Script တစ်ခုရေးပေးပါ။ [product category] နဲ့ပတ်သက်ပြီး လူအများစုမသိသေးတဲ့ စိတ်ဝင်စားစရာအချက်တစ်ချက်ကို ပေါ့ပေါ့ပါးပါးနဲ့ နားလည်လွယ်အောင် တင်ဆက်ပေးပါ။",
+        "inputs": [
+            {
+                "id": "product category",
+                "label": "Product အမျိုးအစား",
+                "type": "text",
+                "hint": "ဥပမာ - Skincare, အဝတ်အစား, အစားအသောက်"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "၃။ Storytelling Prompt (ဇာတ်လမ်းပုံစံ Content)",
+        "desc": "Product ကို တိုက်ရိုက်ကြော်ငြာနေစရာမလိုဘဲ နေ့စဉ်ကြုံတွေ့ရတဲ့ ပြဿနာလေးတစ်ခုကနေ စတင်ပြီး Product ကို ဖြေရှင်းနည်းအဖြစ် ထည့်သွင်းတင်ဆက်နိုင်ပါတယ်။",
+        "en": "Create a story script for content from this photo: start with a daily problem, the product appears in the middle as a solution, end with a small lesson. Maximum 100 words.",
+        "mm": "ဒီ Product Photo ကို အသုံးပြုပြီး Storytelling Content Script တစ်ခုဖန်တီးပေးပါ။ နေ့စဉ်ဘဝမှာ ကြုံတွေ့ရတတ်တဲ့ ပြဿနာလေးတစ်ခုနဲ့ စတင်ပါ။ ဇာတ်လမ်းအလယ်ပိုင်းမှာ ဒီ Product ကို ပြဿနာဖြေရှင်းပေးနိုင်တဲ့ နည်းလမ်းတစ်ခုအဖြစ် ထည့်သွင်းပါ။ နောက်ဆုံးမှာ မှတ်သားစရာ သင်ခန်းစာလေးတစ်ခုနဲ့ အဆုံးသတ်ပေးပါ။ စာလုံးရေ ၁၀၀ ထက်မပိုစေရပါ။",
+        "inputs": []
+    },
+    {
+        "id": 4,
+        "title": "၄။ New Photo Prompt (ဓာတ်ပုံအသစ် ၃ မျိုးဖန်တီးခြင်း)",
+        "desc": "Product Photo တစ်ပုံတည်းကို နေရာအမျိုးမျိုးမှာ ရိုက်ထားသလို ပုံစံအသစ်တွေ ဖန်တီးနိုင်ပါတယ်။",
+        "en": "Create 3 new photo variations from this product photo: a morning kitchen setting, an office setting, and an outdoor setting — the product must remain exactly the same as the original in all versions.",
+        "mm": "ဒီ Product Photo ကို Reference အဖြစ်အသုံးပြုပြီး ပုံစံအသစ် ၃ မျိုး ဖန်တီးပေးပါ။\nမနက်ခင်း Kitchen Setting\nရုံးခန်း Office Setting\nအပြင်ဘက် Outdoor Setting\nပုံတစ်ပုံချင်းစီမှာ Background နဲ့ ပတ်ဝန်းကျင်အပြင်အဆင်ကိုသာ ပြောင်းလဲပေးပါ။ မူရင်း Product ရဲ့ ပုံသဏ္ဌာန်၊ အရောင်၊ ဒီဇိုင်း၊ Logo နဲ့ အသေးစိတ်အချက်အလက်အားလုံးကို လုံးဝမပြောင်းလဲဘဲ မူရင်းအတိုင်း ထိန်းသိမ်းပေးပါ။",
+        "inputs": []
+    },
+    {
+        "id": 5,
+        "title": "၅။ Video Animation Prompt (ဓာတ်ပုံမှ Video ဖန်တီးခြင်း)",
+        "desc": "ငြိမ်နေတဲ့ Product Photo တစ်ပုံကို လှုပ်ရှားမှုပါဝင်တဲ့ 5-second Video အဖြစ် ပြောင်းလဲနိုင်ပါတယ်။",
+        "en": "Animate this photo into a 5-second video with 3 different movements: a slow zoom-in, a semicircular orbit, and a lively atmosphere. The product remains unchanged.",
+        "mm": "ဒီ Product Photo ကို 5-second Video အဖြစ် Animation ပြုလုပ်ပေးပါ။ အောက်ပါ Camera Movement (၃) မျိုး ပါဝင်စေပါ။\n1. Slow Zoom-in – Product ဆီကို ဖြည်းဖြည်းချင်း အနီးကပ်ရိုက်ကူးသလို ပြုလုပ်ပါ။\n2. Semicircular Orbit – Product ပတ်ပတ်လည်ကို စက်ဝိုင်းတစ်ဝက်ပုံစံ လှည့်ပတ်ရိုက်ကူးသလို ပြုလုပ်ပါ။\n3. Lively Atmosphere – ပတ်ဝန်းကျင်ကို အသက်ဝင်ပြီး ဆွဲဆောင်မှုရှိတဲ့ ခံစားချက်မျိုး ဖန်တီးပေးပါ။\nအရေးကြီးချက် - Product ရဲ့ မူရင်းပုံသဏ္ဌာန်၊ အရောင်နဲ့ ဒီဇိုင်းကို လုံးဝမပြောင်းလဲစေရပါ။",
+        "inputs": []
+    },
+    {
+        "id": 6,
+        "title": "၆။ Carousel Content Prompt (Slide ၅ ခုပါ Content)",
+        "desc": "Product Photo တစ်ပုံတည်းနဲ့ Facebook Carousel Post တစ်ခု ဖန်တီးနိုင်ပါတယ်။",
+        "en": "Create a 5-slide carousel script from this product photo: slide 1 hook, slide 2 problem, slides 3–4 solution and benefits, slide 5 soft call to action. Write the text for each slide.",
+        "mm": "ဒီ Product Photo ကို အခြေခံပြီး Slide (၅) ခုပါဝင်တဲ့ Carousel Content တစ်ခု ဖန်တီးပေးပါ။\nSlide 1 – ပရိသတ်စိတ်ဝင်စားစေမယ့် Hook\nSlide 2 – Customer တွေ ကြုံတွေ့နေရတဲ့ ပြဿနာ\nSlide 3 – Product က ပေးနိုင်တဲ့ ဖြေရှင်းနည်း\nSlide 4 – Product ရဲ့ အကျိုးကျေးဇူးများ\nSlide 5 – အတင်းအကျပ်မဟုတ်ဘဲ ဝယ်ယူဖို့ စိတ်ဝင်စားလာစေမယ့် Soft Call to Action\nSlide တစ်ခုချင်းစီအတွက် တိုတိုရှင်းရှင်းနဲ့ ဖတ်ရလွယ်ကူတဲ့ စာသားများ ရေးပေးပါ။",
+        "inputs": []
+    },
+    {
+        "id": 7,
+        "title": "၇။ Q&A Prompt (အမေးအဖြေပုံစံ Content)",
+        "desc": "ဝယ်ယူမယ့် Customer တွေ သိချင်နိုင်တဲ့ မေးခွန်းတွေကို ကြိုတင်ဖြေဆိုပေးခြင်းဖြင့် ယုံကြည်မှုတည်ဆောက်နိုင်ပါတယ်။",
+        "en": "Create the 5 questions a potential buyer is most likely to ask about the product in this photo, along with brief answers that could each stand alone as content.",
+        "mm": "ဒီ Product Photo ထဲက ပစ္စည်းနဲ့ပတ်သက်ပြီး ဝယ်ယူဖို့ စိတ်ဝင်စားသူတွေ မေးလေ့ရှိနိုင်တဲ့ အရေးကြီးဆုံး မေးခွန်း (၅) ခုကို ဖန်တီးပေးပါ။ မေးခွန်းတစ်ခုချင်းစီအတွက် တိုတောင်းပြီး ရှင်းလင်းတဲ့ အဖြေများကိုပါ ရေးပေးပါ။ အဖြေတစ်ခုချင်းစီကို သီးခြား Content တစ်ခုအဖြစ် အသုံးပြုနိုင်အောင် ဖန်တီးပေးပါ။",
+        "inputs": []
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
