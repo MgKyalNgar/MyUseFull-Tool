@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Multi-AI Video Creator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #0e7490; /* Deep Cyan */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #0e7490;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(14, 116, 144, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #0e7490;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #a5f3fc;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(14, 116, 144, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #0e7490;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #a5f3fc;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #a5f3fc;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #0e7490;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #0e7490;
+            box-shadow: 0 0 15px rgba(14, 116, 144, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #0e7490;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #0e7490;
+            box-shadow: 0 0 20px rgba(14, 116, 144, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a5f3fc;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #0e7490;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #0e7490;
+            box-shadow: 0 0 10px rgba(14, 116, 144, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #0e7490;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #0e7490;
+            border: 1px solid #0e7490;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #0e7490;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(14, 116, 144, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>🎥 Prompt for Multi-AI Video Creator</h1>
+        <p class="subtitle">AI တစ်ခုတည်းနဲ့ Video Creator တစ်ယောက်လို အလုပ်လုပ်နိုင်ဖို့ Prompt (7) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🎥 Video Creation Workflow တစ်ခုလုံးကို AI နဲ့</h2>
+        <p>Video တစ်ပုဒ်ဖန်တီးဖို့ Script ရေးတာကနေ Editing, Thumbnail, Title နဲ့ Content Strategy အထိ အချိန်အများကြီးပေးစရာမလိုတော့ပါဘူး။ AI ကို အသုံးပြုပြီး ကိုယ့်ရဲ့ Video Creation Workflow ကို ပိုမိုထိရောက်အောင် ပြောင်းလဲနိုင်ပါတယ်။ ဒီ Prompt (၇) မျိုးက ChatGPT, Gemini, Claude — ဘယ် AI နဲ့မဆို အသုံးပြုနိုင်ပါတယ်။</p>
+        <h2>🔥 အစီအစဉ်တကျ အသုံးပြုနည်း</h2>
+        <ul>
+            <li>ပထမဆုံး Video Idea နဲ့ Script ရေးပါ။</li>
+            <li>ပြီးရင် Editing Plan တောင်းပါ။</li>
+            <li>စိတ်ဝင်စားဖွယ် Hook တွေ ရွေးချယ်ပါ။</li>
+            <li>Audience Retention ပိုကောင်းအောင် ပြင်ဆင်ပါ။</li>
+            <li>Long Video ကနေ Short Videos တွေ ပြန်လည်ဖန်တီးပါ။</li>
+            <li>Thumbnail နဲ့ Title တွေ ဖန်တီးပါ။</li>
+            <li>နောက်ဆုံးမှာ Content Strategy တစ်ခုလုံးကို ပြန်လည်သုံးသပ်ခိုင်းပါ။</li>
+        </ul>
+        <p>AI ကို မှန်ကန်စွာ အသုံးချတတ်ရင် Video Creator တစ်ယောက်ရဲ့ အလုပ်ချိန်ကို လျှော့ချနိုင်ပြီး Content Quality ကိုလည်း မြှင့်တင်နိုင်ပါတယ်။</p>
+        <h2>⚠️ သတိပြုရန်</h2>
+        <p>AI က Script၊ Editing Plan နဲ့ အကြံပြုချက်တွေကို ကူညီဖန်တီးပေးတာဖြစ်ပြီး Video ကို အလိုအလျောက် တည်းဖြတ်ပြီး အပြီးသတ်ပေးတာမျိုးတော့ မဟုတ်ပါဘူး။ လက်တွေ့ Editing အတွက် CapCut လို Tool တွေနဲ့ တွဲဖက်အသုံးပြုနိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ Viral Video Script Prompt — Video ကြည့်ရှုသူများလာစေမယ့် Script ရေးသားရန်",
+        "desc": "ဒီ Prompt ကို အသုံးပြုပြီး စိတ်ဝင်စားစရာကောင်းတဲ့ Hook၊ Storytelling နဲ့ Call-to-Action ပါဝင်တဲ့ Video Script တွေ ရေးသားနိုင်ပါတယ်။",
+        "en": "Act as a top video strategist. Create a high-retention script about [topic]. Include a strong hook, pattern interrupts, storytelling elements, and a compelling call-to-action.",
+        "mm": "သင်ဟာ ထိပ်တန်း Video Strategist တစ်ယောက်ဖြစ်တယ်လို့ သတ်မှတ်ပါ။ [topic] အကြောင်းကို အခြေခံပြီး ကြည့်ရှုသူတွေ Video ကို အဆုံးအထိ ဆက်လက်ကြည့်ရှုချင်လာစေမယ့် Script တစ်ခု ရေးပေးပါ။ စတင်ကြည့်ရှုချိန်မှာပဲ စိတ်ဝင်စားသွားစေမယ့် Hook၊ ကြည့်ရှုသူရဲ့ အာရုံစိုက်မှုကို ပြန်လည်ဆွဲဆောင်ပေးမယ့် Pattern Interrupts၊ စိတ်ဝင်စားဖွယ် Storytelling နဲ့ ထိရောက်တဲ့ Call-to-Action တို့ကို ထည့်သွင်းရေးသားပေးပါ။",
+        "inputs": [
+            {
+                "id": "topic",
+                "label": "အကြောင်းအရာ (Topic)",
+                "type": "text",
+                "hint": "ဥပမာ - AI နဲ့ ငွေရှာနည်း"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "၂။ Editor's Cut Prompt — Video Editing အတွက် အစီအစဉ်ရေးဆွဲရန်",
+        "desc": "ကိုယ်ရေးထားတဲ့ Script ကို ဘယ်လိုပုံဖော်တည်းဖြတ်ရမလဲဆိုတာ အသေးစိတ် Editing Plan ရရှိနိုင်ပါတယ်။",
+        "en": "Review this script and create a shot-by-shot editing plan. Suggest b-roll, transitions, text overlays, sound effects, and pacing improvements. Script: [script]",
+        "mm": "ဒီ Script ကို သေချာလေ့လာသုံးသပ်ပြီး Scene တစ်ခုချင်းစီအလိုက် Editing Plan တစ်ခု ရေးဆွဲပေးပါ။ ဘယ်နေရာမှာ B-roll ထည့်သင့်သလဲ၊ ဘယ်လို Transitions တွေ အသုံးပြုသင့်သလဲ၊ Text Overlays နဲ့ Sound Effects တွေကို ဘယ်နေရာမှာ ထည့်သွင်းသင့်သလဲဆိုတာ အကြံပြုပေးပါ။ ထို့အပြင် Video ရဲ့ Pacing နဲ့ Flow ပိုမိုကောင်းမွန်လာစေဖို့ ပြုပြင်သင့်တဲ့အချက်တွေကိုလည်း ဖော်ပြပေးပါ။\nScript: [script]",
+        "inputs": [
+            {
+                "id": "script",
+                "label": "ကိုယ့် Script",
+                "type": "textarea",
+                "hint": "Editing Plan လိုချင်တဲ့ Script ကို ဒီမှာ ကူးထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "၃။ Hook Optimizer Prompt — ကြည့်ရှုသူတွေ Scroll မလုပ်ဘဲ ရပ်ကြည့်စေမယ့် Hook များ ဖန်တီးရန်",
+        "desc": "Video ရဲ့ ပထမဆုံးစက္ကန့်အနည်းငယ်မှာပဲ ပရိသတ်ရဲ့ စိတ်ဝင်စားမှုကို ဖမ်းစားနိုင်ဖို့ အသုံးပြုပါ။",
+        "en": "Generate 20 scroll-stopping hooks for a video about [topic]. Focus on curiosity, emotion, controversy, and audience retention.",
+        "mm": "[topic] အကြောင်း Video တစ်ပုဒ်အတွက် လူတွေ Scroll လုပ်သွားခြင်းမရှိဘဲ ရပ်ကြည့်ချင်လာစေမယ့် Hook စာသား ၂၀ ကို ဖန်တီးပေးပါ။ ပရိသတ်ရဲ့ စူးစမ်းလိုစိတ်၊ စိတ်ခံစားမှု၊ အငြင်းပွားဖွယ်ရာ စိတ်ဝင်စားစရာအချက်များနဲ့ Video ကို ဆက်လက်ကြည့်ရှုချင်စေမယ့် အကြောင်းအရာတွေကို ဦးစားပေးဖန်တီးပေးပါ။",
+        "inputs": [
+            {
+                "id": "topic",
+                "label": "အကြောင်းအရာ (Topic)",
+                "type": "text",
+                "hint": "ဥပမာ - ဖုန်းနဲ့ Video Edit လုပ်နည်း"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "၄။ Retention Booster Prompt — Video ကြည့်ရှုသူတွေ အလယ်မှာ ထွက်မသွားအောင် ပြုပြင်ရန်",
+        "desc": "Video တစ်ပုဒ်မှာ ဘယ်အပိုင်းတွေက ပရိသတ်ကို ပျင်းရိစေနိုင်သလဲဆိုတာ ရှာဖွေပြီး ပိုမိုကောင်းမွန်အောင် ပြင်ဆင်နိုင်ပါတယ်။",
+        "en": "Analyze this video script and identify sections where viewers may drop off. Suggest improvements to increase watch time and engagement. Script: [script]",
+        "mm": "ဒီ Video Script ကို အသေးစိတ် ဆန်းစစ်ပြီး ကြည့်ရှုသူတွေ စိတ်ဝင်စားမှုလျော့နည်းကာ Video ကို ဆက်မကြည့်တော့နိုင်တဲ့ အပိုင်းတွေကို ဖော်ထုတ်ပေးပါ။ အဲဒီအပိုင်းတွေကို ဘယ်လိုပြုပြင်သင့်သလဲ၊ Watch Time နဲ့ Audience Engagement ပိုမိုမြင့်တက်လာစေဖို့ ဘယ်လိုအကြောင်းအရာတွေ ထည့်သွင်းသင့်သလဲဆိုတာ လက်တွေ့အသုံးချနိုင်မယ့် အကြံပြုချက်တွေနဲ့ ရှင်းပြပေးပါ။\nScript: [script]",
+        "inputs": [
+            {
+                "id": "script",
+                "label": "ကိုယ့် Video Script",
+                "type": "textarea",
+                "hint": "စစ်ဆေးလိုတဲ့ Script ကို ဒီမှာ ကူးထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "၅။ Shorts Repurposing Prompt — Video အရှည်တစ်ပုဒ်ကနေ Short Content အများအပြား ဖန်တီးရန်",
+        "desc": "Video အရှည်တစ်ပုဒ်ကို Platform အမျိုးမျိုးမှာ ပြန်လည်အသုံးချနိုင်မယ့် Content တွေအဖြစ် ပြောင်းလဲနိုင်ပါတယ်။",
+        "en": "Turn this long-form video into 10 YouTube Shorts, Instagram Reels, TikToks, and Threads posts. Include hooks and key takeaways for each.",
+        "mm": "ဒီ Long-form Video တစ်ပုဒ်ကို အခြေခံပြီး YouTube Shorts၊ Instagram Reels၊ TikTok Videos နဲ့ Threads Posts တွေအဖြစ် ပြန်လည်ဖန်တီးပေးပါ။ စုစုပေါင်း Content Idea ၁၀ ခု ရေးပေးပြီး တစ်ခုချင်းစီအတွက် စိတ်ဝင်စားဖွယ် Hook နဲ့ အဓိကမှတ်သားစရာ အချက်အလက်တွေကိုပါ ထည့်သွင်းပေးပါ။ Platform တစ်ခုချင်းစီနဲ့ ကိုက်ညီမယ့် ပုံစံဖြစ်အောင် ပြင်ဆင်ပေးပါ။",
+        "inputs": []
+    },
+    {
+        "id": 6,
+        "title": "၆။ Thumbnail & Title Generator Prompt — လူတွေ Click နှိပ်ချင်လာစေမယ့် Thumbnail နဲ့ Title များ ဖန်တီးရန်",
+        "desc": "YouTube Creator တွေအတွက် အထူးအသုံးဝင်တဲ့ Prompt ဖြစ်ပါတယ်။",
+        "en": "Create 15 high-CTR video titles and thumbnail concepts for this topic: [topic]. Explain why each would attract clicks.",
+        "mm": "[topic] အကြောင်း Video တစ်ပုဒ်အတွက် လူတွေ စိတ်ဝင်စားပြီး Click နှိပ်ချင်လာစေမယ့် High-CTR Video Title ၁၅ ခုနဲ့ Thumbnail Concept ၁၅ မျိုး ဖန်တီးပေးပါ။ Title နဲ့ Thumbnail တစ်ခုချင်းစီက ဘာကြောင့် ပရိသတ်ရဲ့ စိတ်ဝင်စားမှုကို ရရှိနိုင်သလဲ၊ ဘာကြောင့် Click နှိပ်ချင်လာစေသလဲဆိုတာကိုပါ ရှင်းပြပေးပါ။",
+        "inputs": [
+            {
+                "id": "topic",
+                "label": "အကြောင်းအရာ (Topic)",
+                "type": "text",
+                "hint": "ဥပမာ - Gemini AI အသုံးပြုနည်း"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "၇။ Content Team Simulator Prompt — AI ကို Professional Content Team တစ်ဖွဲ့အဖြစ် အသုံးပြုရန်",
+        "desc": "ဒီ Prompt ကတော့ Content Creator တစ်ယောက်အတွက် ကိုယ်ပိုင် AI Content Team တစ်ဖွဲ့ ရှိနေသလို အသုံးပြုနိုင်မယ့် Prompt ဖြစ်ပါတယ်။",
+        "en": "Act as a professional content team. Review my video idea and provide recommendations for scripting, editing, storytelling, audience retention, distribution, and growth. Video idea: [video idea]",
+        "mm": "သင်ဟာ Professional Content Team တစ်ဖွဲ့အဖြစ် တာဝန်ယူဆောင်ရွက်ပေးပါ။ ကျွန်တော့်ရဲ့ Video Idea ကို သေချာလေ့လာသုံးသပ်ပြီး Script ရေးသားခြင်း၊ Video Editing၊ Storytelling၊ Audience Retention၊ Content Distribution နဲ့ Channel Growth တို့အတွက် ကျွမ်းကျင်သူတစ်ယောက်လို အကြံပြုချက်တွေ ပေးပါ။ Video တစ်ပုဒ်ကို အစီအစဉ်တကျ ဖန်တီးနိုင်ဖို့ လိုအပ်တဲ့အဆင့်တိုင်းကို လက်တွေ့ကျကျ လမ်းညွှန်ပေးပါ။\nVideo Idea: [video idea]",
+        "inputs": [
+            {
+                "id": "video idea",
+                "label": "ကိုယ့် Video Idea",
+                "type": "textarea",
+                "hint": "ဥပမာ - မြန်မာအစားအစာ ချက်ပြုတ်နည်း Video စီးရီး"
+            }
+        ]
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
