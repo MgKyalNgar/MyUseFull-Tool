@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Multi-AI Digital Product</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #9a3412; /* Rust */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #9a3412;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(154, 52, 18, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #9a3412;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #fed7aa;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(154, 52, 18, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #9a3412;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #fed7aa;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #fed7aa;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #9a3412;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #9a3412;
+            box-shadow: 0 0 15px rgba(154, 52, 18, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #9a3412;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #9a3412;
+            box-shadow: 0 0 20px rgba(154, 52, 18, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fed7aa;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #9a3412;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #9a3412;
+            box-shadow: 0 0 10px rgba(154, 52, 18, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #9a3412;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #9a3412;
+            border: 1px solid #9a3412;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #9a3412;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(154, 52, 18, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>📦 Prompt for Multi-AI Digital Product</h1>
+        <p class="subtitle">ကိုယ်တတ်တဲ့ပညာကနေ Digital Product ဖန်တီးပြီး Passive Income ရှာနိုင်ဖို့ Prompt (9) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>📦 ကိုယ့်ပညာကို Digital Product အဖြစ် ပြောင်းပါ</h2>
+        <p>မိမိတို့တတ်ကျွမ်းထားတဲ့ ပညာရပ်၊ အတွေ့အကြုံနဲ့ နည်းလမ်းတွေကို Digital Product အဖြစ် ဖန်တီးပြီး ကိုယ်အိပ်ပျော်နေတဲ့အချိန်မှာတောင် ဝင်ငွေရရှိနိုင်အောင် စီစဉ်ထားလို့ရပါတယ်။ တစ်နာရီကို ဒေါ်လာ ရာချီ ပေးရတဲ့ Personal Tutor တစ်ယောက်ဆီက သင်ယူရသလိုမျိုး တန်ဖိုးရှိတဲ့ သင်ခန်းစာတွေကို ကိုယ်တိုင်ဖန်တီးပြီး ရောင်းချနိုင်ပါတယ်။ ဒီ Prompt (၉) မျိုးက ChatGPT, Gemini, Claude — ဘယ် AI နဲ့မဆို အသုံးပြုနိုင်ပါတယ်။</p>
+        <h2>🔥 အရေးကြီးတဲ့အချက်</h2>
+        <p>Digital Product ဖန်တီးဖို့အတွက် အမြဲတမ်း ကိုယ်တိုင် Video ရိုက်ရမယ်၊ သင်တန်းကြီးတစ်ခု ဖွင့်ရမယ်ဆိုတာ မဟုတ်ပါဘူး။ ကိုယ်တတ်ကျွမ်းထားတဲ့ ပညာရပ်တစ်ခုကို အောက်ပါပုံစံတွေအဖြစ် ပြောင်းလဲဖန်တီးနိုင်ပါတယ်။</p>
+        <ul>
+            <li>✅ PDF eBook</li>
+            <li>✅ Digital Workbook</li>
+            <li>✅ Prompt Bundle</li>
+            <li>✅ Online Course</li>
+            <li>✅ AI Tutor</li>
+            <li>✅ Interactive Practice Tool</li>
+            <li>✅ Templates &amp; Checklists</li>
+        </ul>
+        <p>အရေးကြီးဆုံးက ကိုယ်တကယ်သိထားတဲ့ ပညာရပ်ကို လူတစ်ယောက်ရဲ့ ပြဿနာဖြေရှင်းနိုင်မယ့် တန်ဖိုးရှိတဲ့ Product တစ်ခုအဖြစ် ပြောင်းလဲပေးနိုင်ဖို့ပါပဲ။ ကိုယ်တတ်ထားတဲ့ ပညာကို ကိုယ်တစ်ယောက်တည်း အသုံးချနေတာထက် တခြားသူတွေပါ သင်ယူအသုံးချနိုင်မယ့် Digital Asset တစ်ခုအဖြစ် ဖန်တီးကြည့်ပါ။ 🚀</p>
+        <h2>⚠️ သတိပြုရန်</h2>
+        <p>Prompt နံပါတ် (၆) Interactive Practice Tool က Claude Artifact အဖြစ် ဖန်တီးခိုင်းထားတာမို့ Claude နဲ့ အသုံးပြုရင် အကောင်းဆုံး ရလဒ်ရပါမယ်။ ကျန်တဲ့ Prompt တွေကတော့ ဘယ် AI နဲ့မဆို အသုံးပြုနိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ ဘယ်ကျွမ်းကျင်မှုကို Digital Product အဖြစ် ပြောင်းလဲသင့်သလဲ ရှာဖွေပါ",
+        "desc": "ကိုယ်တတ်ကျွမ်းထားတဲ့ အရာတွေထဲက ဘယ်အရာကို ရောင်းချလို့ရတဲ့ Product အဖြစ် ပြောင်းလဲသင့်သလဲဆိုတာ AI ကို ရှာဖွေခိုင်းနိုင်ပါတယ်။",
+        "en": "My skills are [skills]. My audience is [audience], and people usually ask me for help with [repeated questions]. I have [hours] to build my first digital product. Ask me five focused questions about results I’ve achieved, problems I’ve solved repeatedly, and examples I can demonstrate. Wait for my answers. Then suggest three small digital products. For each, identify the exact buyer, one problem solved, a measurable learning outcome, the format, and what the buyer will finish creating. Recommend the idea I can teach most credibly within my available time. Explain your choice without inventing market demand.",
+        "mm": "ကျွန်တော့်မှာ ကျွမ်းကျင်တဲ့အရာတွေက [skills] ဖြစ်ပါတယ်။ ကျွန်တော့်ရဲ့ Target Audience က [audience] ဖြစ်ပြီး သူတို့က [repeated questions] နဲ့ ပတ်သက်ပြီး အကူအညီတောင်းလေ့ရှိပါတယ်။\nပထမဆုံး Digital Product တစ်ခု ဖန်တီးဖို့ ကျွန်တော့်မှာ [hours] ရှိပါတယ်။\nကျွန်တော် အောင်မြင်အောင် လုပ်ဆောင်နိုင်ခဲ့တဲ့ ရလဒ်တွေ၊ ထပ်ခါထပ်ခါ ဖြေရှင်းပေးခဲ့ရတဲ့ ပြဿနာတွေ၊ လက်တွေ့ပြသနိုင်တဲ့ ဥပမာတွေနဲ့ ပတ်သက်ပြီး အဓိကကျတဲ့ မေးခွန်း (၅) ခု မေးပါ။\nကျွန်တော့်ရဲ့ အဖြေတွေကို စောင့်ပြီးမှ Digital Product အသေးစား (၃) မျိုး အကြံပြုပေးပါ။\nProduct တစ်ခုချင်းစီအတွက် ဘယ်သူတွေက ဝယ်ယူသင့်သလဲ၊ ဘယ်ပြဿနာကို ဖြေရှင်းပေးနိုင်သလဲ၊ ဘယ်လိုတိုင်းတာနိုင်တဲ့ သင်ယူမှုရလဒ် ရရှိမလဲ၊ ဘယ် Format နဲ့ ဖန်တီးသင့်သလဲ၊ ဝယ်ယူသူက နောက်ဆုံးမှာ ဘယ်အရာကို ကိုယ်တိုင်ဖန်တီးပြီးစီးနိုင်မလဲ ဆိုတာတွေကို အသေးစိတ်ဖော်ပြပါ။\nကျွန်တော့်ရဲ့ လက်ရှိအချိန်အတွင်း ယုံကြည်စိတ်ချရဆုံး သင်ကြားပေးနိုင်မယ့် Idea တစ်ခုကို ရွေးချယ်ပေးပါ။ ဈေးကွက်ဝယ်လိုအားရှိတယ်လို့ အထောက်အထားမရှိဘဲ မခန့်မှန်းပါနဲ့။",
+        "inputs": [
+            {
+                "id": "skills",
+                "label": "ကိုယ်တတ်ကျွမ်းတဲ့ Skills များ",
+                "type": "textarea",
+                "hint": "ဥပမာ - Excel, Video Editing, English Speaking"
+            },
+            {
+                "id": "audience",
+                "label": "Target Audience",
+                "type": "text",
+                "hint": "ဥပမာ - ရုံးဝန်ထမ်း လူငယ်များ"
+            },
+            {
+                "id": "repeated questions",
+                "label": "မကြာခဏ အကူအညီတောင်းတဲ့ မေးခွန်းများ",
+                "type": "textarea",
+                "hint": "ဥပမာ - Excel Formula တွေ ဘယ်လိုရေးရမလဲ"
+            },
+            {
+                "id": "hours",
+                "label": "အသုံးပြုနိုင်တဲ့ အချိန်",
+                "type": "text",
+                "hint": "ဥပမာ - 20 hours"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "၂။ ကိုယ်ဖန်တီးမယ့် Product ကို လူတွေ တကယ်လိုချင်ရဲ့လား စမ်းသပ်ပါ",
+        "desc": "Product တစ်ခု မဖန်တီးခင်မှာ လူတွေ တကယ်ဝယ်ယူချင်ရဲ့လားဆိုတာ အရင်ဆုံး စစ်ဆေးနိုင်ပါတယ်။",
+        "en": "Help me validate this product idea: [idea] for [audience]. Here are actual comments, questions, reviews, or messages from potential buyers: [evidence]. Group the evidence into repeated problems, desired outcomes, and buying objections. Separate direct evidence from your assumptions. Create a 48-hour validation plan containing one audience poll, three customer interview questions about past behavior, and a short interest-page description. Ask what people have already tried and paid for. Define a practical proceed/revise/stop rule using [audience size] and [target responses]. If evidence is missing, tell me exactly what to collect before building.",
+        "mm": "[idea] ကို [audience] အတွက် ဖန်တီးဖို့ စီစဉ်ထားပါတယ်။ ဒီ Idea ကို လူတွေ တကယ်လိုချင်ရဲ့လားဆိုတာ စမ်းသပ်အတည်ပြုဖို့ ကူညီပေးပါ။\nဖြစ်နိုင်ခြေရှိတဲ့ ဝယ်ယူသူတွေဆီက ရရှိထားတဲ့ တကယ့် Comment တွေ၊ မေးခွန်းတွေ၊ Review တွေ၊ Message တွေကတော့ [evidence] ဖြစ်ပါတယ်။\nရရှိထားတဲ့ အထောက်အထားတွေကို အောက်ပါအတိုင်း အုပ်စုခွဲပေးပါ။\nလူတွေ ထပ်ခါထပ်ခါ ကြုံတွေ့နေရတဲ့ ပြဿနာများ\nသူတို့ ရရှိချင်တဲ့ ရလဒ်များ\nဝယ်ယူဖို့ တွန့်ဆုတ်စေတဲ့ အကြောင်းရင်းများ\nတကယ်ရရှိထားတဲ့ အထောက်အထားနဲ့ သင့်ရဲ့ ခန့်မှန်းချက်တွေကို သီးခြားခွဲပြပါ။\nနောက် ၄၈ နာရီအတွင်း လုပ်ဆောင်နိုင်မယ့် Validation Plan တစ်ခု ဖန်တီးပေးပါ။ အဲဒီ Plan ထဲမှာ Audience Poll တစ်ခု၊ Customer Interview မေးခွန်း (၃) ခုနဲ့ Product ကို စိတ်ဝင်စားသူတွေ စာရင်းပေးနိုင်မယ့် Interest Page အတွက် အတိုချုံးဖော်ပြချက်တစ်ခု ပါဝင်ရပါမယ်။\nသူတို့ အရင်က ဘယ်လိုနည်းလမ်းတွေ စမ်းသပ်ခဲ့ဖူးသလဲ၊ ဘယ်အရာတွေအတွက် ငွေပေးချေခဲ့ဖူးသလဲဆိုတာကို မေးမြန်းပါ။\n[audience size] နဲ့ [target responses] ကို အခြေခံပြီး ဆက်လုပ်သင့်သလား၊ ပြန်လည်ပြင်ဆင်သင့်သလား၊ ရပ်တန့်သင့်သလားဆိုတဲ့ ဆုံးဖြတ်ချက်ချနိုင်မယ့် စည်းမျဉ်းတစ်ခု သတ်မှတ်ပေးပါ။\nအထောက်အထား မလုံလောက်သေးရင် Product မဖန်တီးခင် ဘယ်လိုအချက်အလက်တွေ ထပ်မံစုဆောင်းဖို့ လိုအပ်သလဲဆိုတာ တိတိကျကျ ပြောပြပါ။",
+        "inputs": [
+            {
+                "id": "idea",
+                "label": "Product Idea",
+                "type": "textarea",
+                "hint": "ဥပမာ - Excel အခြေခံ Workbook"
+            },
+            {
+                "id": "audience",
+                "label": "Target Audience",
+                "type": "text",
+                "hint": "ဥပမာ - ရုံးဝန်ထမ်း လူငယ်များ"
+            },
+            {
+                "id": "evidence",
+                "label": "အထောက်အထားများ (Comment, Review, Message)",
+                "type": "textarea",
+                "hint": "ဝယ်ယူနိုင်ခြေရှိသူတွေရဲ့ စာတွေ ကူးထည့်ပါ"
+            },
+            {
+                "id": "audience size",
+                "label": "Target Audience အရေအတွက်",
+                "type": "text",
+                "hint": "ဥပမာ - 500"
+            },
+            {
+                "id": "target responses",
+                "label": "လိုအပ်တဲ့ တုံ့ပြန်မှု အရေအတွက်",
+                "type": "text",
+                "hint": "ဥပမာ - 30"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "၃။ ကိုယ်တတ်ကျွမ်းတဲ့ နည်းလမ်းကို သင်ကြားလို့ရတဲ့ သင်ခန်းစာအဆင့်ဆင့်အဖြစ် ပြောင်းလဲပါ",
+        "desc": "ကိုယ်သိထားတဲ့ ပညာရပ်တွေကို Beginner တွေအတွက် နားလည်လွယ်ပြီး လက်တွေ့လိုက်လုပ်နိုင်တဲ့ သင်ခန်းစာတွေအဖြစ် ပြောင်းလဲနိုင်ပါတယ်။",
+        "en": "Turn my approach to [skill] into a beginner learning path that helps [audience] achieve [specific result]. My process and examples: [notes]. First identify missing steps, unexplained terms, and decisions I make automatically. Ask up to three essential questions before drafting. Organize the material into five lessons, each taking approximately [minutes]. For every lesson include: one observable outcome, prerequisites, numbered instructions, a worked example, one practice task, the most likely mistake, and a completion check. Make each lesson produce something needed in the next. End with a practical project that demonstrates the promised result.",
+        "mm": "[skill] နဲ့ ပတ်သက်ပြီး ကျွန်တော် အသုံးပြုနေတဲ့ လုပ်ဆောင်ပုံနည်းလမ်းတွေကို [audience] က [specific result] ရရှိနိုင်အောင် Beginner တွေအတွက် သင်ယူမှုလမ်းကြောင်းတစ်ခုအဖြစ် ပြောင်းလဲပေးပါ။\nကျွန်တော့်ရဲ့ လုပ်ဆောင်ပုံအဆင့်ဆင့်နဲ့ ဥပမာတွေကတော့ [notes] ဖြစ်ပါတယ်။\nပထမဆုံး မပါဝင်သေးတဲ့ အဆင့်တွေ၊ ရှင်းပြဖို့ လိုအပ်နေတဲ့ ဝေါဟာရတွေ၊ ကျွန်တော် အလိုအလျောက် ဆုံးဖြတ်လုပ်ဆောင်နေတဲ့ အချက်တွေကို ရှာဖွေဖော်ထုတ်ပါ။\nသင်ခန်းစာမရေးဆွဲခင် မဖြစ်မနေ သိထားဖို့လိုအပ်တဲ့ မေးခွန်း (၃) ခုအထိ မေးနိုင်ပါတယ်။\nသင်ခန်းစာစုစုပေါင်း (၅) ခုအဖြစ် စီစဉ်ပေးပြီး တစ်ခုချင်းစီကို [minutes] ခန့်အတွင်း သင်ယူနိုင်အောင် ဖန်တီးပါ။\nသင်ခန်းစာတစ်ခုချင်းစီမှာ အောက်ပါအချက်တွေ ပါဝင်ရပါမယ်။\nလက်တွေ့မြင်တွေ့နိုင်တဲ့ သင်ယူမှုရလဒ်တစ်ခု\nကြိုတင်သိထားဖို့ လိုအပ်တဲ့ အခြေခံအချက်များ\nနံပါတ်စဉ်တပ်ထားတဲ့ လုပ်ဆောင်ရမယ့် အဆင့်များ\nလက်တွေ့လုပ်ပြထားတဲ့ ဥပမာတစ်ခု\nကိုယ်တိုင်လေ့ကျင့်ရမယ့် အလုပ်တစ်ခု\nအများဆုံးမှားနိုင်တဲ့ အမှားတစ်ခု\nသင်ခန်းစာပြီးဆုံးကြောင်း စစ်ဆေးနိုင်မယ့် နည်းလမ်းတစ်ခု\nသင်ခန်းစာတစ်ခုကနေ ရရှိလာတဲ့ အရာကို နောက်သင်ခန်းစာမှာ ဆက်လက်အသုံးပြုနိုင်အောင် ချိတ်ဆက်ဖန်တီးပါ။\nနောက်ဆုံးမှာ သင်ယူထားတဲ့ ပညာရပ်ကို တကယ်နားလည်တတ်ကျွမ်းကြောင်း ပြသနိုင်မယ့် လက်တွေ့ Project တစ်ခုနဲ့ အဆုံးသတ်ပေးပါ။",
+        "inputs": [
+            {
+                "id": "skill",
+                "label": "ကျွမ်းကျင်မှု (Skill)",
+                "type": "text",
+                "hint": "ဥပမာ - Excel Formula ရေးနည်း"
+            },
+            {
+                "id": "audience",
+                "label": "Target Audience",
+                "type": "text",
+                "hint": "ဥပမာ - Excel စသင်သူများ"
+            },
+            {
+                "id": "specific result",
+                "label": "လိုချင်တဲ့ တိကျတဲ့ ရလဒ်",
+                "type": "textarea",
+                "hint": "ဥပမာ - ကိုယ့်အလုပ်အတွက် Report ကိုယ်တိုင် လုပ်နိုင်ခြင်း"
+            },
+            {
+                "id": "notes",
+                "label": "ကိုယ့်မှတ်စုများနဲ့ ဥပမာများ",
+                "type": "textarea",
+                "hint": "ကိုယ့်လုပ်ဆောင်ပုံ အဆင့်ဆင့်ကို ကူးထည့်ပါ"
+            },
+            {
+                "id": "minutes",
+                "label": "သင်ခန်းစာတစ်ခုစာ အချိန်",
+                "type": "text",
+                "hint": "ဥပမာ - 30 minutes"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "၄။ ရောင်းချနိုင်တဲ့ Workbook တစ်ခုကို အမှန်တကယ် ရေးသားဖန်တီးပါ",
+        "desc": "သင်ခန်းစာတွေကို စာဖတ်ရုံသာမက လက်တွေ့ဖြည့်စွက်လေ့ကျင့်နိုင်တဲ့ Professional Workbook တစ်ခုအဖြစ် ပြောင်းလဲနိုင်ပါတယ်။",
+        "en": "Using our learning path, write an editable workbook for [product name] in my voice: [voice traits]. Start with a quick-start page explaining who it helps, required tools, and the finished result. Then write Lesson 1 completely: a short explanation, numbered actions, an annotated example, a fill-in worksheet, a completed sample, troubleshooting, and a self-check. Use clear headings and copyable tables. Replace vague instructions such as “make it engaging” with specific actions and examples relevant to [audience]. Flag factual claims that need checking. Finish with a reusable layout for the remaining lessons, then wait for my feedback before continuing.",
+        "mm": "အရင်ဖန်တီးထားတဲ့ Learning Path ကို အသုံးပြုပြီး [product name] အတွက် ပြင်ဆင်တည်းဖြတ်နိုင်တဲ့ Editable Workbook တစ်ခု ရေးသားပေးပါ။\nကျွန်တော့်ရဲ့ ရေးသားပြောဆိုပုံစံက [voice traits] ဖြစ်ပါတယ်။ အဲဒီပုံစံအတိုင်း ရေးသားပေးပါ။\nအစမှာ ဒီ Workbook က ဘယ်သူတွေအတွက် အသုံးဝင်သလဲ၊ ဘယ် Tools တွေ လိုအပ်သလဲ၊ နောက်ဆုံးမှာ ဘယ်လိုရလဒ်ရရှိမလဲဆိုတာ ရှင်းပြထားတဲ့ Quick-start Page တစ်ခု ထည့်ပါ။\nပြီးရင် Lesson 1 ကို အပြည့်အစုံ ရေးသားပေးပါ။\nပါဝင်ရမယ့်အချက်တွေကတော့ -\nအကြောင်းအရာကို အတိုချုံးရှင်းပြချက်\nနံပါတ်စဉ်တပ်ထားတဲ့ လုပ်ဆောင်ချက်များ\nရှင်းလင်းချက်ပါဝင်တဲ့ ဥပမာတစ်ခု\nကိုယ်တိုင်ဖြည့်စွက်နိုင်တဲ့ Worksheet\nဖြည့်စွက်ပြီးသား နမူနာတစ်ခု\nပြဿနာဖြေရှင်းနည်းများ\nကိုယ်တိုင်စစ်ဆေးနိုင်မယ့် အချက်များ\nရှင်းလင်းတဲ့ Heading တွေနဲ့ Copy လုပ်အသုံးပြုနိုင်တဲ့ Table တွေကို သုံးပါ။\n'စိတ်ဝင်စားဖို့ကောင်းအောင် ဖန်တီးပါ' ဆိုတဲ့ မရှင်းလင်းတဲ့ ညွှန်ကြားချက်မျိုးအစား [audience] နဲ့ သက်ဆိုင်တဲ့ တိကျတဲ့ လုပ်ဆောင်ချက်တွေနဲ့ ဥပမာတွေကို အစားထိုးအသုံးပြုပါ။\nထပ်မံစစ်ဆေးဖို့ လိုအပ်တဲ့ အချက်အလက်ဆိုင်ရာ အဆိုအမိန့်တွေကိုလည်း သီးခြားမှတ်သားပြပါ။\nနောက်ဆုံးမှာ ကျန်ရှိတဲ့ သင်ခန်းစာတွေအတွက် ပြန်လည်အသုံးပြုနိုင်မယ့် Workbook Layout တစ်ခု ဖန်တီးပေးပြီး ကျွန်တော့်ရဲ့ Feedback ကို စောင့်ပါ။",
+        "inputs": [
+            {
+                "id": "product name",
+                "label": "Product Name",
+                "type": "text",
+                "hint": "ဥပမာ - Excel Workbook for Beginners"
+            },
+            {
+                "id": "voice traits",
+                "label": "ရေးသားမှုပုံစံ ၃ မျိုး",
+                "type": "text",
+                "hint": "ဥပမာ - friendly, simple, practical"
+            },
+            {
+                "id": "audience",
+                "label": "Target Audience",
+                "type": "text",
+                "hint": "ဥပမာ - Excel စသင်သူများ"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "၅။ ဝယ်ယူသူတွေ ကိုယ်တိုင်အသုံးပြုနိုင်မယ့် AI Tutor တစ်ခု ထည့်သွင်းပါ",
+        "desc": "သင့် Digital Product ကို ဝယ်ယူသူတွေက ကိုယ်တိုင်မေးမြန်းလေ့လာနိုင်မယ့် AI Tutor တစ်ခုပါ ထည့်သွင်းပေးနိုင်ပါတယ်။",
+        "en": "Create a reusable AI tutor prompt to include with my [product name]. It must teach [skill] using this approved material: [lessons]. The tutor should first ask the learner’s goal, experience, and available practice time. Then teach one concept, show one relevant example, and assign one short exercise. It must wait for the learner’s response before continuing. Instruct it to assess answers against explicit criteria, explain mistakes kindly, offer a hint before revealing the solution, and adjust difficulty based on performance. Deliver the complete buyer-facing prompt, simple setup instructions, and an example first exchange. Label anything beyond my supplied material as an addition.",
+        "mm": "ကျွန်တော့်ရဲ့ [product name] ထဲမှာ ထည့်သွင်းပေးဖို့ ပြန်လည်အသုံးပြုနိုင်တဲ့ AI Tutor Prompt တစ်ခု ဖန်တီးပေးပါ။\nဒီ AI Tutor က [skill] ကို အောက်မှာပေးထားတဲ့ အတည်ပြုပြီးသား သင်ခန်းစာအကြောင်းအရာတွေကို အသုံးပြုပြီး သင်ကြားပေးရပါမယ်။\n[lessons]\nပထမဆုံး သင်ယူသူရဲ့ ရည်မှန်းချက်၊ လက်ရှိအတွေ့အကြုံနဲ့ လေ့ကျင့်ဖို့ အသုံးပြုနိုင်တဲ့ အချိန်ကို မေးမြန်းပါ။\nပြီးရင် Concept တစ်ခုကို သင်ကြားပေးပါ။ သက်ဆိုင်ရာ ဥပမာတစ်ခု ပြသပါ။ ထို့နောက် လေ့ကျင့်ခန်းတိုတစ်ခု ပေးပါ။\nသင်ယူသူရဲ့ အဖြေကို မရမချင်း နောက်ထပ်သင်ခန်းစာကို ဆက်မသင်ပါနဲ့။\nသင်ယူသူရဲ့ အဖြေတွေကို သတ်မှတ်ထားတဲ့ စံနှုန်းတွေနဲ့ တိုက်ဆိုင်စစ်ဆေးပါ။ အမှားလုပ်မိတဲ့အခါ ကြင်နာစွာ ရှင်းပြပါ။ အဖြေကို တန်းမပြောဘဲ အရင်ဆုံး Hint ပေးပါ။ သင်ယူသူရဲ့ လုပ်ဆောင်နိုင်စွမ်းအပေါ် မူတည်ပြီး သင်ခန်းစာအခက်အခဲကို ချိန်ညှိပေးပါ။\nဝယ်ယူသူတွေ တိုက်ရိုက်အသုံးပြုနိုင်မယ့် AI Tutor Prompt အပြည့်အစုံ၊ ရိုးရှင်းတဲ့ Setup လုပ်နည်းနဲ့ ပထမဆုံး စတင်မေးမြန်းပြောဆိုပုံ ဥပမာတစ်ခုကို ပေးပါ။\nကျွန်တော် ပေးထားတဲ့ သင်ခန်းစာအကြောင်းအရာတွေထက် ကျော်လွန်ပြီး ထပ်ဖြည့်ထားတဲ့ အချက်အလက်တွေရှိရင် သီးခြားဖော်ပြပါ။",
+        "inputs": [
+            {
+                "id": "product name",
+                "label": "Product Name",
+                "type": "text",
+                "hint": "ဥပမာ - Excel Workbook for Beginners"
+            },
+            {
+                "id": "skill",
+                "label": "သင်ကြားပေးမယ့် ကျွမ်းကျင်မှု",
+                "type": "text",
+                "hint": "ဥပမာ - Excel Formula ရေးနည်း"
+            },
+            {
+                "id": "lessons",
+                "label": "သင်ခန်းစာ အကြောင်းအရာများ",
+                "type": "textarea",
+                "hint": "အတည်ပြုပြီးသား သင်ခန်းစာတွေ ကူးထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "၆။ Interactive Practice Tool တစ်ခု ဖန်တီးပါ",
+        "desc": "သင့် Product ကို ဝယ်ယူသူတွေ လက်တွေ့လေ့ကျင့်နိုင်ဖို့ ကိုယ်တိုင်အသုံးပြုနိုင်တဲ့ Interactive Tool တစ်ခု ဖန်တီးနိုင်ပါတယ်။",
+        "en": "Create a working, self-contained HTML practice tool as a Claude Artifact to accompany my product about [skill]. Use these approved exercises and answers: [exercises and answers]. Include a short introduction, one question at a time, answer submission, explanatory feedback, progress tracking, a final score, and a restart button. Let learners retry mistakes. Use readable text, clearly labeled controls, and a layout that works on phones. Keep questions, answers, colors, and product name together in a clearly labeled editable section. Use no external services or paid APIs. Provide the complete HTML and beginner editing instructions. Check correct answers, incorrect answers, and restarting; distinguish checks performed from checks still needed.",
+        "mm": "[skill] နဲ့ ပတ်သက်တဲ့ ကျွန်တော့်ရဲ့ Digital Product ကို အထောက်အကူပြုဖို့ Claude Artifact အဖြစ် အလုပ်လုပ်နိုင်တဲ့၊ သီးခြားအသုံးပြုနိုင်တဲ့ HTML Practice Tool တစ်ခု ဖန်တီးပေးပါ။\nအောက်မှာပေးထားတဲ့ အတည်ပြုပြီးသား လေ့ကျင့်ခန်းတွေနဲ့ အဖြေတွေကို အသုံးပြုပါ။\n[exercises and answers]\nအောက်ပါ Features တွေ ပါဝင်ရပါမယ်။\nအတိုချုံးမိတ်ဆက်ချက်\nတစ်ကြိမ်မှာ မေးခွန်းတစ်ခုသာ ပြသခြင်း\nအဖြေတင်သွင်းနိုင်ခြင်း\nအဖြေနဲ့ပတ်သက်တဲ့ ရှင်းလင်းချက်နှင့် Feedback ပေးခြင်း\nသင်ယူမှုတိုးတက်မှုကို မှတ်တမ်းတင်ခြင်း\nနောက်ဆုံးရမှတ် ပြသခြင်း\nအစမှပြန်စနိုင်တဲ့ Restart Button\nမှားယွင်းတဲ့ အဖြေတွေကို ထပ်မံဖြေဆိုခွင့်ပြုခြင်း\nဖတ်ရလွယ်တဲ့ စာသားတွေ၊ ရှင်းလင်းစွာ အမည်တပ်ထားတဲ့ Controls တွေနဲ့ Mobile Phone တွေမှာပါ အဆင်ပြေစွာ အသုံးပြုနိုင်တဲ့ Layout ကို ဖန်တီးပါ။\nမေးခွန်းများ၊ အဖြေများ၊ အရောင်များနဲ့ Product Name တွေကို ပြင်ဆင်တည်းဖြတ်ရလွယ်ကူတဲ့ သီးခြား Section တစ်ခုထဲမှာ စုစည်းထားပါ။\nExternal Services တွေနဲ့ အခကြေးငွေပေးရတဲ့ APIs တွေကို မသုံးပါနဲ့။\nHTML Code အပြည့်အစုံနဲ့ Beginner တွေအတွက် ပြင်ဆင်တည်းဖြတ်နည်းကို ရှင်းပြပေးပါ။\nအဖြေမှန်၊ အဖြေမှားနဲ့ Restart လုပ်ဆောင်ချက်တွေကို စမ်းသပ်စစ်ဆေးပါ။ တကယ်စမ်းသပ်ပြီးသား အချက်တွေနဲ့ ထပ်မံစစ်ဆေးဖို့ လိုအပ်နေသေးတဲ့ အချက်တွေကို သီးခြားဖော်ပြပါ။",
+        "inputs": [
+            {
+                "id": "skill",
+                "label": "ကျွမ်းကျင်မှု (Skill)",
+                "type": "text",
+                "hint": "ဥပမာ - Excel Formula ရေးနည်း"
+            },
+            {
+                "id": "exercises and answers",
+                "label": "လေ့ကျင့်ခန်းများနဲ့ အဖြေများ",
+                "type": "textarea",
+                "hint": "အတည်ပြုပြီးသား လေ့ကျင့်ခန်းတွေ ကူးထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "၇။ ရောင်းချနိုင်မယ့် Product Offer တစ်ခုအဖြစ် စနစ်တကျ ထုပ်ပိုးပါ",
+        "desc": "ကိုယ့် Product ကို ဝယ်ယူသူတွေ စိတ်ဝင်စားလာအောင် ဘယ်လိုဖွဲ့စည်းပြီး ဘယ်လိုရောင်းချမလဲဆိုတာ AI နဲ့ စီစဉ်နိုင်ပါတယ်။",
+        "en": "My product includes [deliverables] and helps [buyer] achieve [outcome]. It requires [buyer time and tools], and my support capacity is [support limit]. First check whether every deliverable contributes to the promised outcome. Identify missing essentials and remove unnecessary extras. Then create a product name, one-sentence promise, exact contents list, prerequisites, and clear support boundaries. Suggest a basic offer and one higher-priced bundle with a meaningful additional benefit. Recommend test prices in [currency] using my supplied competitor examples: [competitor examples]. Label pricing assumptions. Explain what buyer feedback would justify raising, lowering, or restructuring the price. Avoid invented comparisons or arbitrary bonus values.",
+        "mm": "ကျွန်တော့်ရဲ့ Product မှာ [deliverables] ပါဝင်ပြီး [buyer] ကို [outcome] ရရှိအောင် ကူညီပေးမှာ ဖြစ်ပါတယ်။\nဒီ Product ကို အသုံးပြုဖို့ ဝယ်ယူသူဘက်က [buyer time and tools] လိုအပ်ပြီး ကျွန်တော့်ဘက်က ပံ့ပိုးကူညီပေးနိုင်တဲ့ အတိုင်းအတာက [support limit] ဖြစ်ပါတယ်။\nပထမဆုံး Product ထဲမှာ ပါဝင်တဲ့ အကြောင်းအရာတိုင်းက ကတိပေးထားတဲ့ ရလဒ်ကို အမှန်တကယ် အထောက်အကူပြုသလား စစ်ဆေးပါ။ မပါမဖြစ်လိုအပ်တဲ့ အရာတွေကို ဖော်ထုတ်ပြီး မလိုအပ်တဲ့ အပိုအကြောင်းအရာတွေကို ဖယ်ရှားပါ။\nပြီးရင် အောက်ပါအချက်တွေ ဖန်တီးပေးပါ။\nမှတ်မိလွယ်ပြီး ဆွဲဆောင်မှုရှိတဲ့ Product Name\nProduct ရဲ့ တန်ဖိုးကို ဖော်ပြတဲ့ ဝါကျတစ်ကြောင်း\nပါဝင်မယ့် အကြောင်းအရာအားလုံးရဲ့ တိကျတဲ့စာရင်း\nဝယ်ယူသူဘက်က ကြိုတင်ပြင်ဆင်ထားဖို့ လိုအပ်ချက်များ\nSupport ပေးနိုင်မယ့် အတိုင်းအတာနဲ့ ကန့်သတ်ချက်များ\nအခြေခံ Package တစ်ခုနဲ့ အပိုတန်ဖိုးရှိတဲ့ အဆင့်မြင့် Bundle တစ်ခုကို အကြံပြုပေးပါ။\nကျွန်တော် ပေးထားတဲ့ ပြိုင်ဘက် Product ဥပမာတွေ [competitor examples] ကို အခြေခံပြီး [currency] နဲ့ စမ်းသပ်သတ်မှတ်နိုင်မယ့် ဈေးနှုန်းတွေကို အကြံပြုပေးပါ။\nဈေးနှုန်းနဲ့ပတ်သက်တဲ့ ခန့်မှန်းချက်တွေကို သီးခြားဖော်ပြပါ။\nဝယ်ယူသူတွေရဲ့ Feedback အပေါ်မူတည်ပြီး ဘယ်အခြေအနေမှာ ဈေးတိုးသင့်သလဲ၊ လျှော့သင့်သလဲ၊ Package ပုံစံပြောင်းလဲသင့်သလဲဆိုတာ ရှင်းပြပါ။\nအထောက်အထားမရှိတဲ့ ပြိုင်ဘက်ဈေးနှုန်းနှိုင်းယှဉ်မှုတွေ၊ အကြောင်းပြချက်မရှိတဲ့ Bonus တန်ဖိုးတွေကို မဖန်တီးပါနဲ့။",
+        "inputs": [
+            {
+                "id": "deliverables",
+                "label": "ပေးအပ်မယ့် အကြောင်းအရာများ",
+                "type": "textarea",
+                "hint": "ဥပမာ - Workbook PDF, AI Tutor Prompt, Practice Tool"
+            },
+            {
+                "id": "buyer",
+                "label": "ဝယ်ယူသူ အမျိုးအစား",
+                "type": "text",
+                "hint": "ဥပမာ - Excel စသင်တဲ့ ရုံးဝန်ထမ်းများ"
+            },
+            {
+                "id": "outcome",
+                "label": "ရရှိစေမယ့် ရလဒ်",
+                "type": "textarea",
+                "hint": "ဥပမာ - ကိုယ့်အလုပ်အတွက် Report ကိုယ်တိုင် လုပ်နိုင်ခြင်း"
+            },
+            {
+                "id": "buyer time and tools",
+                "label": "ဝယ်ယူသူ လိုအပ်မယ့် အချိန်နဲ့ Tools",
+                "type": "text",
+                "hint": "ဥပမာ - တစ်ပတ် ၃ နာရီ၊ ကွန်ပျူတာ"
+            },
+            {
+                "id": "support limit",
+                "label": "Support ပေးနိုင်တဲ့ အတိုင်းအတာ",
+                "type": "text",
+                "hint": "ဥပမာ - Messenger ကနေ မေးခွန်းဖြေပေးမယ်"
+            },
+            {
+                "id": "currency",
+                "label": "ငွေကြေး အမျိုးအစား",
+                "type": "text",
+                "hint": "ဥပမာ - MMK / USD"
+            },
+            {
+                "id": "competitor examples",
+                "label": "ပြိုင်ဘက် Product ဥပမာများ",
+                "type": "textarea",
+                "hint": "မရှိရင် NONE လို့ ရေးပါ"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "၈။ Sales Page နဲ့ Launch Content တွေ ဖန်တီးပါ",
+        "desc": "Product တစ်ခု ဖန်တီးပြီးတာနဲ့ အဲဒီ Product ကို လူတွေ စိတ်ဝင်စားလာအောင် ကြော်ငြာစာသားနဲ့ ရောင်းချရေး Content တွေကိုပါ AI နဲ့ ရေးသားနိုင်ပါတယ်။",
+        "en": "Write sales copy for [product name] using our approved offer. Audience: [audience]. Price: [price]. Voice: [voice]. Available proof: [proof]. Create a sales page of up to 500 words covering the buyer’s specific problem, achievable outcome, how the product works, exact contents, prerequisites, price, five FAQs, and one clear purchase action. Then write three promotional posts: a useful mini-lesson, a product demonstration, and an objection answer. Add one launch email with three subject-line options. Use only supplied proof. Where proof is missing, suggest a sample page or demonstration. Avoid fabricated testimonials, income promises, and false urgency.",
+        "mm": "အတည်ပြုပြီးသား Product Offer ကို အသုံးပြုပြီး [product name] အတွက် Sales Copy တွေ ရေးသားပေးပါ။\nTarget Audience - [audience]\nPrice - [price]\nVoice - [voice]\nအသုံးပြုနိုင်တဲ့ အထောက်အထားများ - [proof]\nစကားလုံး ၅၀၀ ထက်မပိုတဲ့ Sales Page တစ်ခု ဖန်တီးပေးပါ။ အဲဒီထဲမှာ အောက်ပါအချက်တွေ ပါဝင်ရပါမယ်။\nဝယ်ယူသူတွေ ကြုံတွေ့နေရတဲ့ တိကျတဲ့ ပြဿနာ\nရရှိနိုင်မယ့် ရလဒ်\nProduct က ဘယ်လိုအလုပ်လုပ်သလဲ\nProduct ထဲမှာ ပါဝင်တဲ့ အကြောင်းအရာများ\nကြိုတင်လိုအပ်ချက်များ\nဈေးနှုန်း\nမေးလေ့ရှိတဲ့ မေးခွန်း (၅) ခုနဲ့ အဖြေများ\nဝယ်ယူဖို့ တိုက်တွန်းတဲ့ ရှင်းလင်းတဲ့ Call to Action တစ်ခု\nပြီးရင် Promotional Post (၃) ခု ရေးပေးပါ။\n၁။ အသုံးဝင်တဲ့ Mini Lesson တစ်ခု မျှဝေတဲ့ Post\n၂။ Product ကို လက်တွေ့အသုံးပြုပုံ ပြသတဲ့ Demonstration Post\n၃။ ဝယ်ယူဖို့ တွန့်ဆုတ်နေသူတွေရဲ့ ကန့်ကွက်မေးခွန်းတွေကို ဖြေရှင်းပေးတဲ့ Post\nဒါ့အပြင် Launch Email တစ်စောင်နဲ့ Subject Line ရွေးချယ်စရာ (၃) ခုကိုလည်း ဖန်တီးပေးပါ။\nကျွန်တော် ပေးထားတဲ့ တကယ့်အထောက်အထားတွေကိုသာ အသုံးပြုပါ။ အထောက်အထားမရှိသေးရင် Sample Page ဒါမှမဟုတ် Demonstration တစ်ခု ဖန်တီးပြသဖို့ အကြံပြုပါ။\nမရှိတဲ့ Customer Testimonial တွေ၊ ဝင်ငွေရရှိမယ်ဆိုတဲ့ အာမခံချက်တွေ၊ မမှန်ကန်တဲ့ အရေးပေါ်ဝယ်ယူရန် တိုက်တွန်းချက်တွေကို မဖန်တီးပါနဲ့။",
+        "inputs": [
+            {
+                "id": "product name",
+                "label": "Product Name",
+                "type": "text",
+                "hint": "ဥပမာ - Excel Workbook for Beginners"
+            },
+            {
+                "id": "audience",
+                "label": "Target Audience",
+                "type": "text",
+                "hint": "ဥပမာ - Excel စသင်သူများ"
+            },
+            {
+                "id": "price",
+                "label": "ရောင်းချမယ့် ဈေးနှုန်း",
+                "type": "text",
+                "hint": "ဥပမာ - 15,000 Ks"
+            },
+            {
+                "id": "voice",
+                "label": "ရေးသားပြောဆိုမှုပုံစံ",
+                "type": "text",
+                "hint": "ဥပမာ - friendly and simple"
+            },
+            {
+                "id": "proof",
+                "label": "အထောက်အထားများ",
+                "type": "textarea",
+                "hint": "တကယ့်ဥပမာ/ရလဒ်များ၊ မရှိရင် NONE"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "title": "၉။ ဝယ်ယူပြီးတာနဲ့ အလိုအလျောက် ပေးပို့နိုင်မယ့် System တစ်ခု တည်ဆောက်ပါ",
+        "desc": "ဝယ်ယူသူတစ်ယောက်က ငွေပေးချေပြီးတာနဲ့ Product ကို အလိုအလျောက် လက်ခံရရှိနိုင်ဖို့ Purchase & Delivery Workflow တစ်ခု ဖန်တီးနိုင်ပါတယ်။",
+        "en": "Help me set up an automatic purchase-and-delivery workflow for [product name] using [storefront] and [email tool]. Product files: [files]. Support contact: [support email]. Refund policy: [refund policy]. Map what happens after a successful payment: confirmation, file access, welcome instructions, and follow-up. Separate transactional messages from optional marketing emails. Draft the delivery email, quick-start message, a day-three progress check, and answers to five likely support questions. Give beginner setup instructions, checking current platform documentation where available and flagging anything unverified. Include tests for payment, mobile downloads, broken links, and missing emails, plus a 15-minute weekly maintenance checklist.",
+        "mm": "[product name] အတွက် [storefront] နဲ့ [email tool] ကို အသုံးပြုပြီး ဝယ်ယူမှုနဲ့ Product ပေးပို့မှုကို အလိုအလျောက် လုပ်ဆောင်နိုင်မယ့် Workflow တစ်ခု တည်ဆောက်ဖို့ ကူညီပေးပါ။\nProduct Files - [files]\nSupport Contact - [support email]\nRefund Policy - [refund policy]\nဝယ်ယူသူတစ်ယောက် အောင်မြင်စွာ ငွေပေးချေပြီးနောက် ဘာတွေ ဆက်လက်ဖြစ်ပေါ်မလဲဆိုတာ အဆင့်ဆင့် ရေးဆွဲပြပါ။\nPayment Confirmation ပေးပို့ခြင်း\nProduct File တွေ ရယူနိုင်အောင် Access ပေးခြင်း\nWelcome Instructions ပေးပို့ခြင်း\nနောက်ဆက်တွဲ ဆက်သွယ်မေးမြန်းခြင်း\nငွေပေးချေမှုနဲ့ သက်ဆိုင်တဲ့ Transactional Email တွေနဲ့ ရွေးချယ်စာရင်းသွင်းထားသူတွေဆီ ပို့မယ့် Marketing Email တွေကို သီးခြားခွဲခြားပါ။\nအောက်ပါ Message တွေကိုလည်း ရေးသားပေးပါ။\n၁။ Product ပေးပို့တဲ့ Delivery Email\n၂။ စတင်အသုံးပြုနည်း Quick-start Message\n၃။ သုံးရက်မြောက်နေ့မှာ တိုးတက်မှုကို မေးမြန်းတဲ့ Progress Check\n၄။ ဝယ်ယူသူတွေ မေးနိုင်ခြေရှိတဲ့ Support Questions (၅) ခုနဲ့ အဖြေများ\nBeginner တွေအတွက် နားလည်လွယ်တဲ့ Setup လုပ်နည်းကို ရေးပေးပါ။ လက်ရှိ Platform Documentation တွေ ရရှိနိုင်ရင် စစ်ဆေးအသုံးပြုပြီး အတည်မပြုနိုင်သေးတဲ့ အချက်တွေကို သီးခြားမှတ်သားပါ။\nနောက်ဆုံးမှာ အောက်ပါအချက်တွေကို စမ်းသပ်စစ်ဆေးနိုင်မယ့် Checklist ပါဝင်ရပါမယ်။\nPayment အောင်မြင်မှု ရှိ၊ မရှိ\nMobile Phone မှာ File Download လုပ်နိုင်၊ မလုပ်နိုင်\nBroken Link ရှိ၊ မရှိ\nEmail မရောက်ရှိတဲ့ ပြဿနာ ရှိ၊ မရှိ\nဒါ့အပြင် အပတ်စဉ် ၁၅ မိနစ်အတွင်း လုပ်ဆောင်နိုင်မယ့် System Maintenance Checklist တစ်ခုကိုလည်း ထည့်ပေးပါ။",
+        "inputs": [
+            {
+                "id": "product name",
+                "label": "Product Name",
+                "type": "text",
+                "hint": "ဥပမာ - Excel Workbook for Beginners"
+            },
+            {
+                "id": "storefront",
+                "label": "Storefront Platform",
+                "type": "text",
+                "hint": "ဥပမာ - Gumroad / Shopify"
+            },
+            {
+                "id": "email tool",
+                "label": "Email Tool",
+                "type": "text",
+                "hint": "ဥပမာ - Mailchimp / ConvertKit"
+            },
+            {
+                "id": "files",
+                "label": "Product ဖိုင်များ",
+                "type": "textarea",
+                "hint": "ဥပမာ - workbook.pdf, practice-tool.html"
+            },
+            {
+                "id": "support email",
+                "label": "ဆက်သွယ်ရန် Email",
+                "type": "text",
+                "hint": "ဥပမာ - support@example.com"
+            },
+            {
+                "id": "refund policy",
+                "label": "ငွေပြန်အမ်းမှု မူဝါဒ",
+                "type": "textarea",
+                "hint": "ဥပမာ - ၇ ရက်အတွင်း အပြည့်ပြန်အမ်းမယ်"
+            }
+        ]
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
