@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Multi-AI Facebook Content</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #166534; /* Forest Green */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #166534;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(22, 101, 52, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #166534;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #bbf7d0;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(22, 101, 52, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #166534;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #bbf7d0;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #bbf7d0;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #166534;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #166534;
+            box-shadow: 0 0 15px rgba(22, 101, 52, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #166534;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #166534;
+            box-shadow: 0 0 20px rgba(22, 101, 52, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #bbf7d0;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #166534;
+            box-shadow: 0 0 10px rgba(22, 101, 52, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #166534;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #166534;
+            border: 1px solid #166534;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #166534;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(22, 101, 52, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>💡 Prompt for Multi-AI Facebook Content</h1>
+        <p class="subtitle">Post ဘာတင်ရမလဲ မစဉ်းစားနဲ့တော့ — Audience ပြဿနာတွေကနေ Facebook Content ဖန်တီးနိုင်ဖို့ Prompt (5) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>💡 Post ဘာတင်ရမလဲ မစဉ်းစားနဲ့တော့</h2>
+        <p>Content ရေးဖို့ စိတ်ကူးမရလို့ ဘာတင်ရမှန်းမသိ ဖြစ်နေလို့ စိတ်မညစ်ပါနဲ့။ အဲဒီလိုအချိန်မျိုးမှာ Inspiration ကို စောင့်နေမယ့်အစား AI ကို အသုံးပြုပြီး ကိုယ့်ရဲ့ Audience တွေ နေ့စဉ်ကြုံတွေ့နေရတဲ့ အခက်အခဲတွေ၊ ဖြေရှင်းချင်နေတဲ့ ပြဿနာတွေကို ရှာဖွေလိုက်ပါ။ ပြီးရင် အဲဒီပြဿနာတွေကို အခြေခံပြီး လူတွေအတွက် တကယ်အသုံးဝင်တဲ့ Facebook Content တွေအဖြစ် ပြောင်းလဲဖန်တီးနိုင်ပါတယ်။ ဒီ Prompt (၅) မျိုးက ChatGPT, Gemini, Claude — ဘယ် AI နဲ့မဆို အသုံးပြုနိုင်ပါတယ်။</p>
+        <h2>🔥 Content Creator တွေအတွက် အကြံပြုချက်</h2>
+        <p>Content ရေးဖို့ စိတ်ကူးမရတဲ့အခါတိုင်း ဘာအကြောင်းအရာရေးရမလဲဆိုတာကိုပဲ ထိုင်စဉ်းစားနေစရာမလိုပါဘူး။ ကိုယ့်ရဲ့ Audience တွေ ဘာတွေခက်ခဲနေကြလဲ၊ ဘာတွေကို သိချင်နေကြလဲ၊ ဘယ်လိုပြဿနာတွေကို ဖြေရှင်းချင်နေကြလဲဆိုတာကို AI နဲ့ ရှာဖွေလိုက်ပါ။ အဲဒီကနေ Content Idea တွေ အများကြီး ရရှိလာနိုင်ပါတယ်။</p>
+        <h2>⚠️ သတိပြုရန်</h2>
+        <p>AI က ထုတ်ပေးတဲ့ အကြောင်းအရာတွေကို ပြင်ဆင်မှုမရှိဘဲ တိုက်ရိုက် Copy &amp; Paste လုပ်ပြီး တင်ဖို့မဟုတ်ပါဘူး။ AI ကို Research နဲ့ Idea ရှာဖွေတဲ့ Tool တစ်ခုအနေနဲ့ အသုံးချပြီး ကိုယ့်ရဲ့ အတွေးအမြင်၊ အတွေ့အကြုံနဲ့ ဖန်တီးနိုင်စွမ်းတွေကို ပေါင်းစပ်ရေးသားပါ။ လူတွေတကယ်ကြုံတွေ့နေရတဲ့ ပြဿနာကို ဖြေရှင်းပေးနိုင်တဲ့ Content တစ်ပုဒ်ဟာ စိတ်ကူးယဉ်ပြီး ရေးသားထားတဲ့ Post ဆယ်ပုဒ်ထက်တောင် ပိုပြီးတန်ဖိုးရှိနိုင်ပါတယ်။ ❤️</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ ကိုယ့် Audience တွေ ကြုံတွေ့နေရတဲ့ ပြဿနာတွေကို ရှာဖွေပါ",
+        "desc": "ကိုယ့် Niche ထဲက လူတွေ နေ့စဉ်ကြုံတွေ့နေရတဲ့ ပြဿနာ (၂၀) ခုကို AI ကို ရှာဖွေဖော်ထုတ်ခိုင်းပါ။",
+        "en": "Act as a professional content researcher. Identify 20 everyday problems people in the [niche] face. Focus on problems beginners frequently experience and want solutions to. For each problem, explain why it matters, how it affects them, and what kind of solution they are looking for. Prioritize real, relatable problems that can be turned into helpful social media content.",
+        "mm": "Professional Content Researcher တစ်ယောက်အနေနဲ့ တာဝန်ယူဆောင်ရွက်ပေးပါ။\n[niche] နဲ့ သက်ဆိုင်တဲ့ လူတွေ နေ့စဉ်ကြုံတွေ့နေရတဲ့ ပြဿနာ (၂၀) ခုကို ရှာဖွေဖော်ထုတ်ပေးပါ။\nအထူးသဖြင့် Beginner တွေ မကြာခဏကြုံတွေ့ရပြီး ဖြေရှင်းနည်းကို အမှန်တကယ်ရှာဖွေနေကြတဲ့ ပြဿနာတွေကို ဦးစားပေးပါ။\nပြဿနာတစ်ခုချင်းစီအတွက် အောက်ပါအချက်တွေကို ရှင်းပြပေးပါ။\nဘာကြောင့် ဒီပြဿနာက အရေးကြီးတာလဲ။\nဒီပြဿနာက သူတို့ရဲ့ နေ့စဉ်ဘဝ ဒါမှမဟုတ် လုပ်ငန်းအပေါ် ဘယ်လိုသက်ရောက်မှုရှိလဲ။\nသူတို့က ဘယ်လိုဖြေရှင်းနည်းမျိုးကို ရှာဖွေနေကြတာလဲ။\nSocial Media မှာ လူတွေဖတ်ရှုချင်စရာကောင်းပြီး တကယ်အသုံးဝင်တဲ့ Content တွေအဖြစ် ပြောင်းလဲဖန်တီးနိုင်မယ့် လက်တွေ့ကျပြီး လူအများနဲ့ သက်ဆိုင်တဲ့ ပြဿနာတွေကို ဦးစားပေးရွေးချယ်ပေးပါ။",
+        "inputs": [
+            {
+                "id": "niche",
+                "label": "ကိုယ့်ရဲ့ Niche",
+                "type": "text",
+                "hint": "ဥပမာ - online shop sellers / Excel beginners"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "၂။ ပြဿနာတွေကို Facebook Post Idea တွေအဖြစ် ပြောင်းလဲပါ",
+        "desc": "ရှာတွေ့ထားတဲ့ ပြဿနာတွေကို တစ်ခုချင်းစီ စိတ်ဝင်စားစရာကောင်းတဲ့ Facebook Post Idea တွေအဖြစ် ပြောင်းလဲပါ။",
+        "en": "Take these everyday problems: [problems]. Turn each one into an interesting Facebook post idea. Give every post a strong headline, an engaging opening, a useful solution, and a clear takeaway that encourages readers to engage, save, or share the post. Make the ideas practical, relatable, and easy to understand.",
+        "mm": "အောက်မှာ ဖော်ပြထားတဲ့ နေ့စဉ်ကြုံတွေ့နေရတဲ့ ပြဿနာတွေကို အသုံးပြုပြီး စိတ်ဝင်စားစရာကောင်းတဲ့ Facebook Post Idea တွေအဖြစ် တစ်ခုချင်းစီ ပြောင်းလဲဖန်တီးပေးပါ။\n[problems]\nPost တစ်ခုချင်းစီမှာ အောက်ပါအချက်တွေ ပါဝင်ရပါမယ်။\nStrong Headline: စာဖတ်သူရဲ့ အာရုံကို ချက်ချင်းဖမ်းစားနိုင်မယ့် ခေါင်းစဉ်။\nEngaging Opening: ဆက်လက်ဖတ်ရှုချင်စိတ်ဖြစ်လာစေမယ့် စိတ်ဝင်စားဖွယ် အဖွင့်စာသား။\nUseful Solution: အဲဒီပြဿနာကို ဖြေရှင်းနိုင်မယ့် လက်တွေ့အသုံးဝင်တဲ့ နည်းလမ်း။\nClear Takeaway: စာဖတ်သူအနေနဲ့ အဓိကမှတ်သားသွားသင့်တဲ့ အချက်။\nစာဖတ်သူတွေက Post ကို ဖတ်ပြီးနောက် Comment ရေးချင်လာစေဖို့၊ Save လုပ်ထားချင်စေဖို့၊ တခြားသူတွေဆီ Share လုပ်ချင်စေဖို့ ဆွဲဆောင်မှုရှိအောင် ဖန်တီးပေးပါ။\nအကြံပြုချက်တွေဟာ လက်တွေ့အသုံးချနိုင်ပြီး လူတိုင်းနားလည်လွယ်တဲ့ ပုံစံမျိုးဖြစ်ရပါမယ်။",
+        "inputs": [
+            {
+                "id": "problems",
+                "label": "နေ့စဉ်ကြုံတွေ့နေရတဲ့ ပြဿနာများ",
+                "type": "textarea",
+                "hint": "Prompt ၁ က ရလာတဲ့ ပြဿနာတွေ ကူးထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "၃။ လူတွေ မကြာခဏလုပ်မိတဲ့ အမှားတွေကို Educational Post တွေအဖြစ် ဖန်တီးပါ",
+        "desc": "Topic တစ်ခုနဲ့ ပတ်သက်ပြီး လူတွေ မကြာခဏလုပ်မိတဲ့ အမှား (၁၀) ခုကို Educational Post တွေအဖြစ် ပြောင်းလဲပါ။",
+        "en": "Identify 10 common mistakes people make when dealing with [topic]. Turn each mistake into an educational Facebook post that explains why the mistake happens, what problems it causes, and how to avoid it. Include a catchy headline, a relatable example, and a practical tip for each post. Make the content beginner-friendly and valuable.",
+        "mm": "[topic] နဲ့ ပတ်သက်ပြီး လူတွေ မကြာခဏလုပ်မိတတ်တဲ့ အမှား (၁၀) ခုကို ရှာဖွေဖော်ထုတ်ပေးပါ။\nအဲဒီအမှားတစ်ခုချင်းစီကို အသိပညာပေးနိုင်တဲ့ Educational Facebook Post တွေအဖြစ် ပြောင်းလဲရေးသားပေးပါ။\nPost တစ်ခုချင်းစီမှာ အောက်ပါအချက်တွေ ပါဝင်ရပါမယ်။\nCatchy Headline: စိတ်ဝင်စားစရာကောင်းပြီး ဖတ်ချင်စိတ်ဖြစ်စေမယ့် ခေါင်းစဉ်။\nWhy It Happens: အဲဒီအမှားကို ဘာကြောင့် လုပ်မိကြတာလဲ။\nProblems It Causes: အဲဒီအမှားကြောင့် ဘယ်လိုအခက်အခဲတွေ ဖြစ်ပေါ်လာနိုင်လဲ။\nRelatable Example: စာဖတ်သူတွေ ကိုယ်တိုင်ကြုံဖူးနိုင်တဲ့ လက်တွေ့ဥပမာ။\nHow to Avoid It: အဲဒီအမှားမျိုး ထပ်မဖြစ်အောင် ဘယ်လိုရှောင်ရှားနိုင်မလဲ။\nPractical Tip: ချက်ချင်းအသုံးချနိုင်မယ့် အသုံးဝင်တဲ့ အကြံပြုချက်။\nContent တွေကို Beginner တွေပါ နားလည်လွယ်စေမယ့် ရိုးရှင်းတဲ့ အသုံးအနှုန်းတွေနဲ့ ရေးသားပေးပြီး စာဖတ်သူတွေအတွက် တကယ်တန်ဖိုးရှိတဲ့ အသိပညာတွေ ရရှိစေဖို့ ဦးစားပေးပါ။",
+        "inputs": [
+            {
+                "id": "topic",
+                "label": "ကိုယ်ရေးသားလိုတဲ့ Topic",
+                "type": "text",
+                "hint": "ဥပမာ - online selling / Excel formulas"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "၄။ ပြဿနာတစ်ခုတည်းကနေ Content Format အမျိုးမျိုး ဖန်တီးပါ",
+        "desc": "ပြဿနာတစ်ခုတည်းကို Tutorial, Tips, Common Mistakes, Video Script, Engagement Post ဆိုပြီး Format (၅) မျိုး ပြောင်းလဲပါ။",
+        "en": "Take this problem: [problem]. Turn it into 5 different Facebook content formats:\nA step-by-step tutorial.\nA list of helpful tips.\nA common-mistakes post.\nA short-form video script.\nA question-based engagement post.\nFor each format, create a compelling headline, an engaging opening, and valuable content. Make each version unique while keeping the core message consistent. Optimize the content for Facebook engagement and audience retention.",
+        "mm": "အောက်မှာ ဖော်ပြထားတဲ့ ပြဿနာတစ်ခုတည်းကို အခြေခံပြီး မတူညီတဲ့ Facebook Content Format (၅) မျိုးအဖြစ် ပြောင်းလဲဖန်တီးပေးပါ။\n[problem]\nဖန်တီးပေးရမယ့် Content Format တွေကတော့ -\n1. Step-by-Step Tutorial: ပြဿနာကို အဆင့်ဆင့် ဘယ်လိုဖြေရှင်းရမလဲဆိုတာ ရှင်းပြထားတဲ့ သင်ခန်းစာပုံစံ။\n2. List of Helpful Tips: အသုံးဝင်တဲ့ အကြံပြုချက်တွေကို အချက်အလက်လိုက် စုစည်းဖော်ပြထားတဲ့ ပုံစံ။\n3. Common Mistakes Post: လူတွေ မကြာခဏလုပ်မိတဲ့ အမှားတွေနဲ့ အဲဒီအမှားတွေကို ဘယ်လိုရှောင်ရှားရမလဲဆိုတာ ရှင်းပြထားတဲ့ ပုံစံ။\n4. Short-Form Video Script: Facebook Reels အတွက် သင့်တော်တဲ့ ဗီဒီယိုတို Script ပုံစံ။\n5. Question-Based Engagement Post: စာဖတ်သူတွေ ကိုယ်တိုင်ပါဝင်ဖြေဆိုချင်လာစေမယ့် မေးခွန်းအခြေပြု Post ပုံစံ။\nFormat တစ်ခုချင်းစီအတွက် စိတ်ဝင်စားဖွယ် Headline၊ ဆက်လက်ဖတ်ရှုချင်စေမယ့် Opening နဲ့ တကယ်အသုံးဝင်တဲ့ အကြောင်းအရာတွေ ထည့်သွင်းရေးသားပေးပါ။\nContent တစ်ခုနဲ့တစ်ခု တင်ပြပုံမတူညီစေဘဲ အဓိကပေးချင်တဲ့ Message ကတော့ တစ်သမတ်တည်းဖြစ်နေပါစေ။\nFacebook မှာ Engagement ကောင်းစေပြီး စာဖတ်သူတွေ အဆုံးအထိ ဖတ်ရှုကြည့်ရှုချင်လာစေမယ့် ပုံစံမျိုး ဖန်တီးပေးပါ။",
+        "inputs": [
+            {
+                "id": "problem",
+                "label": "ပြဿနာ",
+                "type": "textarea",
+                "hint": "ဥပမာ - Page reach ကျသွားတာ"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "၅။ ပြဿနာတစ်ခုကို အခြေခံပြီး ပြည့်စုံတဲ့ ဖြေရှင်းချက်ပါဝင်တဲ့ Post တစ်ပုဒ် ဖန်တီးပါ",
+        "desc": "ပြဿနာတစ်ခုကို Headline ကနေ CTA အထိ ဖွဲ့စည်းပုံပြည့်စုံတဲ့ Facebook Post တစ်ပုဒ်အဖြစ် ရေးသားပါ။",
+        "en": "Act as an experienced Facebook content creator. Write a helpful Facebook post about this problem: [problem].\nStructure the post with:\nA powerful, attention-grabbing headline.\nA relatable opening that highlights the reader's pain point.\nA clear explanation of the problem and why it matters.\nPractical, step-by-step solutions readers can apply immediately.\nA real-world example or actionable tip.\nA memorable conclusion with a clear takeaway.\nA natural call-to-action (CTA) that encourages comments, saves, or shares.\nUse a conversational tone, simple language, and short paragraphs. Avoid generic advice, unnecessary filler, and exaggerated claims. Make the post genuinely helpful, informative, and engaging for the target audience.",
+        "mm": "အတွေ့အကြုံရှိတဲ့ Facebook Content Creator တစ်ယောက်အနေနဲ့ တာဝန်ယူပြီး အောက်မှာဖော်ပြထားတဲ့ ပြဿနာနဲ့ ပတ်သက်တဲ့ အသုံးဝင်ပြီး အကျိုးရှိစေမယ့် Facebook Post တစ်ပုဒ်ကို ပြည့်ပြည့်စုံစုံ ရေးသားပေးပါ။\n[problem]\nPost ကို အောက်ပါဖွဲ့စည်းပုံအတိုင်း ရေးသားပေးပါ။\nPowerful Headline: စာဖတ်သူရဲ့ အာရုံကို ချက်ချင်းဖမ်းစားနိုင်ပြီး ဆက်ဖတ်ချင်စိတ်ဖြစ်စေမယ့် ခေါင်းစဉ်။\nRelatable Opening: စာဖတ်သူကိုယ်တိုင် ကြုံတွေ့နေရတဲ့ အခက်အခဲကို ထိထိမိမိ ဖော်ပြပေးနိုင်မယ့် အဖွင့်စာသား။\nProblem Explanation: ပြဿနာရဲ့ အကြောင်းရင်းနဲ့ ဘာကြောင့် အရေးကြီးတယ်ဆိုတာကို ရှင်းလင်းစွာ ဖော်ပြပေးပါ။\nStep-by-Step Solutions: စာဖတ်သူတွေ ချက်ချင်းလက်တွေ့အသုံးချနိုင်မယ့် ဖြေရှင်းနည်းတွေကို အဆင့်ဆင့် ရှင်းပြပေးပါ။\nReal-World Example or Actionable Tip: လက်တွေ့ဘဝနဲ့ ဆက်စပ်တဲ့ ဥပမာတစ်ခု ဒါမှမဟုတ် ချက်ချင်းအသုံးချနိုင်မယ့် အကြံပြုချက်တစ်ခု ထည့်ပေးပါ။\nMemorable Conclusion: အဓိကမှတ်သားသွားသင့်တဲ့ အချက်ကို ထိထိမိမိ အဆုံးသတ်ပေးပါ။\nNatural Call-to-Action (CTA): စာဖတ်သူတွေ Comment ရေးဖို့၊ Save လုပ်ထားဖို့ ဒါမှမဟုတ် တခြားသူတွေဆီ Share လုပ်ဖို့ သဘာဝကျကျ တိုက်တွန်းပေးပါ။\nစကားပြောသလို သဘာဝကျတဲ့ ရေးဟန်၊ ရိုးရှင်းတဲ့ အသုံးအနှုန်းနဲ့ စာပိုဒ်တိုလေးတွေကို အသုံးပြုပေးပါ။\nယေဘုယျဆန်တဲ့ အကြံပြုချက်တွေ၊ မလိုအပ်တဲ့ စကားလုံးဖြည့်စွက်မှုတွေနဲ့ အလွန်အကျွံ ချဲ့ကားပြောဆိုမှုတွေကို ရှောင်ကြဉ်ပါ။\nအဓိကရည်ရွယ်ချက်ကတော့ သတ်မှတ်ထားတဲ့ Target Audience အတွက် တကယ်အသုံးဝင်ပြီး ဗဟုသုတရစေကာ စိတ်ဝင်စားဖွယ်ကောင်းတဲ့ Facebook Post တစ်ပုဒ် ဖြစ်လာစေဖို့ပါ။",
+        "inputs": [
+            {
+                "id": "problem",
+                "label": "ပြဿနာ",
+                "type": "textarea",
+                "hint": "ဥပမာ - Page reach ကျသွားတာ"
+            }
+        ]
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
