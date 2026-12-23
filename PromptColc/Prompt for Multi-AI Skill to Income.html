@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Multi-AI Skill to Income</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #b45309; /* Amber Brown */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #b45309;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(180, 83, 9, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #b45309;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #fde68a;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(180, 83, 9, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #b45309;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #fde68a;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #fde68a;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #b45309;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #b45309;
+            box-shadow: 0 0 15px rgba(180, 83, 9, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #b45309;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #b45309;
+            box-shadow: 0 0 20px rgba(180, 83, 9, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fde68a;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #b45309;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #b45309;
+            box-shadow: 0 0 10px rgba(180, 83, 9, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #b45309;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #b45309;
+            border: 1px solid #b45309;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #b45309;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(180, 83, 9, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>💰 Prompt for Multi-AI Skill to Income</h1>
+        <p class="subtitle">Skill တစ်ခုကို ဝင်ငွေအဖြစ် ပြောင်းလဲနိုင်ဖို့ Prompt (7) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>💰 $500 တန် Online Course တွေထက် အသုံးဝင်နိုင်တဲ့ Prompt (၇) ခု</h2>
+        <p>ဘာမှမရှိတဲ့အခြေအနေကနေ Online ပေါ်မှာ ပထမဆုံး ဝင်ငွေကို ဘယ်လိုရှာမလဲ — ဒီမေးခွန်းကို AI ကို မေးကြည့်တဲ့အခါ ပြန်ရလာတဲ့အဖြေက ဒေါ်လာရာနဲ့ချီပေးပြီး တက်ရတဲ့ Online Course အများစုထက်တောင် ပိုအသုံးဝင်နေပါတယ်။ ကိုယ်ပိုင်လုပ်ငန်းစချင်သူတွေ၊ Freelancing လုပ်ချင်သူတွေ၊ Online ကနေ ဝင်ငွေရှာချင်သူတွေအတွက် အရမ်းအသုံးဝင်မယ့် Prompt (၇) ခုပါ။ ChatGPT, Gemini, Claude — AI တစ်ခုခုမှာ တစ်ခုချင်းစီကို Copy ယူပြီး ကိုယ့်အခြေအနေနဲ့ကိုက်ညီအောင် အသုံးပြုကြည့်နိုင်ပါတယ်။</p>
+        <h2>🔥 အရေးကြီးဆုံးအချက်က ဘာလဲ</h2>
+        <p>Online ကနေ ဝင်ငွေရှာဖို့ အရင်းအနှီးအများကြီး၊ ကိုယ်ပိုင် Website ကြီးတစ်ခု ဒါမှမဟုတ် အဆင့်မြင့်နည်းပညာတွေ အားလုံးရှိနေဖို့ မလိုအပ်ပါဘူး။ ကိုယ်တတ်ကျွမ်းတဲ့ Skill တစ်ခုကို ရှာဖွေပါ။ အဲဒီ Skill ကို လိုအပ်နေတဲ့ Customer ကို ရှာပါ။ ရှင်းလင်းတဲ့ Offer တစ်ခု ဖန်တီးပြီး တကယ်ရောင်းချကြည့်ပါ။ AI က သင့်အစား ငွေရှာပေးမှာ မဟုတ်ပေမယ့် ဘယ်ကနေစရမလဲ၊ ဘယ်လိုလုပ်ရမလဲဆိုတာကို လမ်းညွှန်ပေးနိုင်ပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ ကိုယ်ရောင်းချနိုင်တဲ့ Skill ကို ရှာဖွေပါ (Find the Skill)",
+        "desc": "ကိုယ်တတ်ကျွမ်းထားတဲ့အရာတွေထဲက ဘယ်အရာတွေကို ဝန်ဆောင်မှုအဖြစ် ရောင်းချနိုင်မလဲဆိုတာ ရှာဖွေဖို့ပါ။",
+        "en": "Here's what I'm good at: [list]. What do people pay for that matches this? Give me 5 services I can sell this week.",
+        "mm": "ကျွန်တော် ကျွမ်းကျင်တတ်မြောက်ထားတဲ့အရာတွေကတော့ [list] ဖြစ်ပါတယ်။ ဒီကျွမ်းကျင်မှုတွေနဲ့ ကိုက်ညီပြီး လူတွေက ငွေပေးချေဝယ်ယူလိုတဲ့ ဝန်ဆောင်မှုတွေက ဘာတွေလဲ။ ဒီတစ်ပတ်အတွင်း စတင်ရောင်းချနိုင်မယ့် ဝန်ဆောင်မှု ၅ မျိုးကို ဖော်ပြပေးပါ။",
+        "inputs": [
+            {
+                "id": "list",
+                "label": "ကိုယ်တတ်ကျွမ်းတဲ့အရာတွေ (List)",
+                "type": "textarea",
+                "hint": "ဥပမာ - graphic design, video editing, Excel"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "၂။ ဝယ်ယူမယ့် Customer ကို ရှာဖွေပါ (Find the Buyer)",
+        "desc": "ကိုယ်ရောင်းချမယ့် ဝန်ဆောင်မှုကို ဘယ်သူတွေက တကယ်လိုအပ်နေပြီး ငွေပေးချေဝယ်ယူနိုင်သလဲဆိုတာ သိဖို့ပါ။",
+        "en": "I want to sell [service]. Who has the money and the pain for this? Give me 10 types of buyers and where to find each one.",
+        "mm": "ကျွန်တော်က [service] ကို ရောင်းချချင်ပါတယ်။ ဒီဝန်ဆောင်မှုကို လိုအပ်နေပြီး ငွေပေးချေဝယ်ယူနိုင်တဲ့ Customer တွေက ဘယ်သူတွေလဲ။ အလားအလာရှိတဲ့ ဝယ်ယူသူအုပ်စု ၁၀ မျိုးနဲ့ တစ်မျိုးချင်းစီကို ဘယ်နေရာတွေမှာ ရှာဖွေနိုင်မလဲဆိုတာ ဖော်ပြပေးပါ။",
+        "inputs": [
+            {
+                "id": "service",
+                "label": "Service (ရောင်းချမယ့်ဝန်ဆောင်မှု)",
+                "type": "text",
+                "hint": "ဥပမာ - logo design service"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "၃။ ဆွဲဆောင်မှုရှိတဲ့ Offer တစ်ခု တည်ဆောက်ပါ (Build the Offer)",
+        "desc": "ကိုယ့်ဝန်ဆောင်မှုကို Customer တွေ နားလည်လွယ်ပြီး ဝယ်ယူချင်လာအောင် ရှင်းလင်းတဲ့ Offer တစ်ခု ဖန်တီးဖို့ပါ။",
+        "en": "Turn [service] into one clear offer: what they get, how fast, and a price. Make it so simple a stranger says yes in 10 seconds.",
+        "mm": "[service] ကို Customer တွေ ချက်ချင်းနားလည်နိုင်မယ့် ရှင်းလင်းတိကျတဲ့ Offer တစ်ခုအဖြစ် ပြောင်းလဲပေးပါ။ ဘာတွေ ရရှိမလဲ၊ ဘယ်လောက်အချိန်အတွင်း အပြီးဆောင်ရွက်ပေးမလဲ၊ ဘယ်လောက်ကျသင့်မလဲဆိုတာ ထည့်သွင်းဖော်ပြပေးပါ။ ပထမဆုံးအကြိမ် တွေ့ဖူးတဲ့သူတစ်ယောက်တောင် ၁၀ စက္ကန့်အတွင်း နားလည်ပြီး ဝယ်ယူချင်လာလောက်အောင် ရိုးရှင်းဆွဲဆောင်မှုရှိအောင် ဖန်တီးပေးပါ။",
+        "inputs": [
+            {
+                "id": "service",
+                "label": "Service (ဝန်ဆောင်မှုအမည်)",
+                "type": "text",
+                "hint": "ဥပမာ - logo design service"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "၄။ Customer ဆီ ပို့မယ့် Sales Pitch ရေးပါ (Write the Pitch)",
+        "desc": "ကိုယ့်ဝန်ဆောင်မှုကို Customer တွေဆီ စိတ်ဝင်စားလာအောင် ဘယ်လိုစတင်မိတ်ဆက်ရမလဲဆိုတာ ရေးခိုင်းဖို့ပါ။",
+        "en": "Write a 4-sentence DM to [buyer type] offering [service]. No hype. Start with a problem they have, not about me.",
+        "mm": "[buyer type] တွေဆီ [service] ကို မိတ်ဆက်ကမ်းလှမ်းဖို့ စာကြောင်း ၄ ကြောင်းပါဝင်တဲ့ DM တစ်စောင် ရေးပေးပါ။ အလွန်အကျွံ ကြော်ငြာသလို မဖြစ်စေပါနဲ့။ ကိုယ့်အကြောင်းနဲ့ စမရေးဘဲ Customer တွေ လက်ရှိကြုံတွေ့နေရတဲ့ ပြဿနာတစ်ခုကို ထောက်ပြပြီး စတင်ရေးသားပေးပါ။",
+        "inputs": [
+            {
+                "id": "buyer type",
+                "label": "Buyer Type (Customer အမျိုးအစား)",
+                "type": "text",
+                "hint": "ဥပမာ - online shop owners"
+            },
+            {
+                "id": "service",
+                "label": "Service (ရောင်းချမယ့်ဝန်ဆောင်မှု)",
+                "type": "text",
+                "hint": "ဥပမာ - logo design service"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "၅။ Customer က ငြင်းဆိုလာရင် ဘယ်လိုတုံ့ပြန်မလဲ (Handle the \"No\")",
+        "desc": "Customer က ကိုယ့် Offer ကို ငြင်းဆိုလာတဲ့အခါ ဆက်ဆံရေးမပျက်စေဘဲ နောက်ထပ်အခွင့်အရေးရနိုင်အောင် တုံ့ပြန်နည်း ရှာဖွေဖို့ပါ။",
+        "en": "A buyer said: [objection]. Give me 3 replies that respect them and keep the door open.",
+        "mm": "ဝယ်ယူသူတစ်ယောက်က ကျွန်တော်ရဲ့ Offer ကို [objection] ဆိုပြီး ငြင်းဆိုလာပါတယ်။ သူတို့ရဲ့ ဆုံးဖြတ်ချက်ကို လေးစားမှုပြသရင်း နောင်တစ်ချိန်မှာ ပြန်လည်ပူးပေါင်းဆောင်ရွက်နိုင်မယ့် အခွင့်အရေးကိုလည်း မပိတ်သွားစေတဲ့ ယဉ်ကျေးပြီး သဘာဝကျတဲ့ တုံ့ပြန်စာ ၃ မျိုး ရေးပေးပါ။",
+        "inputs": [
+            {
+                "id": "objection",
+                "label": "Objection (ငြင်းဆိုတဲ့အကြောင်းပြချက်)",
+                "type": "textarea",
+                "hint": "ဥပမာ - စျေးများတယ်၊ နောက်မှလုပ်မယ်"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "၆။ ကိုယ့်အလုပ်အတွက် ယုံကြည်မှုရစေမယ့် သက်သေ ဖန်တီးပါ (Get Proof Fast)",
+        "desc": "Client မရှိသေးတဲ့သူတွေအနေနဲ့ ကိုယ့်ဝန်ဆောင်မှုအပေါ် ယုံကြည်မှုရစေမယ့် Testimonial တွေ ဘယ်လိုရယူနိုင်မလဲဆိုတာ စီစဉ်ဖို့ပါ။",
+        "en": "I have no clients yet. Give me a plan to get 3 testimonials in 14 days, even if I work free at first.",
+        "mm": "ကျွန်တော်မှာ လက်ရှိအချိန်အထိ Client မရှိသေးပါဘူး။ ပထမပိုင်းမှာ အခမဲ့ ဝန်ဆောင်မှုပေးရမယ်ဆိုရင်တောင် ရပါတယ်။ ၁၄ ရက်အတွင်း ကိုယ့်အလုပ်နဲ့ပတ်သက်တဲ့ ယုံကြည်စိတ်ချရတဲ့ Testimonial ၃ ခု ရရှိလာနိုင်ဖို့ လက်တွေ့လုပ်ဆောင်နိုင်မယ့် အစီအစဉ်တစ်ခု ရေးဆွဲပေးပါ။",
+        "inputs": []
+    },
+    {
+        "id": 7,
+        "title": "၇။ ပထမဆုံးတစ်ပတ်အတွက် Action Plan ရေးဆွဲပါ (Plan the Week)",
+        "desc": "စဉ်းစားနေရုံနဲ့ အချိန်မကုန်စေဘဲ လက်တွေ့စတင်လုပ်ဆောင်နိုင်ဖို့ပါ။",
+        "en": "Make my first-week plan: 5 actions a day, in order, under 2 hours. Focus on talking to buyers, not building stuff.",
+        "mm": "ကျွန်တော်ရဲ့ ပထမဆုံးတစ်ပတ်အတွက် လက်တွေ့လုပ်ဆောင်ရမယ့် Action Plan တစ်ခု ရေးဆွဲပေးပါ။ တစ်နေ့ကို လုပ်ဆောင်ရမယ့် အလုပ် ၅ ခုစီကို ဦးစားပေးအစီအစဉ်အလိုက် ဖော်ပြပေးပါ။ တစ်နေ့တာအတွက် စုစုပေါင်း အချိန် ၂ နာရီထက် မပိုစေရပါဘူး။ အဓိကအားဖြင့် Customer တွေနဲ့ ဆက်သွယ်ပြောဆိုခြင်း၊ ဝယ်ယူသူရှာဖွေခြင်းတွေကို ဦးစားပေးပါ။ အချိန်ကုန်ခံပြီး အဆင်သင့်မဖြစ်သေးတဲ့ အရာတွေကို တည်ဆောက်နေတာမျိုးထက် လက်တွေ့ရောင်းချနိုင်ဖို့ အာရုံစိုက်ပေးပါ။",
+        "inputs": []
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
