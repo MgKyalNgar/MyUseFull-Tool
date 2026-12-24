@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Useful Tools">
+    <link rel="apple-touch-icon" href="../icon-192x192.png">
+    <title>Multi-AI Grammar & Writing</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            z-index: 100;
+            border-bottom: 1px solid #be185d; /* Pink Rose */
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #be185d;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(190, 24, 93, 0.3);
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .global-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        input[type="radio"] {
+            accent-color: #be185d;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ----- Remark (Sticky Header အပြင်ဘက်၊ Scroll လုပ်လို့ရသော အပိုင်း) ----- */
+        .remark-container {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .remark {
+            color: #fbcfe8;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 15px;
+            background: rgba(190, 24, 93, 0.1);
+            border-radius: 8px;
+            border: 1px dashed #be185d;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .remark h2 {
+            color: #fbcfe8;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .remark ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .remark li {
+            margin-bottom: 6px;
+        }
+
+        .remark li b {
+            color: #fbcfe8;
+        }
+
+        /* ----- Accordion List Container ----- */
+        .accordion-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* ----- Accordion Item ----- */
+        .accordion-item {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-left: 4px solid #be185d;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #be185d;
+            box-shadow: 0 0 15px rgba(190, 24, 93, 0.1);
+        }
+
+        /* ----- Accordion Header (Clickable) ----- */
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: rgba(39, 39, 42, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .acc-title {
+            color: #fafafa;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .acc-desc {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .acc-icon {
+            color: #be185d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active {
+            border-color: #be185d;
+            box-shadow: 0 0 20px rgba(190, 24, 93, 0.15);
+        }
+
+        /* ----- Accordion Body ----- */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #0f172a;
+        }
+
+        .body-inner {
+            padding: 25px 20px;
+            border-top: 1px dashed #3f3f46;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fbcfe8;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea.input-textarea {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #be185d;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        textarea.input-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea.input-textarea:focus {
+            border-color: #be185d;
+            box-shadow: 0 0 10px rgba(190, 24, 93, 0.2);
+        }
+
+        textarea.output-area {
+            width: 100%;
+            height: 220px;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            color: #fafafa;
+            padding: 15px;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        textarea.output-area:focus {
+            border-color: #be185d;
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: #be185d;
+            border: 1px solid #be185d;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #be185d;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(190, 24, 93, 0.4);
+        }
+
+        /* ----- Responsive (ဖုန်းစခရင်) ----- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header-container {
+                padding: 15px 12px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .remark {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .accordion-header {
+                padding: 15px;
+            }
+
+            .acc-title {
+                font-size: 1rem;
+            }
+
+            .acc-desc {
+                font-size: 0.85rem;
+            }
+
+            .body-inner {
+                padding: 20px 12px;
+            }
+
+            textarea.output-area {
+                height: 180px;
+            }
+
+            button {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>✒️ Prompt for Multi-AI Grammar & Writing</h1>
+        <p class="subtitle">Grammar နဲ့ Writing ကို Professional ကျအောင် ပြင်ဆင်နိုင်ဖို့ Prompt (7) မျိုး</p>
+        <div class="global-options">
+            <label class="radio-btn">
+                <input type="radio" name="language" value="mm" checked> Myanmar Prompt
+            </label>
+            <label class="radio-btn">
+                <input type="radio" name="language" value="en"> English Prompt
+            </label>
+        </div>
+    </div>
+
+    <!-- Scrollable Remark Area -->
+    <div class="remark-container">
+        <div class="remark">
+        <h2>🚨 "Fix my grammar and writing" လို့ပဲ ခိုင်းနေတုန်းလား</h2>
+        <p>လူအများစုက AI ကို စာလုံးပေါင်းမှားတာ၊ Grammar မှားတာတွေ ပြင်ခိုင်းတဲ့အခါ ရိုးရိုးရှင်းရှင်းပဲ ခိုင်းတတ်ကြပါတယ်။ ဒါပေမဲ့ ကိုယ်လိုချင်တဲ့ Writing Style၊ Tone၊ Clarity နဲ့ Structure တွေကိုပါ တိတိကျကျ သတ်မှတ်ပေးနိုင်ရင် ပိုပြီး Professional ကျတဲ့ ရလဒ်တွေ ရရှိနိုင်ပါတယ်။ ဒီ Prompt (၇) ခုကို ChatGPT, Gemini, Claude — AI တစ်ခုခုမှာ တိုက်ရိုက် Copy & Paste လုပ်ပြီး အသုံးပြုနိုင်ပါတယ်။</p>
+        <h2>💡 သိထားသင့်တဲ့ အချက်</h2>
+        <p>Prompt တစ်ခုတည်းကိုပဲ အမြဲသုံးနေစရာမလိုပါဘူး။ Business Email ရေးမယ်ဆိုရင် No. 5၊ Facebook Post နဲ့ Social Media Content တွေအတွက်ဆိုရင် No. 3 သို့မဟုတ် No. 6၊ စာသားကို တိုတိုနဲ့ ထိထိမိမိ ဖြစ်စေချင်ရင် No. 4၊ ရှိပြီးသားစာသားကို အပြည့်အဝ ပြုပြင်ချင်ရင် No. 1 စသဖြင့် ကိုယ်လိုချင်တဲ့ ရလဒ်အပေါ်မူတည်ပြီး ရွေးချယ်အသုံးပြုနိုင်ပါတယ်။ မှတ်ထားပါ — AI ကို ဘယ်လိုခိုင်းသလဲဆိုတာက ရလာမယ့် Result ရဲ့ အရည်အသွေးကို အများကြီး သက်ရောက်မှုရှိပါတယ်။</p>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const promptData = [
+    {
+        "id": 1,
+        "title": "၁။ The Professional Editor",
+        "desc": "Professional Editor တစ်ယောက်လို စာသားကို ပြင်ဆင်ပေးရန်",
+        "en": "Act as a professional editor and rewrite the following text to correct grammar, typos, punctuation, and clarity. Keep my original meaning but improve structure and readability dramatically. Here is the text: [paste text].",
+        "mm": "Professional Editor တစ်ယောက်အနေနဲ့ အောက်ပါစာသားကို Grammar အမှားများ၊ စာလုံးပေါင်းအမှားများ၊ Punctuation အမှားများနဲ့ နားလည်ရခက်တဲ့ အသုံးအနှုန်းတွေကို ပြင်ဆင်ပြီး ပြန်လည်ရေးသားပေးပါ။ မူရင်းအဓိပ္ပာယ်ကို မပြောင်းလဲစေဘဲ စာသားဖွဲ့စည်းပုံနဲ့ ဖတ်ရှုရလွယ်ကူမှုကို သိသိသာသာ ပိုမိုကောင်းမွန်အောင် ပြုပြင်ပေးပါ။ ပြင်ဆင်ရမယ့် စာသားကတော့ - [paste text]",
+        "inputs": [
+            {
+                "id": "paste text",
+                "label": "Paste Text (ကိုယ့်စာသား)",
+                "type": "textarea",
+                "hint": "ပြင်ချင်တဲ့ စာသားကို ဒီမှာ ထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "၂။ The Grammar + Tone Perfection",
+        "desc": "Grammar နဲ့ Tone ကို အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ရန်",
+        "en": "Fix all grammar, typos, and awkward phrasing in this text: [paste text]. Then rewrite it in a clean, professional tone that sounds polished, confident, and mistake-free without changing my message.",
+        "mm": "ဒီစာသားထဲမှာရှိတဲ့ Grammar အမှားတွေ၊ စာလုံးပေါင်းအမှားတွေနဲ့ ဖတ်ရတာ အဆင်မပြေတဲ့ အသုံးအနှုန်းအားလုံးကို ပြင်ဆင်ပေးပါ။ ပြီးရင် မူရင်းပြောချင်တဲ့ အကြောင်းအရာကို မပြောင်းလဲစေဘဲ သပ်ရပ်ပြီး Professional ကျတဲ့ အသုံးအနှုန်း၊ ယုံကြည်မှုရှိတဲ့ ရေးသားဟန်တို့နဲ့ အမှားအယွင်းကင်းအောင် ပြန်လည်ရေးသားပေးပါ။ ပြင်ဆင်ရမယ့် စာသား - [paste text]",
+        "inputs": [
+            {
+                "id": "paste text",
+                "label": "Paste Text (ကိုယ့်စာသား)",
+                "type": "textarea",
+                "hint": "ပြင်ချင်တဲ့ စာသားကို ဒီမှာ ထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "၃။ The Human-Sounding Rewrite",
+        "desc": "လူတစ်ယောက် ကိုယ်တိုင်ရေးထားသလို သဘာဝကျအောင် ပြင်ဆင်ရန်",
+        "en": "Edit this text so it reads smoothly and naturally like a human expert wrote it. Fix grammar, sentences, flow, structure, and tone. Make it feel effortless and professional. Text: [paste text].",
+        "mm": "ဒီစာသားကို ကျွမ်းကျင်သူတစ်ယောက်က ကိုယ်တိုင်ရေးသားထားသလို သဘာဝကျကျနဲ့ ချောမွေ့စွာ ဖတ်ရှုနိုင်အောင် ပြင်ဆင်ပေးပါ။ Grammar၊ ဝါကျဖွဲ့စည်းပုံ၊ စာသားအစီအစဉ်၊ အကြောင်းအရာဆက်စပ်မှုနဲ့ ရေးသားဟန်တွေကို အားလုံးစစ်ဆေးပြီး ပြင်ဆင်ပေးပါ။ အတင်းအကျပ် ပြင်ဆင်ထားသလို မခံစားရဘဲ သဘာဝကျပြီး Professional ဆန်တဲ့ စာသားဖြစ်အောင် ရေးသားပေးပါ။ ပြင်ဆင်ရမယ့် စာသား - [paste text]",
+        "inputs": [
+            {
+                "id": "paste text",
+                "label": "Paste Text (ကိုယ့်စာသား)",
+                "type": "textarea",
+                "hint": "ပြင်ချင်တဲ့ စာသားကို ဒီမှာ ထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "၄။ The Clarity & Precision Upgrade",
+        "desc": "စာသားကို ရှင်းလင်းတိကျပြီး တိုတိုထိထိမိမိ ဖြစ်စေရန်",
+        "en": "Review the text below for grammar, clarity, logic, and sentence structure. Rewrite it to be concise, easy to understand, and professionally polished while keeping the original meaning intact. Here's the text: [paste text].",
+        "mm": "အောက်ပါစာသားကို Grammar၊ ရှင်းလင်းပြတ်သားမှု၊ အကြောင်းအရာတစ်ခုနဲ့တစ်ခု ဆက်စပ်မှုရှိမရှိ၊ ဝါကျဖွဲ့စည်းပုံတို့အတွက် သေချာစစ်ဆေးပေးပါ။ မူရင်းအဓိပ္ပာယ်ကို မပျောက်ပျက်စေဘဲ တိုတိုတုတ်တုတ်၊ ရှင်းရှင်းလင်းလင်းနဲ့ နားလည်ရလွယ်ကူပြီး Professional ကျတဲ့ စာသားဖြစ်အောင် ပြန်လည်ရေးသားပေးပါ။ ပြင်ဆင်ရမယ့် စာသား - [paste text]",
+        "inputs": [
+            {
+                "id": "paste text",
+                "label": "Paste Text (ကိုယ့်စာသား)",
+                "type": "textarea",
+                "hint": "ပြင်ချင်တဲ့ စာသားကို ဒီမှာ ထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "၅။ The Formal Writing Fixer",
+        "desc": "လုပ်ငန်းသုံး Formal Writing ပုံစံဖြစ်အောင် ပြင်ဆင်ရန်",
+        "en": "Rewrite the following text with perfect grammar, spelling, and sentence structure while making the tone formal and professional for business use. Text: [paste text].",
+        "mm": "အောက်ပါစာသားကို Grammar၊ စာလုံးပေါင်းသတ်ပုံနဲ့ ဝါကျဖွဲ့စည်းပုံ အားလုံးမှန်ကန်အောင် ပြန်လည်ရေးသားပေးပါ။ Business လုပ်ငန်းပိုင်းဆိုင်ရာမှာ အသုံးပြုဖို့ သင့်တော်တဲ့ Formal ဖြစ်ပြီး Professional ဆန်တဲ့ ရေးသားဟန်မျိုး ဖြစ်အောင် ပြင်ဆင်ပေးပါ။ ပြင်ဆင်ရမယ့် စာသား - [paste text]",
+        "inputs": [
+            {
+                "id": "paste text",
+                "label": "Paste Text (ကိုယ့်စာသား)",
+                "type": "textarea",
+                "hint": "ပြင်ချင်တဲ့ စာသားကို ဒီမှာ ထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "၆။ The Friendly & Polished Rewrite Prompt",
+        "desc": "ဖော်ရွေပြီး သဘာဝကျတဲ့ Professional Writing ပုံစံဖြစ်စေရန်",
+        "en": "Fix all mistakes in this text like grammar, punctuation, typos, and flow and rewrite it in a friendly, warm, human tone that still sounds professional. Here's the text: [paste text].",
+        "mm": "ဒီစာသားထဲမှာရှိတဲ့ Grammar၊ Punctuation၊ စာလုံးပေါင်းအမှားတွေနဲ့ စာသားအဆက်အစပ် မပြေပြစ်တဲ့နေရာတွေကို အားလုံးပြင်ဆင်ပေးပါ။ တစ်ချိန်တည်းမှာပဲ ဖော်ရွေမှုရှိပြီး နွေးထွေးတဲ့ လူသားဆန်တဲ့ ရေးသားဟန်မျိုးဖြစ်အောင် ပြန်လည်ရေးသားပေးပါ။ ဒါပေမဲ့ Professional ဆန်တဲ့ အသွင်အပြင်ကိုလည်း ထိန်းသိမ်းထားပေးပါ။ ပြင်ဆင်ရမယ့် စာသား - [paste text]",
+        "inputs": [
+            {
+                "id": "paste text",
+                "label": "Paste Text (ကိုယ့်စာသား)",
+                "type": "textarea",
+                "hint": "ပြင်ချင်တဲ့ စာသားကို ဒီမှာ ထည့်ပါ"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "၇။ The Message Cleanup & Improvement",
+        "desc": "စာသားကို သပ်ရပ်အောင် ပြင်ဆင်ပြီး အဓိပ္ပာယ်ပိုမိုထိရောက်စေရန်",
+        "en": "Rewrite this text to fix grammar, remove redundancies, improve readability, and strengthen the message. Keep it simple, clean, and professional. Text: [paste text].",
+        "mm": "ဒီစာသားကို Grammar အမှားတွေ ပြင်ဆင်ပေးပြီး မလိုအပ်ဘဲ ထပ်ခါထပ်ခါ ပါဝင်နေတဲ့ စကားလုံးနဲ့ ဝါကျတွေကို ဖယ်ရှားပေးပါ။ ဖတ်ရှုရလွယ်ကူအောင် ပြုပြင်ပေးပြီး ကိုယ်ပြောချင်တဲ့ အကြောင်းအရာကို ပိုမိုထိရောက်အားကောင်းစေမယ့် ပုံစံနဲ့ ပြန်လည်ရေးသားပေးပါ။ ရိုးရှင်းတယ်၊ သပ်ရပ်တယ်၊ Professional ကျတယ်ဆိုတဲ့ အချက်တွေကို ထိန်းသိမ်းပေးပါ။ ပြင်ဆင်ရမယ့် စာသား - [paste text]",
+        "inputs": [
+            {
+                "id": "paste text",
+                "label": "Paste Text (ကိုယ့်စာသား)",
+                "type": "textarea",
+                "hint": "ပြင်ချင်တဲ့ စာသားကို ဒီမှာ ထည့်ပါ"
+            }
+        ]
+    }
+];
+
+            const container = document.getElementById('accordion-container');
+            const langRadios = document.getElementsByName('language');
+
+            function renderAccordion() {
+                container.innerHTML = '';
+
+                promptData.forEach((data) => {
+                    const item = document.createElement('div');
+                    item.className = 'accordion-item';
+                    item.id = `acc-item-${data.id}`;
+
+                    let html = `
+                        <div class="accordion-header" onclick="toggleAccordion(${data.id})">
+                            <div class="header-content">
+                                <div class="acc-title">${data.title}</div>
+                                <div class="acc-desc">💡 ${data.desc}</div>
+                            </div>
+                            <div class="acc-icon">▼</div>
+                        </div>
+                    `;
+
+                    html += `<div class="accordion-body" id="acc-body-${data.id}">
+                                <div class="body-inner">`;
+
+                    if(data.inputs.length > 0) {
+                        data.inputs.forEach(input => {
+                            if(input.type === 'textarea') {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <textarea id="input-${data.id}-${input.id}" class="input-textarea" data-item-id="${data.id}" placeholder="${input.hint}"></textarea>
+                                    </div>
+                                `;
+                            } else {
+                                html += `
+                                    <div class="form-group">
+                                        <label>${input.label}</label>
+                                        <input type="text" id="input-${data.id}-${input.id}" data-item-id="${data.id}" placeholder="${input.hint}">
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    html += `
+                            <textarea id="output-${data.id}" class="output-area" readonly></textarea>
+                            <button id="copy-${data.id}" data-item-id="${data.id}">Copy Prompt</button>
+                        </div>
+                    </div>`;
+
+                    item.innerHTML = html;
+                    container.appendChild(item);
+                });
+
+                attachEventListeners();
+                updateAllPrompts();
+            }
+
+            window.toggleAccordion = function(id) {
+                const item = document.getElementById(`acc-item-${id}`);
+                const body = document.getElementById(`acc-body-${id}`);
+
+                // Auto-collapse logic
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    if(el.id !== `acc-item-${id}`) {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-body').style.maxHeight = null;
+                    }
+                });
+
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    body.style.maxHeight = null;
+                } else {
+                    item.classList.add('active');
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updatePromptForCard(itemId) {
+                const data = promptData.find(p => p.id == itemId);
+                const isMyanmar = document.querySelector('input[name="language"]:checked').value === 'mm';
+                let finalPrompt = isMyanmar ? data.mm : data.en;
+
+                data.inputs.forEach(input => {
+                    const el = document.getElementById(`input-${data.id}-${input.id}`);
+                    const val = el && el.value.trim() !== "" ? el.value.trim() : `[${input.id}]`;
+                    finalPrompt = finalPrompt.split(`[${input.id}]`).join(val);
+                });
+
+                document.getElementById(`output-${data.id}`).value = finalPrompt;
+
+                const body = document.getElementById(`acc-body-${data.id}`);
+                const item = document.getElementById(`acc-item-${data.id}`);
+                if(item.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            }
+
+            function updateAllPrompts() {
+                promptData.forEach(data => updatePromptForCard(data.id));
+            }
+
+            function attachEventListeners() {
+                container.addEventListener('input', (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        if (itemId) updatePromptForCard(itemId);
+                    }
+                });
+
+                container.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const itemId = e.target.getAttribute('data-item-id');
+                        const outputEl = document.getElementById(`output-${itemId}`);
+                        outputEl.select();
+                        document.execCommand('copy');
+
+                        const btn = e.target;
+                        const originalText = btn.innerText;
+                        btn.innerText = "COPIED! ✨";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                });
+            }
+
+            langRadios.forEach(radio => radio.addEventListener('change', updateAllPrompts));
+
+            renderAccordion();
+            setTimeout(() => { toggleAccordion(1); }, 100);
+        });
+    </script>
+</body>
+</html>
